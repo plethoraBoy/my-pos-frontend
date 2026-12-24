@@ -17,6 +17,8 @@ import {
   Menu,
   PanelLeftOpen,
   Search,
+  ShieldCheck,
+  Building2,
   Zap,
 } from "lucide-react";
 import {
@@ -196,7 +198,7 @@ function WorkspaceSwitcher() {
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const t = useTranslations();
   const user = useAuthStore((state) => state.user);
-  const { can } = usePermissions();
+  const { can, isSuperAdmin, canAccessPlatform, isTenantAdmin } = usePermissions();
   const queryClient = useQueryClient();
   const router = useRouter();
   const pathname = usePathname();
@@ -666,6 +668,28 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
           <div className="sv-topbar__end">
             <WorkspaceSwitcher />
+            {!terminalMode && canAccessPlatform ? (
+              <Link
+                href="/platform"
+                className="deck-command__meta inline-flex items-center gap-1.5 rounded-[3px] border border-[var(--app-chrome-line)] px-2 py-1.5 text-xs font-semibold outline-none transition-colors hover:bg-[var(--app-chrome-hover)] focus-visible:ring-2 focus-visible:ring-[var(--app-chrome-accent)]"
+                aria-label="Open platform administration"
+                title="Platform administration"
+              >
+                <ShieldCheck size={14} aria-hidden />
+                <span className="hidden sm:inline">Platform</span>
+              </Link>
+            ) : null}
+            {!terminalMode && isTenantAdmin ? (
+              <Link
+                href="/tenant"
+                className="deck-command__meta inline-flex items-center gap-1.5 rounded-[3px] border border-[var(--app-chrome-line)] px-2 py-1.5 text-xs font-semibold outline-none transition-colors hover:bg-[var(--app-chrome-hover)] focus-visible:ring-2 focus-visible:ring-[var(--app-chrome-accent)]"
+                aria-label="Open restaurant administration"
+                title="Restaurant administration"
+              >
+                <Building2 size={14} aria-hidden />
+                <span className="hidden sm:inline">Restaurant</span>
+              </Link>
+            ) : null}
             {!terminalMode ? (
               <>
                 <button

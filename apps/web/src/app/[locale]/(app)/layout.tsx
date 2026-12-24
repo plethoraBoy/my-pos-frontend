@@ -25,15 +25,19 @@ export default function AppGroupLayout({
   const user = useAuthStore((state) => state.user);
   const router = useRouter();
   const pathname = usePathname();
-  const { can, isSuperAdmin } = usePermissions();
+  const { can, isSuperAdmin, canAccessPlatform, isTenantAdmin } = usePermissions();
   const mounted = useSyncExternalStore(subscribeNoop, getClientSnapshot, getServerSnapshot);
   useAuthMe();
 
   // Client-side parity with the API permission guards: a mapped deep link must
   // not render for a role that cannot reach its screen.
   const guardedEntry = useMemo(() => findNavEntryForPath(pathname), [pathname]);
+  const isPlatformRoute = pathname === "/platform" || pathname.startsWith("/platform/");
+  const isTenantRoute = pathname === "/tenant" || pathname.startsWith("/tenant/");
   const denied = Boolean(
-    guardedEntry?.permission && !isSuperAdmin && !can(guardedEntry.permission),
+    (guardedEntry?.permission && !isSuperAdmin && !can(guardedEntry.permission)) ||
+    (isPlatformRoute && !canAccessPlatform) ||
+    (isTenantRoute && !isTenantAdmin && !isSuperAdmin),
   );
   const fallback = useMemo(() => {
     const entry = navigationSections
