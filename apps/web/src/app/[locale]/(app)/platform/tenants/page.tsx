@@ -138,7 +138,7 @@ export default function PlatformTenantsPage() {
             <Plus size={17} className="text-primary" aria-hidden />
             <div>
               <h2 className="text-sm font-semibold text-foreground">Provision a restaurant tenant</h2>
-              <p className="mt-0.5 text-xs text-muted">Link the tenant to an existing restaurant and branch set. Create the restaurant and branches in Restaurant Management first.</p>
+              <p className="mt-0.5 text-xs text-muted">A tenant represents one restaurant business. Link it to an existing restaurant record or provide one or more existing branch IDs. Create the restaurant and branches in Restaurant Management first.</p>
             </div>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -150,7 +150,7 @@ export default function PlatformTenantsPage() {
             <Field label="Branch IDs (comma-separated)"><Input value={form.branchIds} onChange={(event) => setForm({ ...form, branchIds: event.target.value })} placeholder="branch-main, branch-2" /></Field>
           </div>
           <div className="mt-4 flex justify-end">
-            <Button onClick={() => createTenant.mutate()} disabled={!form.slug.trim() || !form.name.trim() || createTenant.isPending}>
+            <Button onClick={() => createTenant.mutate()} disabled={!form.slug.trim() || !form.name.trim() || (!form.restaurantId.trim() && !form.branchIds.trim()) || createTenant.isPending}>
               {createTenant.isPending ? "Provisioning…" : "Create tenant"}
             </Button>
           </div>
