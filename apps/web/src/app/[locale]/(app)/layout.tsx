@@ -25,7 +25,7 @@ export default function AppGroupLayout({
   const user = useAuthStore((state) => state.user);
   const router = useRouter();
   const pathname = usePathname();
-  const { can, isSuperAdmin } = usePermissions();
+  const { can, isSuperAdmin, canAccessPlatform, isTenantAdmin } = usePermissions();
   const mounted = useSyncExternalStore(subscribeNoop, getClientSnapshot, getServerSnapshot);
   useAuthMe();
 
@@ -33,9 +33,11 @@ export default function AppGroupLayout({
   // not render for a role that cannot reach its screen.
   const guardedEntry = useMemo(() => findNavEntryForPath(pathname), [pathname]);
   const isPlatformRoute = pathname === "/platform" || pathname.startsWith("/platform/");
+  const isTenantRoute = pathname === "/tenant" || pathname.startsWith("/tenant/");
   const denied = Boolean(
     (guardedEntry?.permission && !isSuperAdmin && !can(guardedEntry.permission)) ||
-    (isPlatformRoute && !isSuperAdmin),
+    (isPlatformRoute && !canAccessPlatform) ||
+    (isTenantRoute && !isTenantAdmin && !isSuperAdmin),
   );
   const fallback = useMemo(() => {
     const entry = navigationSections
