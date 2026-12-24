@@ -22,8 +22,10 @@ export function usePermissions() {
   const isPlatformAdmin = isSuperAdmin || isPlatformOwner || role === "platform admin" || role === "platform super admin";
   const isPlatformSupport = role === "platform support admin";
   const canAccessPlatform = isPlatformAdmin || isPlatformSupport;
+  // Branch Managers remain branch-scoped operators; the tenant administration
+  // workspace is reserved for restaurant owners and tenant/restaurant admins.
   const isTenantAdmin = role === "restaurant owner" || role === "tenant admin"
-    || role === "branch manager" || role === "restaurant admin";
+    || role === "restaurant admin";
 
   const can = useCallback(
     (permission?: string | null) => {
