@@ -228,12 +228,12 @@ export default function DashboardPage() {
         subtitle={t("dashboard.subtitle")}
         actions={(
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("common.actions.filter")}>
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-[var(--radius-md)] border border-line bg-surface p-1" role="group" aria-label={t("reports.fields.dateRange")}>
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-[16px] border border-[var(--border)] bg-[rgba(255,255,255,0.45)] dark:bg-[var(--surface)] p-1" role="group" aria-label={t("reports.fields.dateRange")}>
             {datePresets.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
-                className={`min-h-9 rounded-[calc(var(--radius-md)-2px)] px-3 text-xs font-semibold transition-colors ${
+                className={`min-h-9 rounded-full px-3 text-xs font-semibold transition-colors ${
                   activePreset === preset.id
                     ? "bg-card text-foreground shadow-sm"
                     : "text-muted hover:text-foreground"
@@ -300,11 +300,11 @@ export default function DashboardPage() {
       {dashboard.data ? (
         <>
           <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label={t("dashboard.title")}>
-            <article className="rounded-[var(--radius-lg)] border border-line bg-card p-5 sm:col-span-2 xl:col-span-2">
+            <article className="rounded-[24px] border border-[var(--border)] bg-[var(--card)] p-5 sm:col-span-2 xl:col-span-2">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-sm font-medium text-muted">{t("dashboard.cards.grossSales")}</p>
-                  <p className="mt-2 text-3xl font-semibold tracking-tight text-foreground tabular-nums">{money(dashboard.data.totalSales)}</p>
+                  <p className="mt-2 text-[36px] font-medium tracking-[-0.01em] text-foreground tabular-nums">{money(dashboard.data.totalSales)}</p>
                 </div>
                 <DeltaChip delta={heroDelta} />
               </div>
@@ -320,18 +320,18 @@ export default function DashboardPage() {
               { label: t("dashboard.cards.pending"), value: dashboard.data.pending },
               { label: t("dashboard.cards.completed"), value: dashboard.data.completed },
             ].map((card) => (
-              <article key={card.label} className="rounded-[var(--radius-lg)] border border-line bg-card p-5">
+              <article key={card.label} className="rounded-[24px] border border-[var(--border)] bg-[var(--card)] p-5">
                 <p className="text-sm font-medium text-muted">{card.label}</p>
-                <p className="mt-3 text-2xl font-semibold tracking-tight text-foreground tabular-nums">{card.value}</p>
+                <p className="mt-3 text-[28px] font-medium tracking-[-0.01em] text-foreground tabular-nums">{card.value}</p>
               </article>
             ))}
           </section>
 
           <div className="grid gap-4 xl:grid-cols-3">
-            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5 xl:col-span-2" aria-label={t("dashboard.sections.revenue", { defaultValue: "Revenue over time" })}>
+            <section className="rounded-[24px] border border-[var(--border)] bg-[var(--card)] p-5 xl:col-span-2" aria-label={t("dashboard.sections.revenue", { defaultValue: "Revenue over time" })}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-base font-semibold text-foreground">{t("dashboard.sections.revenue", { defaultValue: "Revenue over time" })}</h2>
+                  <h2 className="text-[18px] font-medium tracking-[-0.01em] text-foreground">{t("dashboard.sections.revenue", { defaultValue: "Revenue over time" })}</h2>
                   <p className="mt-1 text-sm text-muted">{t("dashboard.revenueNote", { defaultValue: "Daily sales for the selected range" })}</p>
                 </div>
                 <Badge tone={heroDelta !== null && heroDelta < 0 ? "danger" : "success"}>{formatComparisonDelta(heroDelta ?? 0)}</Badge>
@@ -358,7 +358,7 @@ export default function DashboardPage() {
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 {comparisonItems.map((item) => (
-                  <div key={item.label} className="rounded-[var(--radius-md)] border border-line bg-surface px-4 py-3">
+                  <div key={item.label} className="rounded-[16px] border border-[var(--border)] bg-[rgba(255,255,255,0.45)] dark:bg-[var(--surface)] px-4 py-3">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-xs font-medium text-muted">{item.label}</p>
                       <DeltaChip delta={item.metric.delta} />
@@ -371,8 +371,8 @@ export default function DashboardPage() {
               </div>
             </section>
 
-            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5" aria-label={t("dashboard.sections.channels", { defaultValue: "Orders by channel" })}>
-              <h2 className="text-base font-semibold text-foreground">{t("dashboard.sections.channels", { defaultValue: "Orders by channel" })}</h2>
+            <section className="rounded-[24px] border border-[var(--border)] bg-[var(--card)] p-5" aria-label={t("dashboard.sections.channels", { defaultValue: "Orders by channel" })}>
+              <h2 className="text-[18px] font-medium tracking-[-0.01em] text-foreground">{t("dashboard.sections.channels", { defaultValue: "Orders by channel" })}</h2>
               <p className="mt-1 text-sm text-muted">{t("reports.sections.paymentBreakdown")}</p>
               {channelSeries.length ? (
                 <ul className="mt-5 space-y-4">
@@ -385,8 +385,8 @@ export default function DashboardPage() {
                           <span className="truncate text-foreground">{t.has(`reports.channels.${channel.key}`) ? t(`reports.channels.${channel.key}`) : channel.key}</span>
                           <span className="font-medium tabular-nums text-foreground">{money(channel.value)}</span>
                         </div>
-                        <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface">
-                          <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
+                        <div className="mt-2 h-2 overflow-hidden rounded-full bg-[rgba(16,20,26,0.08)] dark:bg-white/10">
+                          <div className="h-full rounded-full bg-[var(--primary)]" style={{ width: `${pct}%` }} />
                         </div>
                       </li>
                     );
@@ -399,9 +399,9 @@ export default function DashboardPage() {
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5" aria-label={t("dashboard.sections.topProducts")}>
+            <section className="rounded-[24px] border border-[var(--border)] bg-[var(--card)] p-5" aria-label={t("dashboard.sections.topProducts")}>
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-base font-semibold text-foreground">{t("dashboard.sections.topProducts")}</h2>
+                <h2 className="text-[18px] font-medium tracking-[-0.01em] text-foreground">{t("dashboard.sections.topProducts")}</h2>
                 <Button asChild variant="ghost" size="sm" className="-mr-2">
                   <Link href="/menu">{t("common.actions.viewAll")}<ArrowUpRight size={14} aria-hidden /></Link>
                 </Button>
@@ -421,9 +421,9 @@ export default function DashboardPage() {
               )}
             </section>
 
-            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5" aria-label={t("dashboard.sections.tables", { defaultValue: "Table occupancy" })}>
+            <section className="rounded-[24px] border border-[var(--border)] bg-[var(--card)] p-5" aria-label={t("dashboard.sections.tables", { defaultValue: "Table occupancy" })}>
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-base font-semibold text-foreground">{t("dashboard.sections.tables", { defaultValue: "Table occupancy" })}</h2>
+                <h2 className="text-[18px] font-medium tracking-[-0.01em] text-foreground">{t("dashboard.sections.tables", { defaultValue: "Table occupancy" })}</h2>
                 <Button asChild variant="ghost" size="sm" className="-mr-2">
                   <Link href="/tables">{t("common.actions.viewAll")}<ArrowUpRight size={14} aria-hidden /></Link>
                 </Button>
@@ -434,7 +434,7 @@ export default function DashboardPage() {
                     key={table.id}
                     className={`aspect-square rounded-[var(--radius-sm)] border border-line ${
                       table.status === "OCCUPIED" || table.status === "MERGED"
-                        ? "bg-primary/20"
+                        ? "bg-[rgba(131,162,219,0.35)]"
                         : table.status === "RESERVED"
                           ? "bg-warning-bg"
                           : table.status === "CLEANING"
@@ -446,15 +446,15 @@ export default function DashboardPage() {
                 ))}
               </div>
               <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted">
-                <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-full bg-primary/30" />{tableStats.occupied} {t("tables.statuses.OCCUPIED", { defaultValue: "occupied" })}</span>
+                <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-full bg-[rgba(131,162,219,0.55)]" />{tableStats.occupied} {t("tables.statuses.OCCUPIED", { defaultValue: "occupied" })}</span>
                 <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-full bg-warning-bg border border-warning/20" />{tableStats.reserved} {t("tables.statuses.RESERVED", { defaultValue: "reserved" })}</span>
                 <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-full bg-info-bg border border-info/20" />{tableStats.cleaning} {t("tables.statuses.CLEANING", { defaultValue: "cleaning" })}</span>
               </div>
             </section>
 
-            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5" aria-label={t("kitchen.title")}>
+            <section className="rounded-[24px] border border-[var(--border)] bg-[var(--card)] p-5" aria-label={t("kitchen.title")}>
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-base font-semibold text-foreground">{t("kitchen.title")}</h2>
+                <h2 className="text-[18px] font-medium tracking-[-0.01em] text-foreground">{t("kitchen.title")}</h2>
                 <Badge tone={activeTickets.length ? "warning" : "success"}>{activeTickets.length}</Badge>
               </div>
               {activeTickets.length ? (
@@ -479,9 +479,9 @@ export default function DashboardPage() {
               )}
             </section>
 
-            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5" aria-label={t("dashboard.sections.lowStock")}>
+            <section className="rounded-[24px] border border-[var(--border)] bg-[var(--card)] p-5" aria-label={t("dashboard.sections.lowStock")}>
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-base font-semibold text-foreground">{t("dashboard.sections.lowStock")}</h2>
+                <h2 className="text-[18px] font-medium tracking-[-0.01em] text-foreground">{t("dashboard.sections.lowStock")}</h2>
                 <Package size={16} className="text-muted" aria-hidden />
               </div>
               {(dashboard.data.lowStock ?? []).length ? (
@@ -498,9 +498,9 @@ export default function DashboardPage() {
               )}
             </section>
 
-            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5" aria-label={t("dashboard.sections.staff", { defaultValue: "Staff on shift" })}>
+            <section className="rounded-[24px] border border-[var(--border)] bg-[var(--card)] p-5" aria-label={t("dashboard.sections.staff", { defaultValue: "Staff on shift" })}>
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-base font-semibold text-foreground">{t("dashboard.sections.staff", { defaultValue: "Staff on shift" })}</h2>
+                <h2 className="text-[18px] font-medium tracking-[-0.01em] text-foreground">{t("dashboard.sections.staff", { defaultValue: "Staff on shift" })}</h2>
                 <Badge tone="info">{staffOnShift.data?.filter((member) => member.active).length ?? "-"}</Badge>
               </div>
               {staffOnShift.data?.some((member) => member.active) ? (
@@ -518,9 +518,9 @@ export default function DashboardPage() {
               )}
             </section>
 
-            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5 md:col-span-2 xl:col-span-1" aria-label={t("dashboard.allModules", { defaultValue: "All modules" })}>
+            <section className="rounded-[24px] border border-[var(--border)] bg-[var(--card)] p-5 md:col-span-2 xl:col-span-1" aria-label={t("dashboard.allModules", { defaultValue: "All modules" })}>
               <div>
-                <h2 className="text-base font-semibold text-foreground">{t("dashboard.allModules", { defaultValue: "All modules" })}</h2>
+                <h2 className="text-[18px] font-medium tracking-[-0.01em] text-foreground">{t("dashboard.allModules", { defaultValue: "All modules" })}</h2>
                 <p className="mt-1 text-sm text-muted">{t("dashboard.allModulesNote", { defaultValue: "Every screen you can open" })}</p>
               </div>
               {moduleCards.length ? (
@@ -532,9 +532,9 @@ export default function DashboardPage() {
                         <Link
                           href={card.href}
                           data-testid={`module-card-${card.id}`}
-                          className="flex min-h-11 items-center gap-3 rounded-[var(--radius-md)] border border-line px-3 py-2 text-foreground no-underline transition-colors hover:border-primary/40 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                          className="flex min-h-11 items-center gap-3 rounded-full border border-[var(--border)] px-3 py-2 text-foreground no-underline transition-colors hover:border-[rgba(16,20,26,0.24)] hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]/30"
                         >
-                          <span className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-primary-light text-primary">
+                          <span className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-[rgba(16,20,26,0.06)] text-[var(--foreground)] dark:bg-white/10">
                             <Icon size={16} aria-hidden />
                           </span>
                           <span className="min-w-0 flex-1 truncate text-sm font-medium">{card.label}</span>
@@ -555,10 +555,10 @@ export default function DashboardPage() {
             </section>
           </div>
 
-          <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5" aria-label={t("dashboard.sections.transactions")}>
+          <section className="rounded-[24px] border border-[var(--border)] bg-[var(--card)] p-5" aria-label={t("dashboard.sections.transactions")}>
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
-                <h2 className="text-base font-semibold text-foreground">{t("dashboard.sections.transactions")}</h2>
+                <h2 className="text-[18px] font-medium tracking-[-0.01em] text-foreground">{t("dashboard.sections.transactions")}</h2>
                 <p className="mt-1 text-sm text-muted">{t("dashboard.subtitle")}</p>
               </div>
             </div>

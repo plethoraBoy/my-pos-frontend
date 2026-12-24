@@ -4,75 +4,76 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --surface: #f1f5f9;
-  --secondary-surface: #f1f5f9;
-  --divider: #f1f5f9;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0f172a;
-  --sidebar-muted: #334155;
-  --sidebar-active: #dbeafe;
-  --sidebar-border: #64748b;
-  --sidebar-icon: #334155;
-  --sidebar-indicator: #2563eb;
-  --border: #e2e8f0;
+  --background: #E4E4E4;
+  --background-bottom: #BAC6E0;
+  --foreground: #10141A;
+  --card: #FFFFFF;
+  --card-solid: #FFFFFF;
+  --surface: rgba(255,255,255,0.45);
+  --surface-solid: #FFFFFF;
+  --secondary-surface: rgba(255,255,255,0.55);
+  --divider: rgba(16,20,26,0.08);
+  --sidebar: rgba(255,255,255,0.45);
+  --sidebar-foreground: #10141A;
+  --sidebar-muted: #4B515C;
+  --sidebar-active: #10141A;
+  --sidebar-active-foreground: #FFFFFF;
+  --sidebar-border: rgba(16,20,26,0.12);
+  --sidebar-icon: #4B515C;
+  --sidebar-indicator: #10141A;
+  --border: rgba(16,20,26,0.12);
+  --line: rgba(16,20,26,0.12);
 
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-light: #eff6ff;
-  --primary-contrast: #ffffff;
-  --primary-readable: color-mix(in srgb, var(--primary) 72%, var(--foreground));
+  --primary: #10141A;
+  --primary-hover: #232A34;
+  --primary-light: rgba(255,255,255,0.7);
+  --primary-contrast: #FFFFFF;
+  --primary-readable: #10141A;
 
-  /* The sidebar is a light surface in both appearances. Hover is a blend of
-     the active tint and the rendered navigation background, and the status
-     colours are fixed dark values so they never wash out in dark mode. */
-  --sidebar-hover: color-mix(in srgb, var(--sidebar-active) 72%, var(--theme-navigation-bg, var(--sidebar)));
-  --sidebar-success: #14532d;
-  --sidebar-warning: #78350f;
-  --sidebar-danger: #991b1b;
+  --sidebar-hover: rgba(255,255,255,0.72);
+  --sidebar-success: #10141A;
+  --sidebar-warning: #10141A;
+  --sidebar-danger: #10141A;
 
-  --success: #15803d;
-  --success-bg: #dcfce7;
-  --warning: #b45309;
-  --warning-bg: #fef3c7;
-  --danger: #b91c1c;
-  --danger-bg: #fee2e2;
-  --info: #0369a1;
-  --info-bg: #e0f2fe;
+  --success: #83A2DB;
+  --success-bg: rgba(131,162,219,0.18);
+  --warning: #E2A857;
+  --warning-bg: rgba(226,168,87,0.18);
+  --danger: #CE6969;
+  --danger-bg: rgba(206,105,105,0.16);
+  --info: #83A2DB;
+  --info-bg: rgba(131,162,219,0.18);
+  --on-status: #10141A;
 
-  --muted: #475569;
-  --subtle: #94a3b8;
-  --accent: #eff6ff;
+  --muted: #4B515C;
+  --subtle: #4B515C;
+  --accent: rgba(255,255,255,0.7);
 
-  --overlay: rgb(15 23 42 / 58%);
-  --shadow-card-value: 0 1px 2px rgb(15 23 42 / 4%), 0 8px 24px rgb(15 23 42 / 5%);
-  --shadow-lift-value: 0 12px 32px rgb(15 23 42 / 10%);
-  --shadow-sm-value: 0 1px 2px rgb(15 23 42 / 5%);
-  /* Independent of --shadow-card-value so card elevation changes never leak
-     into dialogs, sheets, tooltips or buttons. */
-  --shadow-md-value: 0 1px 2px rgb(15 23 42 / 6%), 0 4px 12px rgb(15 23 42 / 6%);
-  --shadow-lg-value: var(--shadow-lift-value);
+  --overlay: rgba(16,20,26,0.42);
+  --shadow-card-value: 0 1px 0 rgba(16,20,26,0.04);
+  --shadow-lift-value: 0 12px 32px rgba(16,20,26,0.10);
+  --shadow-sm-value: 0 1px 2px rgba(16,20,26,0.04);
+  --shadow-md-value: 0 8px 24px rgba(16,20,26,0.06);
+  --shadow-lg-value: 0 12px 32px rgba(16,20,26,0.08);
 
-  --radius-sm-value: 0.5rem;
-  --radius-md-value: 0.625rem;
-  --radius-lg-value: 0.875rem;
-  --radius-xl-value: 1rem;
+  --radius-sm-value: 0.75rem;
+  --radius-md-value: 1rem;
+  --radius-lg-value: 1.5rem;
+  --radius-xl-value: 2rem;
   --space-page: 1.5rem;
-  --space-panel: 1rem;
+  --space-panel: 1.25rem;
   --space-card: 1.25rem;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-tamil-face: "Noto Sans Tamil", "Inter", system-ui, sans-serif;
+  --font-body: "Lufga", "Urbanist", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-tamil-face: "Noto Sans Tamil", "Lufga", "Urbanist", system-ui, sans-serif;
+  --font-money: "Urbanist", "Noto Sans Tamil", system-ui, sans-serif;
 
-  /* Semantic scale tokens. Components reference these instead of raw values. */
-  --font-size-micro: 0.625rem;
-  --font-size-caption: 0.6875rem;
-  --font-size-metric: 1.75rem;
-  --tracking-label-wide: 0.12em;
-  --tracking-label: 0.1em;
-  --radius-xs-value: 0.1875rem;
-  --border-width-strong: 1.5px;
+  --font-size-micro: 0.6875rem;
+  --font-size-caption: 0.75rem;
+  --font-size-metric: 2.25rem;
+  --tracking-label-wide: 0;
+  --tracking-label: 0;
+  --radius-xs-value: 0.5rem;
+  --border-width-strong: 1px;
   --layout-content-max-width: 100%;
   --layout-content-wide-max-width: 112.5rem;
   --layout-sidebar-mobile-width: 18rem;
@@ -108,8 +109,6 @@
   --layout-studio-modal-max-width: min(96vw, 60rem);
   --layout-sidebar-expanded-offset: 4.5rem;
   --layout-sheet-width: 24rem;
-  /* Single source of truth for the space reserved by the fixed mobile nav.
-     Both the layered and unlayered safe-area rules reference this token. */
   --layout-mobile-nav-reserved: 5.5rem;
   --tracking-code: 0.3em;
   --z-sticky-header: 30;
@@ -119,19 +118,14 @@
   --z-dialog: 10000;
   --z-dialog-foreground: 10001;
   --z-dropdown: 10002;
-
-  /* Theme-builder chrome shares the sheet layer. It stays below toasts,
-     tooltips and dialogs so confirming a theme is never trapped underneath. */
   --z-theme-overlay: calc(var(--z-sheet) - 1);
   --z-theme-drawer: var(--z-sheet);
 
-  /* Runtime overrides written by the in-app theme builder. Defaults live here
-     so the theme works before hydration; inline values written on <html> win. */
   --theme-card-padding: 1.25rem;
-  --theme-card-radius: 0.875rem;
-  --theme-button-radius: 0.625rem;
-  --theme-control-height: 2.5rem;
-  --theme-control-min-hit-area: 1.5rem;
+  --theme-card-radius: 1.5rem;
+  --theme-button-radius: 9999px;
+  --theme-control-height: 2.75rem;
+  --theme-control-min-hit-area: 2.75rem;
   --theme-page-padding: 1rem;
   --theme-page-padding-lg: 1.5rem;
   --theme-section-gap: 1.25rem;
@@ -139,118 +133,116 @@
   --theme-component-gap: 0.75rem;
   --theme-content-max-width: var(--layout-content-max-width);
   --theme-modal-width: 32rem;
-  --theme-button-height: 2.5rem;
+  --theme-button-height: 2.75rem;
   --theme-icon-size: 1.125rem;
-  --theme-icon-stroke: 1.8;
+  --theme-icon-stroke: 1.5;
   --theme-disabled-opacity: 0.5;
   --theme-density-scale: 1;
 
-  /* Component-scoped overrides. The Theme Designer writes these independently;
-     each alias falls back to the global theme token so defaults stay unchanged. */
   --button-primary-bg: var(--theme-button-primary, var(--primary));
   --button-primary-text: var(--theme-button-primary-text, var(--primary-contrast));
-  --button-primary-border: var(--theme-button-border, var(--border));
-  --button-primary-radius: var(--theme-button-radius, var(--radius-md));
+  --button-primary-border: var(--theme-button-border, transparent);
+  --button-primary-radius: var(--theme-button-radius, 9999px);
   --button-primary-shadow: var(--theme-button-shadow, none);
   --button-primary-hover-bg: var(--theme-button-primary-hover, var(--primary-hover));
   --button-primary-hover-text: var(--button-primary-text);
   --button-primary-active-bg: var(--theme-button-active, var(--primary-hover));
-  --button-primary-disabled-bg: var(--theme-button-disabled, var(--border));
+  --button-primary-disabled-bg: var(--theme-button-disabled, rgba(16,20,26,0.18));
   --button-primary-focus-ring: var(--focus, var(--primary));
-  --button-secondary-bg: var(--theme-button-secondary, var(--secondary-surface));
+  --button-secondary-bg: var(--theme-button-secondary, rgba(255,255,255,0.7));
   --button-secondary-text: var(--theme-button-secondary-text, var(--foreground));
-  --button-secondary-hover-bg: var(--theme-button-hover, var(--surface));
+  --button-secondary-hover-bg: var(--theme-button-hover, #FFFFFF);
   --button-danger-bg: var(--theme-button-danger, var(--danger));
-  --button-danger-text: var(--theme-button-danger-text, var(--card));
-  --button-danger-hover-bg: var(--danger);
-  --button-outline-bg: var(--theme-button-outline, var(--card));
+  --button-danger-text: var(--theme-button-danger-text, #10141A);
+  --button-danger-hover-bg: #D97A7A;
+  --button-outline-bg: var(--theme-button-outline, transparent);
   --button-ghost-bg: var(--theme-button-ghost, transparent);
   --button-icon-gap: var(--theme-button-icon-gap, 0.5rem);
   --button-height: var(--theme-button-height, var(--theme-control-height));
   --button-width: auto;
   --button-padding-x: var(--theme-button-padding-x, 1rem);
   --button-font-size: var(--theme-button-font-size, 0.875rem);
-  --button-font-weight: var(--theme-button-font-weight, 600);
+  --button-font-weight: var(--theme-button-font-weight, 500);
 
   --card-background: var(--card);
   --card-text: var(--theme-card-title-color, var(--foreground));
   --card-border: var(--theme-card-border-color, var(--border));
-  --card-radius: var(--theme-card-radius, var(--radius-lg));
-  --card-padding: var(--theme-card-padding, var(--space-card));
+  --card-radius: var(--theme-card-radius, 1.5rem);
+  --card-padding: var(--theme-card-padding, 1.25rem);
   --card-opacity: 1;
-  --card-shadow: var(--theme-card-shadow, var(--shadow-card-value));
+  --card-shadow: var(--theme-card-shadow, none);
   --card-header-background: transparent;
   --card-footer-background: transparent;
   --card-hover-effect: none;
 
-  --input-background: var(--theme-input-bg, var(--card));
+  --input-background: var(--theme-input-bg, #FFFFFF);
   --input-text: var(--theme-input-fg, var(--foreground));
-  --input-placeholder: var(--theme-input-placeholder, var(--muted));
-  --input-border: var(--theme-input-border-color, var(--border));
-  --input-focus-border: var(--theme-input-focus-color, var(--primary));
+  --input-placeholder: var(--theme-input-placeholder, #6B7280);
+  --input-border: var(--theme-input-border-color, rgba(16,20,26,0.22));
+  --input-focus-border: var(--theme-input-focus-color, #10141A);
   --input-error-border: var(--theme-input-error, var(--danger));
   --input-success-border: var(--theme-input-success, var(--success));
-  --input-radius: var(--theme-input-radius, var(--radius-md));
-  --input-height: var(--theme-input-height, var(--theme-control-height));
+  --input-radius: var(--theme-input-radius, 1rem);
+  --input-height: var(--theme-input-height, 2.75rem);
   --input-width: 100%;
-  --input-padding: var(--theme-input-padding-x, 0.75rem);
+  --input-padding: var(--theme-input-padding-x, 0.875rem);
   --input-font-size: var(--theme-font-size-body, 0.875rem);
-  --input-icon-color: var(--muted);
-  --input-disabled-background: var(--secondary-surface);
+  --input-icon-color: #4B515C;
+  --input-disabled-background: rgba(255,255,255,0.6);
 
-  --table-header-bg: var(--theme-table-header-bg, var(--surface));
-  --table-header-text: var(--theme-table-header-fg, var(--muted));
-  --table-row-bg: var(--theme-table-body-bg, var(--card));
-  --table-alt-row-bg: var(--theme-table-alt-bg, var(--background));
-  --table-row-hover: var(--theme-table-hover-bg, var(--surface));
-  --table-selected-row: var(--theme-selection, var(--primary-light));
-  --table-border: var(--theme-table-border-color, var(--border));
-  --table-cell-padding: var(--theme-table-cell-padding, 0.75rem);
-  --table-header-height: var(--theme-control-height);
-  --table-row-height: var(--theme-control-height);
+  --table-header-bg: var(--theme-table-header-bg, transparent);
+  --table-header-text: var(--theme-table-header-fg, #4B515C);
+  --table-row-bg: var(--theme-table-body-bg, #FFFFFF);
+  --table-alt-row-bg: var(--theme-table-alt-bg, #FFFFFF);
+  --table-row-hover: var(--theme-table-hover-bg, rgba(16,20,26,0.03));
+  --table-selected-row: var(--theme-selection, rgba(16,20,26,0.06));
+  --table-border: var(--theme-table-border-color, rgba(16,20,26,0.1));
+  --table-cell-padding: var(--theme-table-cell-padding, 0.875rem);
+  --table-header-height: 2.75rem;
+  --table-row-height: 3rem;
   --table-text-size: var(--theme-table-header-size, 0.75rem);
   --table-status-success: var(--success);
   --table-status-warning: var(--warning);
   --table-status-danger: var(--danger);
   --table-status-info: var(--info);
 
-  --badge-background: var(--secondary-surface);
-  --badge-text: var(--theme-badge-neutral, var(--muted));
-  --badge-border: var(--border);
-  --badge-radius: var(--theme-badge-radius, 999px);
-  --badge-padding-x: var(--theme-badge-padding-x, 0.5rem);
-  --badge-padding-y: var(--theme-badge-padding-y, 0.125rem);
-  --badge-font-size: var(--theme-badge-font-size, 0.75rem);
-  --badge-font-weight: 600;
+  --badge-background: rgba(255,255,255,0.7);
+  --badge-text: var(--theme-badge-neutral, #10141A);
+  --badge-border: rgba(16,20,26,0.12);
+  --badge-radius: 999px;
+  --badge-padding-x: 0.625rem;
+  --badge-padding-y: 0.2rem;
+  --badge-font-size: 0.75rem;
+  --badge-font-weight: 500;
 
-  --modal-background: var(--theme-modal-bg, var(--card));
+  --modal-background: var(--theme-modal-bg, #FFFFFF);
   --modal-text: var(--foreground);
   --modal-header-background: transparent;
   --modal-footer-background: transparent;
-  --modal-border: var(--border);
-  --modal-radius: var(--theme-modal-radius, var(--radius-xl));
+  --modal-border: rgba(16,20,26,0.1);
+  --modal-radius: var(--theme-modal-radius, 2rem);
   --modal-width: var(--theme-modal-width, 32rem);
   --modal-max-width: calc(100% - 2rem);
   --modal-padding: 1.5rem;
-  --modal-shadow: var(--theme-modal-shadow, var(--shadow-md-value));
-  --modal-backdrop-opacity: 0.58;
+  --modal-shadow: var(--theme-modal-shadow, 0 24px 64px rgba(16,20,26,0.18));
+  --modal-backdrop-opacity: 0.42;
   --modal-animation: none;
 
-  --toast-success-bg: var(--success-bg);
-  --toast-success-text: var(--success);
-  --toast-success-icon: var(--success);
-  --toast-error-bg: var(--danger-bg);
-  --toast-error-text: var(--danger);
-  --toast-error-icon: var(--danger);
-  --toast-warning-bg: var(--warning-bg);
-  --toast-warning-text: var(--warning);
-  --toast-warning-icon: var(--warning);
-  --toast-info-bg: var(--info-bg);
-  --toast-info-text: var(--info);
-  --toast-info-icon: var(--info);
-  --toast-border: var(--border);
-  --toast-radius: var(--theme-notification-radius, var(--radius-lg));
-  --toast-shadow: var(--shadow-md-value);
+  --toast-success-bg: rgba(131,162,219,0.18);
+  --toast-success-text: #10141A;
+  --toast-success-icon: #10141A;
+  --toast-error-bg: rgba(206,105,105,0.16);
+  --toast-error-text: #10141A;
+  --toast-error-icon: #10141A;
+  --toast-warning-bg: rgba(226,168,87,0.18);
+  --toast-warning-text: #10141A;
+  --toast-warning-icon: #10141A;
+  --toast-info-bg: rgba(131,162,219,0.18);
+  --toast-info-text: #10141A;
+  --toast-info-icon: #10141A;
+  --toast-border: rgba(16,20,26,0.12);
+  --toast-radius: var(--theme-notification-radius, 1rem);
+  --toast-shadow: 0 12px 32px rgba(16,20,26,0.12);
   --toast-width: var(--layout-toast-viewport-width);
   --toast-padding: 0.875rem;
   --toast-animation: slide;
@@ -258,229 +250,114 @@
   --toast-close-button: 1;
   --toast-progress: 1;
   --toast-action-button: 1;
-
-  /* Additional component-scoped slots used by the expanded Studio registry. */
-  --button-loading-opacity: 0.7;
-  --button-group-radius: var(--button-primary-radius);
-  --button-group-gap: 0.25rem;
-  --button-group-divider: var(--border);
-  --toggle-button-radius: var(--radius-md);
-  --toggle-button-bg: var(--secondary-surface);
-  --toggle-button-selected-bg: var(--primary-light);
-  --toggle-button-text: var(--foreground);
-
-  --card-border-width: 1px;
-  --card-title-size: 1rem;
-  --card-description-size: 0.875rem;
-
-  --select-radius: var(--input-radius);
-  --select-height: var(--input-height);
-  --select-background: var(--input-background);
-  --select-text: var(--input-text);
-  --select-border: var(--input-border);
-  --select-menu-bg: var(--card);
-  --select-menu-text: var(--foreground);
-
-  --textarea-radius: var(--input-radius);
-  --textarea-min-height: 6rem;
-  --textarea-background: var(--input-background);
-  --textarea-text: var(--input-text);
-  --textarea-border: var(--input-border);
-
-  --checkbox-size: var(--theme-checkbox-size, 1rem);
-  --checkbox-radius: var(--radius-sm);
-  --checkbox-background: var(--card);
-  --checkbox-checked-bg: var(--primary);
-  --checkbox-border: var(--border);
-
-  --switch-width: var(--theme-switch-width, 2.25rem);
-  --switch-height: 1.25rem;
-  --switch-track: var(--secondary-surface);
-  --switch-active-track: var(--primary);
-  --switch-thumb: var(--card);
-
-  --radio-size: var(--checkbox-size);
-  --radio-border: var(--border);
-  --radio-selected: var(--primary);
-
-  --table-radius: var(--radius-md);
-
-  --badge-success: var(--success);
-  --badge-warning: var(--warning);
-  --badge-danger: var(--danger);
-  --badge-info: var(--info);
-
-  --avatar-size: 2.25rem;
-  --avatar-radius: 999px;
-  --avatar-background: var(--primary-light);
-  --avatar-text: var(--primary);
-
-  --pagination-radius: var(--radius-md);
-  --pagination-background: var(--card);
-  --pagination-text: var(--muted);
-  --pagination-active-bg: var(--primary);
-  --pagination-active-text: var(--primary-contrast);
-  --pagination-border: var(--border);
-
-  --progress-radius: 999px;
-  --progress-height: 0.5rem;
-  --progress-track: var(--secondary-surface);
-  --progress-fill: var(--primary);
-
-  --alert-radius: var(--radius-lg);
-  --alert-background: var(--info-bg);
-  --alert-text: var(--info);
-  --alert-border: var(--info);
-  --alert-icon: var(--info);
-
-  --skeleton-radius: var(--radius-md);
-  --skeleton-base: var(--secondary-surface);
-  --skeleton-highlight: var(--surface);
-
-  --spinner-size: 1rem;
-  --spinner-color: var(--primary);
-
-  --modal-border-width: 1px;
-  --modal-max-width: calc(100% - 2rem);
-  --modal-backdrop: var(--overlay);
-  --modal-animation-ms: 220ms;
-
-  --dropdown-background: var(--card);
-  --dropdown-text: var(--foreground);
-  --dropdown-border: var(--border);
-  --dropdown-radius: var(--radius-lg);
-  --dropdown-item-height: 2.25rem;
-  --dropdown-hover-bg: var(--surface);
-
-  --tooltip-background: var(--theme-tooltip-bg, var(--foreground));
-  --tooltip-text: var(--theme-tooltip-fg, var(--card));
-  --tooltip-padding: 0.5rem;
-  --tooltip-font-size: 0.75rem;
-
-  --drawer-background: var(--card);
-  --drawer-text: var(--foreground);
-  --drawer-border: var(--border);
-  --drawer-width: 26.25rem;
-  --drawer-radius: 0;
-
-  /* Segmented capsule tabs: recessed rail, raised selected pill. */
-  --tabs-background: var(--surface);
-  --tabs-text: var(--muted);
-  --tabs-active-bg: var(--card);
-  --tabs-active-text: var(--foreground);
-  --tabs-active-border: var(--border);
-  --tabs-active-shadow: 0 1px 2px rgb(15 23 42 / 10%);
-  --tabs-border: var(--border);
-  --tabs-shadow: inset 0 1px 2px rgb(15 23 42 / 6%);
-  --tabs-radius: 999px;
-  --tabs-tab-radius: 999px;
-  --tabs-height: 2.5rem;
-  --tabs-padding: 0.25rem;
-  --tabs-alignment: start;
-
-  /* Animated selection pill. It is positioned by the component and themed here
-     so the Theme Designer controls the same surface users see. */
-  --tabs-indicator-background: var(--tabs-active-bg);
-  --tabs-indicator-border: var(--tabs-active-border);
-  --tabs-indicator-shadow: var(--tabs-active-shadow);
-  --tabs-indicator-duration: 280ms;
-  --tabs-indicator-easing: cubic-bezier(0.22, 1, 0.36, 1);
-
-  --breadcrumbs-text: var(--muted);
-  --breadcrumbs-current: var(--foreground);
-  --breadcrumbs-font-size: 0.75rem;
-  --breadcrumbs-gap: 0.5rem;
-
-  /* Canonical aliases for legacy class names used by older POS components. */
-  --forest: var(--surface);
-  --forest-deep: #1e293b;
-  --ivory: var(--primary-contrast);
-  --sand: var(--surface);
-  --charcoal: #111827;
-  --terracotta: var(--danger);
-
-  /* Compatibility aliases consumed by @restaurant-pos/ui. */
-  --card-foreground: var(--foreground);
-  --primary-foreground: var(--primary-contrast);
-  /* The designer's `secondary` colour is written as --theme-secondary. Keep
-     the old surface fallback so unthemed builds look identical. */
-  --secondary: var(--theme-secondary, var(--surface));
-  --muted-foreground: var(--muted);
-  --destructive: var(--danger);
-  --input: var(--border);
-  --ring: var(--primary);
-  --gold: var(--warning);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --background: #0f172a;
-  --foreground: #f8fafc;
-  --card: #111827;
-  --surface: #1e293b;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0f172a;
-  --sidebar-muted: #334155;
-  --sidebar-active: #dbeafe;
-  --sidebar-border: #64748b;
-  --sidebar-icon: #334155;
-  --sidebar-indicator: #2563eb;
-  --border: #334155;
+  --background: #10141A;
+  --background-bottom: #1A2233;
+  --foreground: #FFFFFF;
+  --card: #1A1F27;
+  --card-solid: #1A1F27;
+  --surface: #232A34;
+  --surface-solid: #232A34;
+  --secondary-surface: #232A34;
+  --divider: rgba(255,255,255,0.08);
+  --sidebar: #1A1F27;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-muted: #A9B0BC;
+  --sidebar-active: #FFFFFF;
+  --sidebar-active-foreground: #10141A;
+  --sidebar-border: rgba(255,255,255,0.14);
+  --sidebar-icon: #A9B0BC;
+  --sidebar-indicator: #FFFFFF;
+  --border: rgba(255,255,255,0.14);
+  --line: rgba(255,255,255,0.14);
 
-  --primary: #60a5fa;
-  --primary-hover: #2563eb;
-  --primary-light: #1e293b;
-  --primary-contrast: #0f172a;
+  --primary: #FFFFFF;
+  --primary-hover: #E4E4E4;
+  --primary-light: #232A34;
+  --primary-contrast: #10141A;
+  --primary-readable: #FFFFFF;
 
-  --success: #86efac;
-  --success-bg: #14532d;
-  --warning: #fcd34d;
-  --warning-bg: #78350f;
-  --danger: #fca5a5;
-  --danger-bg: #7f1d1d;
-  --info: #93c5fd;
-  --info-bg: #1e3a8a;
+  --sidebar-hover: #232A34;
+  --sidebar-success: #FFFFFF;
+  --sidebar-warning: #FFFFFF;
+  --sidebar-danger: #FFFFFF;
 
-  --sidebar-success: #14532d;
-  --sidebar-warning: #78350f;
-  --sidebar-danger: #991b1b;
+  --success: #83A2DB;
+  --success-bg: rgba(131,162,219,0.2);
+  --warning: #E2A857;
+  --warning-bg: rgba(226,168,87,0.2);
+  --danger: #CE6969;
+  --danger-bg: rgba(206,105,105,0.2);
+  --info: #83A2DB;
+  --info-bg: rgba(131,162,219,0.2);
+  --on-status: #10141A;
 
-  --secondary-surface: #1e293b;
-  --divider: #1e293b;
-  --tabs-background: #1e293b;
-  --tabs-active-bg: color-mix(in srgb, var(--surface) 78%, var(--foreground));
-  --tabs-active-border: color-mix(in srgb, var(--foreground) 14%, transparent);
-  --tabs-active-shadow: 0 1px 2px rgb(0 0 0 / 35%);
-  --tabs-shadow: inset 0 1px 2px rgb(0 0 0 / 24%);
-  --muted: #94a3b8;
-  --subtle: #64748b;
-  --accent: #1e293b;
-  --gold: var(--warning);
-  --overlay: rgb(2 6 23 / 76%);
-  --shadow-card-value: 0 1px 2px rgb(0 0 0 / 24%), 0 8px 24px rgb(0 0 0 / 24%);
-  --shadow-lift-value: 0 12px 32px rgb(0 0 0 / 36%);
-  --shadow-sm-value: 0 1px 2px rgb(0 0 0 / 32%);
-  --shadow-md-value: 0 1px 2px rgb(0 0 0 / 28%), 0 4px 12px rgb(0 0 0 / 28%);
-  --shadow-lg-value: var(--shadow-lift-value);
+  --muted: #A9B0BC;
+  --subtle: #A9B0BC;
+  --accent: #232A34;
 
-  --forest: var(--surface);
-  --forest-deep: #1e293b;
-  --ivory: var(--primary-contrast);
-  --sand: var(--surface);
-  --charcoal: #111827;
-  --terracotta: var(--danger);
+  --overlay: rgba(16,20,26,0.62);
+  --shadow-card-value: 0 1px 0 rgba(0,0,0,0.2);
+  --shadow-lift-value: 0 12px 32px rgba(0,0,0,0.28);
+  --shadow-sm-value: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md-value: 0 8px 24px rgba(0,0,0,0.24);
+  --shadow-lg-value: 0 12px 32px rgba(0,0,0,0.28);
 
-  --card-foreground: var(--foreground);
-  --primary-foreground: var(--primary-contrast);
-  /* The designer's `secondary` colour is written as --theme-secondary. Keep
-     the old surface fallback so unthemed builds look identical. */
-  --secondary: var(--theme-secondary, var(--surface));
-  --muted-foreground: var(--muted);
-  --destructive: var(--danger);
-  --input: var(--border);
-  --ring: var(--primary);
+  --font-body: "Lufga", "Urbanist", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-tamil-face: "Noto Sans Tamil", "Lufga", "Urbanist", system-ui, sans-serif;
+
+  --button-primary-bg: var(--theme-button-primary, #FFFFFF);
+  --button-primary-text: var(--theme-button-primary-text, #10141A);
+  --button-primary-border: var(--theme-button-border, transparent);
+  --button-primary-hover-bg: var(--theme-button-primary-hover, #E4E4E4);
+  --button-primary-active-bg: var(--theme-button-active, #E4E4E4);
+  --button-primary-disabled-bg: var(--theme-button-disabled, rgba(255,255,255,0.18));
+  --button-secondary-bg: var(--theme-button-secondary, #232A34);
+  --button-secondary-text: var(--theme-button-secondary-text, #FFFFFF);
+  --button-secondary-hover-bg: var(--theme-button-hover, #2C3440);
+  --button-danger-bg: var(--theme-button-danger, #CE6969);
+  --button-danger-text: var(--theme-button-danger-text, #10141A);
+
+  --card-background: #1A1F27;
+  --card-text: #FFFFFF;
+  --card-border: rgba(255,255,255,0.12);
+  --card-shadow: none;
+
+  --input-background: #1A1F27;
+  --input-text: #FFFFFF;
+  --input-placeholder: #A9B0BC;
+  --input-border: rgba(255,255,255,0.22);
+  --input-focus-border: #FFFFFF;
+  --input-icon-color: #A9B0BC;
+  --input-disabled-background: #232A34;
+
+  --table-header-bg: transparent;
+  --table-header-text: #A9B0BC;
+  --table-row-bg: #1A1F27;
+  --table-alt-row-bg: #1A1F27;
+  --table-row-hover: #232A34;
+  --table-selected-row: rgba(255,255,255,0.08);
+  --table-border: rgba(255,255,255,0.1);
+
+  --badge-background: #232A34;
+  --badge-text: #FFFFFF;
+  --badge-border: rgba(255,255,255,0.14);
+
+  --modal-background: #1A1F27;
+  --modal-text: #FFFFFF;
+  --modal-border: rgba(255,255,255,0.12);
+  --dropdown-background: #1A1F27;
+  --dropdown-text: #FFFFFF;
+  --dropdown-border: rgba(255,255,255,0.12);
+  --dropdown-hover-bg: #232A34;
+  --tooltip-background: #FFFFFF;
+  --tooltip-text: #10141A;
 }
+
 
 @theme inline {
   --color-background: var(--background);
@@ -2778,142 +2655,36 @@ a.ui-button.ui-toggle-button[data-selected="true"] {
   }
 }
 
-/* ---------------------------------------------------------------------------
- * Skyview 2027 foundation. Every value below is mirrored from
- * @restaurant-pos/configuration (tokens.ts). This block is deliberately last
- * and unlayered so it wins over the legacy declarations above without having
- * to edit them. Theme-builder inline styles on <html> still win over it.
- * ------------------------------------------------------------------------- */
+/* Compatibility ramps (reference UI). Keep names for existing consumers. */
 :root,
 [data-theme="light"] {
-  --teal-50: #eefbf9;
-  --teal-100: #d5f4f0;
-  --teal-200: #abe9e1;
-  --teal-300: #77d8ce;
-  --teal-400: #41bdb3;
-  --teal-500: #1c9f97;
-  --teal-600: #0e7c86;
-  --teal-700: #0b646d;
-  --teal-800: #0b5058;
-  --teal-900: #0b4249;
-  --teal-950: #06272c;
+  --teal-50: #F3F6FB;
+  --teal-100: #E7EDF8;
+  --teal-200: #D3DDEF;
+  --teal-300: #B7C9E7;
+  --teal-400: #9DB5DF;
+  --teal-500: #83A2DB;
+  --teal-600: #5F84C8;
+  --teal-700: #4567A8;
+  --teal-800: #2F4A7A;
+  --teal-900: #1D2F4F;
+  --teal-950: #101A2B;
 
-  --ink-50: #f7f9f9;
-  --ink-100: #eef2f2;
-  --ink-200: #dbe4e4;
-  --ink-300: #bccdcd;
-  --ink-400: #8fa7a8;
-  --ink-500: #688385;
-  --ink-600: #4f696b;
-  --ink-700: #3f5456;
-  --ink-800: #2b3d40;
-  --ink-900: #1e2e31;
-  --ink-950: #121d20;
-
-  --background: var(--ink-50);
-  --foreground: var(--ink-950);
-  --card: #ffffff;
-  --surface: var(--ink-100);
-  --secondary-surface: var(--ink-100);
-  --divider: var(--ink-200);
-  --border: var(--ink-200);
-
-  --primary: var(--teal-600);
-  --primary-hover: var(--teal-700);
-  --primary-light: var(--teal-50);
-  --primary-contrast: #ffffff;
-  --primary-readable: var(--teal-700);
-  --ring: var(--teal-600);
-  --accent: var(--teal-50);
-
-  --success: #137a4d;
-  --success-bg: #e7f6ee;
-  --warning: #92610a;
-  --warning-bg: #fdf3de;
-  --danger: #b42318;
-  --danger-bg: #fdecea;
-  --info: #0e6ba8;
-  --info-bg: #e7f2fb;
-
-  --muted: var(--ink-600);
-  --subtle: var(--ink-600);
-  --muted-foreground: var(--muted);
-
-  --radius-xs: 0.25rem;
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1.25rem;
-
-  --shadow-xs: 0 1px 2px rgb(6 39 44 / 5%);
-  --shadow-sm: 0 1px 2px rgb(6 39 44 / 6%), 0 2px 6px rgb(6 39 44 / 4%);
-  --shadow-md: 0 2px 4px rgb(6 39 44 / 5%), 0 8px 20px rgb(6 39 44 / 7%);
-  --shadow-lg: 0 4px 8px rgb(6 39 44 / 6%), 0 16px 40px rgb(6 39 44 / 12%);
-  --shadow-overlay: 0 24px 64px rgb(6 39 44 / 24%);
-  --shadow-card-value: var(--shadow-sm);
-  --shadow-lift-value: var(--shadow-lg);
-  --shadow-md-value: var(--shadow-md);
-
-  --motion-fast: 150ms;
-  --motion-base: 200ms;
-  --motion-slow: 250ms;
-  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --font-body: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-
-  --overlay: rgb(6 39 44 / 52%);
-  --sidebar: var(--card);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-muted: var(--muted);
-  --sidebar-active: var(--primary-light);
-  --sidebar-indicator: var(--primary);
-  --sidebar-border: var(--ink-200);
-  --sidebar-hover: var(--ink-100);
+  --ink-50: #F7F7F8;
+  --ink-100: #EFEFF1;
+  --ink-200: #E4E4E4;
+  --ink-300: #D0D3D8;
+  --ink-400: #A9B0BC;
+  --ink-500: #7A808A;
+  --ink-600: #4B515C;
+  --ink-700: #343A45;
+  --ink-800: #232A34;
+  --ink-900: #1A1F27;
+  --ink-950: #10141A;
 }
-
 [data-theme="dark"] {
-  --background: var(--ink-950);
-  --foreground: var(--ink-50);
-  --card: var(--ink-900);
-  --surface: var(--ink-800);
-  --secondary-surface: var(--ink-800);
-  --divider: var(--ink-800);
-  --border: var(--ink-800);
-
-  --primary: var(--teal-300);
-  --primary-hover: var(--teal-200);
-  --primary-light: var(--teal-950);
-  --primary-contrast: var(--ink-950);
-  --primary-readable: var(--teal-200);
-  --ring: var(--teal-300);
-  --accent: var(--teal-950);
-
-  --success: #5ee0a3;
-  --success-bg: #0d3b2a;
-  --warning: #f5c451;
-  --warning-bg: #40310e;
-  --danger: #ff8a80;
-  --danger-bg: #481b18;
-  --info: #7cc4f5;
-  --info-bg: #102f45;
-
-  --muted: var(--ink-300);
-  --subtle: var(--ink-400);
-  --muted-foreground: var(--muted);
-
-  --overlay: rgb(2 12 14 / 72%);
-  --sidebar: var(--card);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-muted: var(--muted);
-  --sidebar-active: var(--teal-950);
-  --sidebar-indicator: var(--teal-300);
-  --sidebar-border: var(--ink-700);
-  --sidebar-hover: var(--ink-800);
-
-  --shadow-card-value: var(--shadow-sm);
-  --shadow-lift-value: var(--shadow-lg);
-  --shadow-md-value: var(--shadow-md);
+  --teal-500: #83A2DB;
+  --teal-400: #9DB5DF;
 }
 
 /* Density modes change geometry only, never semantics or content. */

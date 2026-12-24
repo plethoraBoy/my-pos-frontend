@@ -12,51 +12,46 @@ import { cn } from "./cn";
  * interaction states stay in sync. Theme-builder overrides remain token driven.
  */
 export const buttonVariants = cva(
-  "ui-button relative inline-flex shrink-0 items-center justify-center gap-[var(--button-icon-gap)] whitespace-nowrap rounded-[var(--button-primary-radius)] text-[length:var(--button-font-size)] font-semibold leading-none outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[var(--button-primary-focus-ring)] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[pending=true]:pointer-events-none data-[pending=true]:opacity-[var(--button-loading-opacity,0.7)]",
+  "ui-button relative inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium leading-none outline-none transition-[background-color,border-color,color,transform] duration-150 focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[pending=true]:pointer-events-none data-[pending=true]:opacity-[var(--button-loading-opacity,0.7)]",
   {
     variants: {
       variant: {
         primary:
-          "border border-[var(--button-primary-border)] bg-[var(--button-primary-bg)] text-[var(--button-primary-text)] shadow-[var(--button-primary-shadow)] hover:bg-[var(--button-primary-hover-bg)] hover:text-[var(--button-primary-hover-text)] active:bg-[var(--button-primary-active-bg)]",
+          "border border-transparent bg-primary text-primary-foreground shadow-none hover:bg-[var(--primary-hover)] active:translate-y-px",
         secondary:
-          "border border-[var(--button-primary-border)] bg-[var(--button-secondary-bg)] text-[var(--button-secondary-text)] hover:bg-[var(--button-secondary-hover-bg)] active:bg-[var(--button-secondary-hover-bg)]",
-        tertiary:
-          "text-[var(--button-secondary-text)] hover:bg-[var(--button-secondary-hover-bg)] active:bg-[var(--button-secondary-hover-bg)]",
+          "border border-[var(--border)] bg-[var(--card)] text-foreground hover:bg-[var(--surface)] active:translate-y-px",
+        tertiary: "text-muted hover:bg-[var(--surface)] active:bg-[var(--surface)]",
         outline:
-          "border border-[var(--button-primary-border)] bg-[var(--button-outline-bg)] text-[var(--button-secondary-text)] hover:bg-[var(--button-secondary-hover-bg)] active:bg-[var(--button-secondary-hover-bg)]",
-        ghost:
-          "bg-[var(--button-ghost-bg)] text-[var(--button-secondary-text)] hover:bg-[var(--button-secondary-hover-bg)] active:bg-[var(--button-secondary-hover-bg)]",
+          "border border-[var(--border)] bg-transparent text-foreground hover:bg-[var(--surface)] active:bg-[var(--surface)]",
+        ghost: "bg-transparent text-foreground hover:bg-[var(--surface)] active:bg-[var(--surface)]",
         danger:
-          "border border-[var(--button-danger-bg)] bg-[var(--button-danger-bg)] text-[var(--button-danger-text)] hover:bg-[var(--button-danger-hover-bg)] active:bg-[var(--button-danger-hover-bg)]",
+          "border border-transparent bg-[var(--danger)] text-[var(--on-status,#10141A)] hover:brightness-95 active:translate-y-px",
         "danger-soft":
-          "bg-[var(--toast-error-bg)] text-[var(--toast-error-text)] hover:bg-[var(--toast-error-bg)] active:bg-[var(--toast-error-bg)]",
-        /** Backwards-compatible alias for `danger`. */
+          "bg-[var(--danger-bg)] text-[var(--foreground)] hover:brightness-95",
         destructive:
-          "border border-[var(--button-danger-bg)] bg-[var(--button-danger-bg)] text-[var(--button-danger-text)] hover:bg-[var(--button-danger-hover-bg)] active:bg-[var(--button-danger-hover-bg)]",
-        /** Shape aliases; sizing and behaviour are resolved by `Button`. */
+          "border border-transparent bg-[var(--danger)] text-[var(--on-status,#10141A)] hover:brightness-95 active:translate-y-px",
         "icon-only":
-          "border border-[var(--button-primary-border)] bg-[var(--button-primary-bg)] text-[var(--button-primary-text)] shadow-[var(--button-primary-shadow)] hover:bg-[var(--button-primary-hover-bg)] active:bg-[var(--button-primary-active-bg)]",
+          "border border-[var(--border)] bg-[var(--card)] text-foreground hover:bg-[var(--surface)]",
         split:
-          "border border-[var(--button-primary-border)] bg-[var(--button-primary-bg)] text-[var(--button-primary-text)] shadow-[var(--button-primary-shadow)] hover:bg-[var(--button-primary-hover-bg)] active:bg-[var(--button-primary-active-bg)]",
+          "border border-transparent bg-primary text-primary-foreground hover:bg-[var(--primary-hover)]",
         success:
-          "border border-transparent bg-[var(--success)] text-[var(--primary-contrast)] hover:bg-[var(--success)] active:bg-[var(--success)]",
+          "border border-transparent bg-[var(--success)] text-[var(--on-status,#10141A)] hover:brightness-95",
         warning:
-          "border border-transparent bg-[var(--warning)] text-[var(--primary-contrast)] hover:bg-[var(--warning)] active:bg-[var(--warning)]",
+          "border border-transparent bg-[var(--warning)] text-[var(--on-status,#10141A)] hover:brightness-95",
         "success-soft":
-          "bg-[var(--success-bg)] text-[var(--success)] hover:bg-[var(--success-bg)] active:bg-[var(--success-bg)]",
+          "bg-[var(--success-bg)] text-foreground",
         "warning-soft":
-          "bg-[var(--warning-bg)] text-[var(--warning)] hover:bg-[var(--warning-bg)] active:bg-[var(--warning-bg)]",
-        /** Loading is a state alias for the primary action. */
+          "bg-[var(--warning-bg)] text-foreground",
         loading:
-          "border border-[var(--button-primary-border)] bg-[var(--button-primary-bg)] text-[var(--button-primary-text)] shadow-[var(--button-primary-shadow)]",
+          "border border-transparent bg-primary text-primary-foreground",
       },
       size: {
-        sm: "h-[calc(var(--button-height)-0.5rem)] px-[calc(var(--button-padding-x)-0.25rem)] text-xs",
-        md: "h-[var(--button-height)] px-[var(--button-padding-x)]",
-        lg: "h-[calc(var(--button-height)+0.25rem)] px-[calc(var(--button-padding-x)+0.25rem)]",
-        icon: "size-[var(--button-height)] p-0",
-        "icon-sm": "size-[calc(var(--button-height)-0.5rem)] p-0",
-        "icon-lg": "size-[calc(var(--button-height)+0.25rem)] p-0",
+        sm: "h-9 min-w-9 px-3 text-xs",
+        md: "h-11 min-h-11 px-5",
+        lg: "h-12 min-h-12 px-6",
+        icon: "size-11 min-h-11 min-w-11 p-0",
+        "icon-sm": "size-9 min-h-9 min-w-9 p-0",
+        "icon-lg": "size-12 min-h-12 min-w-12 p-0",
       },
       fullWidth: {
         true: "w-full",
@@ -68,7 +63,7 @@ export const buttonVariants = cva(
     defaultVariants: {
       variant: "primary",
       size: "md",
-    }
+    },
   }
 );
 

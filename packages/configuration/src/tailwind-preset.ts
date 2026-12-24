@@ -1,16 +1,14 @@
-// Import from the standalone palette/token module (never the barrel) so the
+﻿// Import from the standalone palette/token module (never the barrel) so the
 // preset cannot create a circular import for consumers of the package.
 import { DESIGN_TOKENS, RESTAURANT_PALETTE } from "./palette";
 import { SKYVIEW_TOKENS } from "./tokens";
 
 /**
- * The single cross-platform Tailwind vocabulary. Web loads it with Tailwind 4's
- * `@config` directive; NativeWind/mobile loads the same object as a preset.
- * Keep it a plain object (no functions/plugins) so both loaders can consume it.
+ * Cross-platform Tailwind vocabulary. Web loads it with Tailwind 4's `@config`
+ * directive; NativeWind/mobile loads the same object as a preset.
  *
- * Colours resolve through the runtime CSS variables first and use the concrete
- * RESTAURANT_PALETTE values as fallbacks, so a theme override stays live while
- * a client that has no token stylesheet still gets the correct brand colours.
+ * Colours resolve through runtime CSS variables first and use concrete
+ * RESTAURANT_PALETTE values as fallbacks.
  */
 const token = (name: string, fallback: string) => `var(${name}, ${fallback})`;
 
@@ -43,8 +41,26 @@ export const tailwindPreset = {
         input: token(DESIGN_TOKENS.color.input, palette.input),
         ring: token(DESIGN_TOKENS.color.ring, palette.ring),
         success: token(DESIGN_TOKENS.color.success, palette.success),
-        // The live floor board keeps its own fixed palette so it cannot drift
-        // with (or override) the theme designer tokens above.
+        warning: token(DESIGN_TOKENS.color.warning, palette.warning),
+        info: token(DESIGN_TOKENS.color.info, palette.info),
+        gold: palette.gold,
+        sand: palette.sand,
+        terracotta: palette.terracotta,
+        line: token("--border", palette.border),
+        surface: token("--surface", "rgba(255,255,255,0.45)"),
+        "primary-light": token("--primary-light", "rgba(255,255,255,0.7)"),
+        danger: token("--danger", SKYVIEW_TOKENS.color.coral),
+        "success-bg": token("--success-bg", "rgba(131,162,219,0.18)"),
+        "warning-bg": token("--warning-bg", "rgba(226,168,87,0.18)"),
+        "danger-bg": token("--danger-bg", "rgba(206,105,105,0.16)"),
+        "info-bg": token("--info-bg", "rgba(131,162,219,0.18)"),
+        ref: {
+          ink: SKYVIEW_TOKENS.color.ink,
+          blue: SKYVIEW_TOKENS.color.blue,
+          coral: SKYVIEW_TOKENS.color.coral,
+          amber: SKYVIEW_TOKENS.color.amber,
+          paper: SKYVIEW_TOKENS.color.white,
+        },
         live: {
           background: "#F3F4F6",
           canvas: "#E9EBEF",
@@ -55,11 +71,6 @@ export const tailwindPreset = {
           muted: "#6B7280",
           border: "#E5E7EB",
         },
-        warning: token(DESIGN_TOKENS.color.warning, palette.warning),
-        info: token(DESIGN_TOKENS.color.info, palette.info),
-        gold: palette.gold,
-        sand: palette.sand,
-        terracotta: palette.terracotta,
         teal: Object.fromEntries(
           [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((step) => [
             step,
@@ -79,6 +90,7 @@ export const tailwindPreset = {
         sans: [token(DESIGN_TOKENS.font.sans, SKYVIEW_TOKENS.type.font.sans)],
         tamil: [token(DESIGN_TOKENS.font.tamil, SKYVIEW_TOKENS.type.font.tamil)],
         mono: [SKYVIEW_TOKENS.type.font.mono],
+        money: [SKYVIEW_TOKENS.type.font.money],
       },
       fontSize: {
         micro: [SKYVIEW_TOKENS.type.size.micro, { lineHeight: "1rem" }],
@@ -108,7 +120,6 @@ export const tailwindPreset = {
         out: SKYVIEW_TOKENS.motion.ease.out,
       },
       minHeight: {
-        /** Shared 44px minimum hit area for icon-only and touch controls. */
         touch: "44px",
         hit: "44px",
       },

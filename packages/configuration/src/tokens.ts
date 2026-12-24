@@ -1,48 +1,62 @@
-/**
- * Skyview design tokens — the single source of truth for web, native and
- * desktop. Components must never contain a raw colour, radius or duration.
+﻿/**
+ * Skyview design tokens – single source of truth for web, desktop and mobile.
+ * Components must never contain a raw colour, radius or duration.
  *
- * The accent scale is the Skyview deep-teal brand (#0E7C86) expanded into an
- * accessible 50–950 ramp. Neutral surfaces are a cool ink ramp derived from
- * the same brand family. Every foreground/background pairing below meets
- * WCAG AA (4.5:1 for body text, 3:1 for large text and UI boundaries).
+ * Reference UI direction: calm premium restaurant operations. The ink color is
+ * the primary action/text color; blue/coral/amber carry status meaning.
  */
 
 export const SKYVIEW_TOKENS = {
   color: {
+    ink: "#10141A",
+    white: "#FFFFFF",
+    lightBgTop: "#E4E4E4",
+    lightBgBottom: "#BAC6E0",
+    panel: "rgba(255,255,255,0.45)",
+    card: "rgba(255,255,255,0.70)",
+    mutedText: "#4B515C",
+    blue: "#83A2DB",
+    coral: "#CE6969",
+    amber: "#E2A857",
+    darkBgTop: "#10141A",
+    darkBgBottom: "#1A2233",
+    darkCard: "#1A1F27",
+    darkRaised: "#232A34",
+    darkMuted: "#A9B0BC",
+    // Compatibility ramps (kept for existing token consumers).
     teal: {
-      50: "#eefbf9",
-      100: "#d5f4f0",
-      200: "#abe9e1",
-      300: "#77d8ce",
-      400: "#41bdb3",
-      500: "#1c9f97",
-      600: "#0e7c86",
-      700: "#0b646d",
-      800: "#0b5058",
-      900: "#0b4249",
-      950: "#06272c",
+      50: "#F3F6FB",
+      100: "#E7EDF8",
+      200: "#D3DDEF",
+      300: "#B7C9E7",
+      400: "#9DB5DF",
+      500: "#83A2DB",
+      600: "#5F84C8",
+      700: "#4567A8",
+      800: "#2F4A7A",
+      900: "#1D2F4F",
+      950: "#101A2B",
     },
     neutral: {
-      50: "#f7f9f9",
-      100: "#eef2f2",
-      200: "#dbe4e4",
-      300: "#bccdcd",
-      400: "#8fa7a8",
-      500: "#688385",
-      600: "#4f696b",
-      700: "#3f5456",
-      800: "#2b3d40",
-      900: "#1e2e31",
-      950: "#121d20",
+      50: "#F7F7F8",
+      100: "#EFEFF1",
+      200: "#E4E4E4",
+      300: "#D0D3D8",
+      400: "#A9B0BC",
+      500: "#7A808A",
+      600: "#4B515C",
+      700: "#343A45",
+      800: "#232A34",
+      900: "#1A1F27",
+      950: "#10141A",
     },
-    success: { light: "#137a4d", dark: "#5ee0a3" },
-    warning: { light: "#92610a", dark: "#f5c451" },
-    danger: { light: "#b42318", dark: "#ff8a80" },
-    info: { light: "#0e6ba8", dark: "#7cc4f5" },
+    success: { light: "#83A2DB", dark: "#83A2DB" },
+    warning: { light: "#E2A857", dark: "#E2A857" },
+    danger: { light: "#CE6969", dark: "#CE6969" },
+    info: { light: "#83A2DB", dark: "#83A2DB" },
   },
 
-  /** One 4/8px spatial scale. Keys are multiples of 4px, in rem. */
+  /** 4/8px spatial scale. */
   space: {
     0: "0",
     1: "0.25rem",
@@ -58,28 +72,31 @@ export const SKYVIEW_TOKENS = {
   },
 
   radius: {
-    xs: "0.25rem",
-    sm: "0.375rem",
-    md: "0.5rem",
-    lg: "0.75rem",
-    xl: "1rem",
-    "2xl": "1.25rem",
+    xs: "0.5rem",
+    sm: "0.75rem",
+    md: "1rem",
+    lg: "1.5rem",
+    xl: "2rem",
+    "2xl": "2rem",
     full: "9999px",
   },
 
   shadow: {
-    xs: "0 1px 2px rgb(6 39 44 / 5%)",
-    sm: "0 1px 2px rgb(6 39 44 / 6%), 0 2px 6px rgb(6 39 44 / 4%)",
-    md: "0 2px 4px rgb(6 39 44 / 5%), 0 8px 20px rgb(6 39 44 / 7%)",
-    lg: "0 4px 8px rgb(6 39 44 / 6%), 0 16px 40px rgb(6 39 44 / 12%)",
-    overlay: "0 24px 64px rgb(6 39 44 / 24%)",
+    xs: "0 1px 0 rgb(16 20 26 / 4%)",
+    sm: "0 1px 2px rgb(16 20 26 / 4%)",
+    md: "0 8px 24px rgb(16 20 26 / 6%)",
+    lg: "0 12px 32px rgb(16 20 26 / 8%)",
+    overlay: "0 24px 64px rgb(16 20 26 / 18%)",
   },
 
   type: {
     font: {
-      sans: '"Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif',
-      tamil: '"Noto Sans Tamil", "Inter Tight", system-ui, sans-serif',
+      // Lufga is preferred but no licensed Lufga files were found in repo assets.
+      // Urbanist is the self-hosted fallback family token; Tamil stays Noto Sans Tamil.
+      sans: '"Lufga", "Urbanist", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif',
+      tamil: '"Noto Sans Tamil", "Lufga", "Urbanist", system-ui, sans-serif',
       mono: '"Geist Mono", ui-monospace, "SFMono-Regular", monospace',
+      money: '"Urbanist", "Noto Sans Tamil", system-ui, sans-serif',
     },
     size: {
       micro: "0.6875rem",
@@ -87,41 +104,40 @@ export const SKYVIEW_TOKENS = {
       body: "0.875rem",
       bodyLg: "1rem",
       h4: "1.125rem",
-      h3: "1.375rem",
-      h2: "1.75rem",
-      h1: "2.125rem",
+      h3: "1.125rem",
+      h2: "1.5rem",
+      h1: "2rem",
       metric: "2.25rem",
-      metricLg: "3rem",
+      metricLg: "2.25rem",
     },
     tracking: {
-      tight: "-0.03em",
-      heading: "-0.022em",
+      tight: "-0.01em",
+      heading: "-0.01em",
       normal: "0",
-      wide: "0.04em",
+      wide: "0",
     },
   },
 
   motion: {
-    duration: { fast: "150ms", base: "200ms", slow: "250ms" },
+    duration: { fast: "120ms", base: "180ms", slow: "220ms" },
     ease: {
-      spring: "cubic-bezier(0.22, 1, 0.36, 1)",
+      spring: "cubic-bezier(0.2, 0.8, 0.2, 1)",
       out: "cubic-bezier(0.16, 1, 0.3, 1)",
       inOut: "cubic-bezier(0.4, 0, 0.2, 1)",
     },
   },
 
-  /** Density is driven by data-density on the root shell, not by components. */
   density: {
     comfortable: {
-      controlHeight: "2.5rem",
+      controlHeight: "2.75rem",
       minHitArea: "2.75rem",
       cardPadding: "1.25rem",
       gridGap: "1rem",
       pagePadding: "1.5rem",
     },
     compact: {
-      controlHeight: "2rem",
-      minHitArea: "2.25rem",
+      controlHeight: "2.25rem",
+      minHitArea: "2.75rem",
       cardPadding: "0.875rem",
       gridGap: "0.75rem",
       pagePadding: "1rem",
@@ -146,41 +162,42 @@ export const SKYVIEW_TOKENS = {
   },
 } as const;
 
-/** Semantic roles resolved for each appearance. Consumed by CSS variables. */
 export const SKYVIEW_THEMES = {
   light: {
-    background: SKYVIEW_TOKENS.color.neutral[50],
-    foreground: SKYVIEW_TOKENS.color.neutral[950],
-    card: "#ffffff",
-    surface: SKYVIEW_TOKENS.color.neutral[100],
-    border: SKYVIEW_TOKENS.color.neutral[200],
-    muted: SKYVIEW_TOKENS.color.neutral[600],
-    subtle: SKYVIEW_TOKENS.color.neutral[600],
-    primary: SKYVIEW_TOKENS.color.teal[600],
-    primaryHover: SKYVIEW_TOKENS.color.teal[700],
-    primarySubtle: SKYVIEW_TOKENS.color.teal[50],
-    onPrimary: "#ffffff",
-    success: SKYVIEW_TOKENS.color.success.light,
-    warning: SKYVIEW_TOKENS.color.warning.light,
-    danger: SKYVIEW_TOKENS.color.danger.light,
-    info: SKYVIEW_TOKENS.color.info.light,
+    background: SKYVIEW_TOKENS.color.lightBgTop,
+    backgroundBottom: SKYVIEW_TOKENS.color.lightBgBottom,
+    foreground: SKYVIEW_TOKENS.color.ink,
+    card: SKYVIEW_TOKENS.color.white,
+    surface: SKYVIEW_TOKENS.color.panel,
+    border: "rgba(16,20,26,0.12)",
+    muted: SKYVIEW_TOKENS.color.mutedText,
+    subtle: SKYVIEW_TOKENS.color.mutedText,
+    primary: SKYVIEW_TOKENS.color.ink,
+    primaryHover: "#232A34",
+    primarySubtle: "rgba(255,255,255,0.7)",
+    onPrimary: SKYVIEW_TOKENS.color.white,
+    success: SKYVIEW_TOKENS.color.blue,
+    warning: SKYVIEW_TOKENS.color.amber,
+    danger: SKYVIEW_TOKENS.color.coral,
+    info: SKYVIEW_TOKENS.color.blue,
   },
   dark: {
-    background: SKYVIEW_TOKENS.color.neutral[950],
-    foreground: SKYVIEW_TOKENS.color.neutral[50],
-    card: SKYVIEW_TOKENS.color.neutral[900],
-    surface: SKYVIEW_TOKENS.color.neutral[800],
-    border: SKYVIEW_TOKENS.color.neutral[800],
-    muted: SKYVIEW_TOKENS.color.neutral[300],
-    subtle: SKYVIEW_TOKENS.color.neutral[400],
-    primary: SKYVIEW_TOKENS.color.teal[300],
-    primaryHover: SKYVIEW_TOKENS.color.teal[200],
-    primarySubtle: SKYVIEW_TOKENS.color.teal[950],
-    onPrimary: SKYVIEW_TOKENS.color.neutral[950],
-    success: SKYVIEW_TOKENS.color.success.dark,
-    warning: SKYVIEW_TOKENS.color.warning.dark,
-    danger: SKYVIEW_TOKENS.color.danger.dark,
-    info: SKYVIEW_TOKENS.color.info.dark,
+    background: SKYVIEW_TOKENS.color.darkBgTop,
+    backgroundBottom: SKYVIEW_TOKENS.color.darkBgBottom,
+    foreground: SKYVIEW_TOKENS.color.white,
+    card: SKYVIEW_TOKENS.color.darkCard,
+    surface: SKYVIEW_TOKENS.color.darkRaised,
+    border: "rgba(255,255,255,0.14)",
+    muted: SKYVIEW_TOKENS.color.darkMuted,
+    subtle: SKYVIEW_TOKENS.color.darkMuted,
+    primary: SKYVIEW_TOKENS.color.white,
+    primaryHover: "#E4E4E4",
+    primarySubtle: SKYVIEW_TOKENS.color.darkRaised,
+    onPrimary: SKYVIEW_TOKENS.color.ink,
+    success: SKYVIEW_TOKENS.color.blue,
+    warning: SKYVIEW_TOKENS.color.amber,
+    danger: SKYVIEW_TOKENS.color.coral,
+    info: SKYVIEW_TOKENS.color.blue,
   },
 } as const;
 

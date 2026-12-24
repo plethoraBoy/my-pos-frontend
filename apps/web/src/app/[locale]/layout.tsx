@@ -5,11 +5,26 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import Script from "next/script";
 import { notFound } from "next/navigation";
+import { Urbanist, Noto_Sans_Tamil } from "next/font/google";
 import LocaleProvider from "@/components/providers/LocaleProvider";
 import ServiceWorkerRegister from "@/components/providers/ServiceWorkerRegister";
 import { routing } from "@/i18n/routing";
 import { COMPONENTS } from "@/lib/theme/componentRegistry";
 import "../globals.css";
+
+const urbanist = Urbanist({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans-runtime",
+  display: "swap",
+});
+
+const notoTamil = Noto_Sans_Tamil({
+  subsets: ["tamil"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-tamil-runtime",
+  display: "swap",
+});
 
 const themeFallbacksJson = JSON.stringify(THEME_SCRIPT_FALLBACKS);
 
@@ -99,7 +114,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0B2B33",
+  themeColor: "#10141A",
 };
 
 export async function generateMetadata({
@@ -133,7 +148,7 @@ export default async function LocaleLayout({
           {themeScript + themeBuilderScript}
         </Script>
       </head>
-      <body className="app-shell">
+      <body className={`app-shell ${urbanist.variable} ${notoTamil.variable}`}>
         <LocaleProvider initialLocale={locale as Locale}>{children}</LocaleProvider>
         <ServiceWorkerRegister />
       </body>

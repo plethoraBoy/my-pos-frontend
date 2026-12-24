@@ -296,7 +296,7 @@ export default function TenantAdminPage() {
                 </select>
               </Field>
             </div>
-            <div className="mt-3 flex justify-end"><Button size="sm" variant="outline" disabled={!staffForm.userId.trim() || !staffForm.branchId || addStaff.isPending} onClick={() => addStaff.mutate()}><UserPlus size={14} aria-hidden /> Assign staff</Button></div>
+            <div className="mt-3 flex justify-end"><Button size="sm" variant="outline" disabled={!staffForm.userId.trim() || !staffForm.branchId || addStaff.isPending} onClick={() => addStaff.mutate()}><CircleUserRound size={14} aria-hidden /> Assign staff</Button></div>
           </div>
         </div>
       </section>

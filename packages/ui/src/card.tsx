@@ -4,14 +4,17 @@ import { cn } from "./cn";
 
 /** Semantic prominence levels for shared cards. */
 export const cardVariants = cva(
-  "ui-card min-w-0 rounded-[var(--card-radius)] border-[length:var(--card-border-width)] border-[var(--card-border)] bg-[var(--card-background)] text-[var(--card-text)]",
+  "sv-bento-card min-w-0 rounded-[24px] border border-[var(--border)] bg-[var(--card)] shadow-none flex flex-col gap-2 p-[var(--card-padding)]",
   {
     variants: {
       variant: {
-        default: "shadow-[var(--card-shadow)]",
-        secondary: "bg-[var(--surface)]",
-        tertiary: "shadow-[var(--card-shadow)]",
+        default: "",
+        secondary: "bg-[var(--surface)] backdrop-blur-[2px]",
+        tertiary: "shadow-none bg-transparent",
+        hero:
+          "bg-[var(--card)]",
         transparent: "border-transparent bg-transparent shadow-none",
+        panel: "rounded-[32px] bg-[var(--surface)] backdrop-blur-[2px]",
       },
     },
     defaultVariants: { variant: "default" },
@@ -51,7 +54,6 @@ export const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttribut
         "ui-card__title text-[length:var(--card-title-size)] font-semibold tracking-tight",
         className
       )}
-      {...props}
     />
   )
 );
@@ -67,7 +69,6 @@ export const CardDescription = React.forwardRef<
       "ui-card__description text-[length:var(--card-description-size)] text-muted",
       className
     )}
-    {...props}
   />
 ));
 CardDescription.displayName = "CardDescription";

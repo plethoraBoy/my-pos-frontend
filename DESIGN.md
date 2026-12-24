@@ -1,70 +1,84 @@
-# Skyview POS design direction
+﻿# Skyview POS design direction
 
-This file records the visual direction already present in the product. It is the direction used by web, Electron desktop, and Android clients. Do not introduce a second visual system.
+This file is the single visual direction for web, desktop, and Android. Do not introduce a second visual system.
 
-Reading this as: an operational restaurant management console for staff on terminals, tablets, and phones, in a calm and dense utilitarian style, dial ENERGY 1 / RHYTHM 1 / MOTION 1.
+Reading this as: a restaurant operations product with a calm, premium, light-glass service feel on admin surfaces and dense, high-clarity controls on POS/kitchen/table workflows. Dial: ENERGY 1 / RHYTHM 1 / MOTION 1.
 
 ## Identity
 
-The product is Skyview POS, branded as "Skyview POS / Restaurant OS". The official mark is the chef-figure wordmark in `brand/source/logo-white.svg` and its derived variants. Do not regenerate or approximate the logo.
-
-Brand colors from `brand/brand.config.json`:
-
-- ink `#12333B`: primary brand text and dark surfaces.
-- accent `#0E7C86`: the single deliberate accent, used for active state and primary actions.
-- icon background `#0B2B33`: dark icon plates.
-
-These are brand colors, not a UI gradient. No gradient, glow, or decorative pattern is part of the identity.
+The product is Skyview POS. Keep the existing Skyview logo/mark assets in `brand/` and app brand components. Do not use SugarCRM branding, RON Design marks, stock portraits, or mockup copy/typos.
 
 ## Palette and tokens
 
-The active UI palette lives in `@restaurant-pos/configuration` (`packages/configuration/src/palette.ts`). CSS custom properties are enumerated in `DESIGN_TOKENS`; concrete light and dark values are in `RESTAURANT_PALETTE`. Do not hardcode hex values in components.
+The active UI tokens live in `@restaurant-pos/configuration` (`packages/configuration/src/tokens.ts`, `palette.ts`, `tailwind-preset.ts`) and CSS variables in `packages/ui/src/styles/tokens.css`. Components must not contain raw hex values.
 
-Semantic color roles: background, foreground, card, primary, secondary, muted, accent, destructive, border, input, ring, success, warning, info. Status colors carry meaning, never decoration. Use token roles, not raw brand colors, for status.
+### Light
+- Ink `#10141A`: primary text, primary buttons, active nav, selected tile.
+- App background: vertical gradient `#E4E4E4` to `#BAC6E0`.
+- Panel: white 45%. Card: white 70%. Solid `#FFFFFF` for tables, POS grid, inputs, dialogs.
+- Muted text: `#4B515C`.
+- Blue `#83A2DB`: done/ready/paid/info.
+- Coral `#CE6969`: active/needs action/late/destructive.
+- Amber `#E2A857`: warning/on hold/low stock.
 
-Active palette is limited to neutral surfaces, one ink color, one accent, and functional status colors. Do not add a second accent.
+### Dark
+- Background: `#10141A` to `#1A2233`.
+- Cards: `#1A1F27`. Raised surfaces: `#232A34`.
+- Text: `#FFFFFF`. Muted: `#A9B0BC`.
+- Primary pill in dark mode becomes white with ink text.
+
+### Status and contrast
+- Text on blue, coral, or amber is ink, never white.
+- No small blue or coral text on light surfaces.
+- Every status uses a word or icon in addition to color.
+- Visible focus ring everywhere. Input borders at least 3:1 against adjacent surfaces.
 
 ## Typography
 
-Use `--font-sans` for UI text and `--font-tamil` for Tamil content. Type sizes are tokenized as micro, caption, and metric. Keep labels short and literal. Do not use uppercase tracked labels or monospace as an aesthetic. Write copy that names the restaurant action: "Send KOT", "Generate bill", "Record payment".
+- Primary UI family: Lufga 400/500/600 via `next/font/local` only when licensed files already exist in the repo. If not present, use self-hosted Urbanist (licensed/local files only) and keep the family behind one token.
+- Tamil: Noto Sans Tamil.
+- Check ₹ and tabular figures; if the primary family lacks them, money uses a fallback that has them.
+- Scale: page title 32/600, panel title 18/500, body 14/400, caption 12/400, metric 36/500.
+- Sentence case. No uppercase tracked labels as decoration.
 
-## Space, radius, and controls
+## Shape, depth, iconography
 
-Use `--space-page`, `--space-panel`, and `--space-card` for density. Radius uses the `xs` to `xl` token scale. Control height and minimum hit area come from `--theme-control-height` and `--theme-control-min-hit-area`.
+- Panels 32px radius, cards/tiles 24px, inputs 16px.
+- Buttons, pills, and icon buttons fully round.
+- Separate layers with translucency and 1px hairlines, not heavy shadows.
+- Lucide icons, 1.5 stroke.
+- Backdrop blur on overlays only.
+- Motion for state changes only; respect `prefers-reduced-motion`.
 
-Dense tables and POS grids are intentional: staff scan many orders per shift. Do not inflate cards or add whitespace to imitate marketing layouts. Touch targets must stay at least 44 px on mobile and tablet.
+## Layout
 
-## Component rules
+- App shell: top bar (logo left; centred nav Dashboard/POS/Tables/Orders/Kitchen/Inventory/Reports/More; active item solid ink pill; right side branch, EN/TA, sync/offline, round search, round notifications with coral dot, avatar menu). Overflow goes into More.
+- More contains all 13 sections, grouped and searchable.
+- Left rail: round icon buttons for current section screens with tooltips; back at top; light/dark toggle at bottom; active is an ink circle.
+- Large page title under the top bar.
+- Tablet: rail becomes a drawer. Phone: bottom bar (Dashboard, POS, Orders, Kitchen, More) with safe-area padding.
+- `config/navigation.ts` and permissions decide what appears.
+
+## Components
 
 - Reuse `@restaurant-pos/ui` primitives and existing app components before adding new ones.
-- Every interactive element is a native button or link with a real action, a visible label, hover, active, focus, and disabled states. No clickable `div`.
-- Data views provide empty, loading, and error states that name the cause and the next action.
-- Tables show columns needed for the operator decision and paginate server-side.
+- Signature components: Panel, Notched panel, Flow board, Step row, Tile grid, Data table, Half-donut chart.
+- Every interactive element is a native button/link with visible label, hover, active, focus, disabled states.
+- Data views provide empty, loading, and error states with a next action.
+- Tables show only decision-relevant columns and paginate server-side.
 - Dialogs are closable with Escape and return focus to the trigger.
-- Do not add a card, badge, icon, or animation that does not carry information.
-- Never show fabricated numbers. Every figure comes from a database record or is not shown.
+- No fabricated numbers. Use real data or an explicit empty state.
 
-## Motion
+## Responsive
 
-MOTION 1. Motion is limited to state changes that need attention: focus, hover, opening a dialog, and sync progress. No loops, no entrance choreography, no parallax. Respect `prefers-reduced-motion: reduce`.
-
-## Responsive behavior
-
-Layouts must work at 360, 390, 430, 768, 1024, 1366, and 1920 px without horizontal overflow or clipped controls. Tables become scrollable labelled regions on narrow screens. The mobile navigation is a bottom bar with safe-area padding; dialogs and toasts stack above it. POS cart actions stay reachable while offline banners and the nav are present.
+Layouts must work at 360, 390, 430, 768, 1024, 1366, and 1920 px with no horizontal overflow or clipped controls. Tables become labelled scroll regions on narrow screens. POS cart actions stay reachable with offline banners/nav present.
 
 ## Platform differences
 
-- Web: full administration, reports, and POS. Same-origin `/api` rewrite to the configured backend.
-- Desktop: dedicated terminal. Keyboard shortcuts, touchscreen targets, local queue, printer and cash drawer bridge. The renderer talks to the backend through the validated IPC client, not direct tokens.
-- Android: role-scoped. Waiter and captain screens work on the restaurant LAN; admin and manager screens use mobile internet with explicit authorization. Native controls and NativeWind follow the same tokens.
+- Web: full administration, reports, and POS.
+- Desktop: same web UI with keyboard/touch terminal behavior; renderer uses validated IPC client.
+- Android: same tokens/components; bottom bar and bottom sheets replace top nav/rail; flow steps stack vertically without connectors.
 
 ## Accessibility
 
-WCAG AA contrast is required in both light and dark themes. Keep focus indicators visible. Every form field has a visible label. Icon-only buttons have an accessible name. Tamil and English carry equal weight.
-
-## Reason log
-
-- Calm dials: staff need predictable controls during service, not visual spectacle.
-- Teal accent: it is the existing restaurant brand, used only for active state and primary actions.
-- Dense tables: the operating target is about 1,000 orders per day, so scanning speed matters.
-- Native controls: keyboard, touch, and screen reader operation are part of the job, not decoration.
+WCAG AA contrast in light and dark themes. Keyboard and screen-reader friendly. Visible labels, accessible names for icon-only buttons, Tamil/English parity.

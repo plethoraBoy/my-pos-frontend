@@ -487,9 +487,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   key={section.id}
                   type="button"
                   className={cn(
-                    "sv-rail-button grid size-10 flex-none place-items-center rounded-[var(--radius-md)] border border-transparent text-[var(--deck-muted)] outline-none transition-[background-color,color] duration-150 ease-out hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] focus-visible:bg-[var(--sidebar-hover)] focus-visible:text-[var(--deck-ink)] motion-reduce:transition-none",
-                    selected &&
-                      "sv-rail-button--active border-[color:var(--deck-line)] bg-[var(--sidebar-hover)] text-[var(--primary)]",
+                    "sv-rail-button grid size-10 flex-none place-items-center rounded-[var(--radius-md)] border-2 border-text text-[var(--deck-muted)] outline-none transition-[background-color,color] duration-150 ease-out hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] focus-visible:bg-[var(--sidebar-hover)] focus-visible:text-[var(--deck-ink)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none",
+                    selected && "sv-rail-button--active border-border bg-[var(--sidebar-hover)] text-[var(--primary)]",
                   )}
                   onClick={() => selectNavSection(section.id)}
                   aria-label={section.label}
@@ -504,7 +503,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               type="button"
               data-sidebar-toggle
               className={cn(
-                "sv-sidebar__collapse size-10 flex-none place-items-center rounded-[var(--radius-md)] text-[var(--deck-muted)] outline-none hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)]",
+                "sv-sidebar__collapse size-10 flex-none place-items-center rounded-[var(--radius-md)] border border-text text-[var(--deck-muted)] outline-none hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] focus-visible:bg-[var(--sidebar-hover)] focus-visible:text-[var(--deck-ink)] motion-reduce:transition-none",
                 sidebarCollapsed ? "mt-auto grid" : "hidden",
               )}              onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
               aria-label={t("app.shell.expandSidebar")}
@@ -560,10 +559,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                             if (item.id) recordVisit(item.id);
                           }}
                           className={cn(
-                            "sv-nav-link flex min-h-9 items-center gap-2.5 rounded-[var(--radius-md)] px-2.5 text-[13px] font-medium text-[var(--deck-muted)] no-underline outline-none transition-[background-color,color] duration-150 ease-out hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] focus-visible:bg-[var(--sidebar-hover)] focus-visible:text-[var(--deck-ink)] motion-reduce:transition-none",
+                            "sv-nav-link flex min-h-9 items-center gap-2.5 rounded-[var(--radius-md)] px-2.5 text-[13px] font-medium text-[var(--deck-muted)] no-underline outline-none transition-[background-color,color] duration-150 ease-out hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] focus-visible:bg-[var(--sidebar-hover)] focus-visible:text-[var(--deck-ink)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none",
                             item.prominent && !active && "bg-[var(--sidebar-hover)]/40 font-semibold text-[var(--deck-ink)]",
                             active &&
-                              "sv-nav-link--active bg-[var(--sv-nav-active-bg)] font-semibold text-[var(--sv-nav-active-fg)] shadow-[inset_2px_0_0_var(--primary)] hover:bg-[var(--sv-nav-active-bg)] hover:text-[var(--sv-nav-active-fg)]",
+                              "sv-nav-link--active bg-[var(--sv-nav-active-bg)] font-semibold text-[var(--sv-nav-active-fg)] shadow-[inset_2px_0_0 var(--primary)] hover:bg-[var(--sv-nav-active-bg)] hover:text-[var(--sv-nav-active-fg)]",
                           )}
                           data-active={active ? "true" : undefined}
                           aria-current={active ? "page" : undefined}
