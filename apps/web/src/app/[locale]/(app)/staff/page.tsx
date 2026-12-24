@@ -47,7 +47,8 @@ export default function StaffPage() {
   const money = useMoney();
   const dateTime = useDateTime();
   const queryClient = useQueryClient();
-  const currentUserId = useAuthStore((state) => state.user?.id);
+  const currentUser = useAuthStore((state) => state.user);
+  const currentUserId = currentUser?.id;
   const { can, isSuperAdmin } = usePermissions();
   const { toast } = useToast();
   const apiError = useApiErrorMessage();
@@ -201,7 +202,7 @@ export default function StaffPage() {
             <DeckMetric label={t("common.labels.role")} value={roles?.length ?? 0} />
             <DeckMetric label={t("staff.attendance.onShift")} value={onShiftCount} />
           </div>
-          <AttendancePanel userId={currentUserId} records={attendanceRecords} />
+          <AttendancePanel userId={currentUserId} userName={currentUser?.name} records={attendanceRecords} />
         </DeckPanel>
       </div>
 
