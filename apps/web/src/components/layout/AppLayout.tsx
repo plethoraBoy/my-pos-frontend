@@ -33,6 +33,7 @@ import {
   DropdownTrigger,
 } from "@restaurant-pos/ui";
 import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
+import { PageFrame } from "@/components/layout/PagePrimitives";
 import NavSearchDialog from "@/components/layout/NavSearchDialog";
 import NotificationCenterDialog from "@/components/layout/NotificationCenterDialog";
 import ThemeSwitcher from "@/components/layout/ThemeSwitcher";
@@ -784,7 +785,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </header>
 
         <main id="main-content" className="deck-main">
-          {children}
+          <PageFrame fullBleed={terminalMode || pathname === "/pos" || pathname.startsWith("/pos/")}>
+            {children}
+          </PageFrame>
         </main>
       </div>
 

@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { Pencil } from "lucide-react";
 import { EmptyState, ErrorState, LoadingState } from "@/components/common/PageStates";
+import { PageHeader } from "@/components/layout/PagePrimitives";
 import { useApiErrorMessage } from "@/hooks/useApiErrorMessage";
 import api from "@/lib/api";
 import { queryKeys, queryOptionsFor } from "@/lib/query/keys";
@@ -92,12 +93,7 @@ export default function TaxesPage() {
 
   return (
     <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-5">
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">{nav("taxes")}</h1>
-          <p className="mt-1 text-sm text-muted">{settings("sections.tax")}</p>
-        </div>
-      </div>
+      <PageHeader title={nav("taxes")} subtitle={settings("sections.tax")} />
 
       <section className="panel">
         <div className="panel-header">

@@ -15,6 +15,7 @@ import {
   Wifi,
 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
+import { PageHeader } from "@/components/layout/PagePrimitives";
 import { absoluteApkUrl, MOBILE_APK_URL } from "@/lib/mobile-app";
 
 interface MobileConfig {
@@ -120,24 +121,24 @@ export default function MobileAppPage() {
 
   return (
     <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-5">
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">{t("title")}</h1>
-          <p className="muted text-sm">{t("subtitle")}</p>
-        </div>
-        <button
-          type="button"
-          className="btn-secondary"
-          onClick={() => {
-            setDetecting(true);
-            setRefreshToken((value) => value + 1);
-          }}
-          disabled={detecting}
-        >
-          <RefreshCw size={16} className={detecting ? "animate-spin" : ""} aria-hidden />
-          {t("refresh")}
-        </button>
-      </div>
+      <PageHeader
+        title={t("title")}
+        subtitle={t("subtitle")}
+        actions={(
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => {
+              setDetecting(true);
+              setRefreshToken((value) => value + 1);
+            }}
+            disabled={detecting}
+          >
+            <RefreshCw size={16} className={detecting ? "animate-spin" : ""} aria-hidden />
+            {t("refresh")}
+          </button>
+        )}
+      />
 
       <section className="panel">
         <div className="panel-header">

@@ -9,6 +9,7 @@ use skyview_tauri_lib::core::auth::Secrets;
 use skyview_tauri_lib::core::db::{Database, NewOperation};
 use skyview_tauri_lib::core::http::{client, perform, ApiRequest, ApiResponse};
 use skyview_tauri_lib::core::sync::SyncEngine;
+use skyview_tauri_lib::core::worker;
 use std::path::PathBuf;
 use std::sync::Arc;
 use tokio::runtime::Runtime;
@@ -213,7 +214,7 @@ impl NativeApp {
             api_base.clone(),
         ));
         let token = secrets.access_token();
-        Self {
+        let app = Self {
             rt: Runtime::new().expect("tokio runtime"),
             db,
             secrets,
@@ -230,7 +231,10 @@ impl NativeApp {
             form: Vec::new(),
             menu: Vec::new(),
             cart: Vec::new(),
-        }
+        };
+        let prepared = worker::prepare(app.sync.clone(), app.api_base.clone());
+        app.rt.spawn(prepared.task);
+        app
     }
 
     fn request(
@@ -413,11 +417,13 @@ impl NativeApp {
             .iter()
             .map(|(id, name, price, qty)| json!({ "itemId": id, "name": name, "price": price, "quantity": qty }))
             .collect();
-        let total: f64 = self
+        // Sum in integer minor units so repeated float addition cannot drift a cent.
+        let total_minor: i64 = self
             .cart
             .iter()
-            .map(|(_, _, price, qty)| price * *qty as f64)
+            .map(|(_, _, price, qty)| (price * 100.0).round() as i64 * *qty as i64)
             .sum();
+        let total = total_minor as f64 / 100.0;
         let payload = json!({
             "localId": local_id,
             "lines": lines,

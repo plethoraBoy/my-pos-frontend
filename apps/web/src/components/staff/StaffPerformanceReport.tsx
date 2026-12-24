@@ -10,6 +10,7 @@ import { splitDurationMinutes } from "@/lib/staff/attendance";
 import { summarizeStaffPerformance, type StaffMemberSummary } from "@/lib/staff/performance";
 import type { AttendanceRecord, StaffUserRecord } from "@/lib/staff/types";
 import { EmptyState, ErrorState, LoadingState } from "@/components/common/PageStates";
+import { SectionHeading } from "@/components/layout/PagePrimitives";
 import { useAuthStore } from "@/store/authStore";
 
 export default function StaffPerformanceReport() {
@@ -40,9 +41,7 @@ export default function StaffPerformanceReport() {
 
   return (
     <section className="space-y-3">
-      <div className="page-header">
-        <h2 className="section-title">{t("staff.sections.performance")}</h2>
-      </div>
+      <SectionHeading title={t("staff.sections.performance")} />
 
       {summary.total === 0 && <EmptyState label={t("common.states.empty")} />}
 

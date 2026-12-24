@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { createUuid } from "@restaurant-pos/business-logic";
@@ -25,10 +25,12 @@ import api from "@/lib/api";
 import { useMoney } from "@/lib/format";
 import { useAuthStore } from "@/store/authStore";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
+import { BentoGrid, BentoCard, BentoMetricCard } from "@/components/ui/bento";
 import { ErrorState, LoadingSkeleton } from "@/components/common/PageStates";
 import { DialogActions } from "@/components/common/DialogActions";
 import { setHash, useHash } from "@/hooks/useHash";
 import { useApiErrorMessage } from "@/hooks/useApiErrorMessage";
+import { PageHeader } from "@/components/layout/PagePrimitives";
 
 const statuses = ["PENDING", "ACCEPTED", "PREPARING", "READY", "SERVED", "COMPLETED", "CANCELLED"] as const;
 const methods = ["CASH", "UPI", "CARD", "QR", "ONLINE"] as const;
@@ -84,7 +86,7 @@ const statusBadgeClass: Record<string, string> = {
 };
 
 function deltaPercent(current: number, previous: number): string {
-  if (previous <= 0) return current > 0 ? "New" : "—";
+  if (previous <= 0) return current > 0 ? "New" : "â€”";
   const pct = ((current - previous) / previous) * 100;
   return `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
 }
@@ -211,10 +213,10 @@ export default function OrdersPage() {
 
   const stats = statsQuery.data;
   const today = stats?.today;
-  const deltaOrders = stats ? deltaPercent(today?.total ?? 0, stats.yesterday.total) : "—";
-  const deltaRevenue = stats ? deltaPercent(today?.revenue ?? 0, stats.yesterday.revenue) : "—";
+  const deltaOrders = stats ? deltaPercent(today?.total ?? 0, stats.yesterday.total) : "â€”";
+  const deltaRevenue = stats ? deltaPercent(today?.revenue ?? 0, stats.yesterday.revenue) : "â€”";
   const completionPct =
-    today && today.total > 0 ? `${Math.round((today.completed / today.total) * 100)}%` : "—";
+    today && today.total > 0 ? `${Math.round((today.completed / today.total) * 100)}%` : "â€”";
 
   const exportCsv = () => {
     const rows = [
@@ -225,7 +227,7 @@ export default function OrdersPage() {
         t(`orders.types.${order.type}`),
         String(order.itemCount ?? order.items?.length ?? 0),
         new Date(order.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        order.payment?.method ? t(`orders.methods.${order.payment.method}`) : "—",
+        order.payment?.method ? t(`orders.methods.${order.payment.method}`) : "â€”",
         String(order.total ?? 0),
         t(`orders.statuses.${order.status}`),
       ]),
@@ -242,11 +244,11 @@ export default function OrdersPage() {
 
   return (
     <div className="space-y-5">
-      <div className="page-header">
-        <div className="min-w-0">
-          <h1 className="page-title">{t("orders.title")}</h1>
-          <p className="page-subtitle">{t("orders.details")}</p>
-        </div>
+      <PageHeader
+        eyebrow={t("nav.orders", { defaultValue: "Orders" })}
+        title={t("orders.title")}
+        subtitle={t("orders.details")}
+        actions={(
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex h-9 w-56 items-center gap-2 rounded-full border border-line bg-surface px-3 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30">
             <Search size={14} aria-hidden className="shrink-0 text-muted" />
@@ -291,7 +293,8 @@ export default function OrdersPage() {
             {t("common.actions.export")}
           </Button>
         </div>
-      </div>
+        )}
+      />
 
       <div className="flex flex-wrap gap-1.5 rounded-[var(--radius-lg)] border border-line bg-card px-3 py-2">
         {[
@@ -316,37 +319,17 @@ export default function OrdersPage() {
         ))}
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiCard
-          label={t("orders.all")}
-          value={today?.total ?? stats?.total ?? 0}
-          note={`${deltaOrders} vs yesterday`}
-          tone="primary"
-        />
-        <KpiCard
-          label={t("orders.statuses.PENDING")}
-          value={today?.pending ?? stats?.pending ?? 0}
-          note={t("orders.needsAttention")}
-          tone="warning"
-        />
-        <KpiCard
-          label={t("orders.statuses.COMPLETED")}
-          value={today?.completed ?? stats?.completed ?? 0}
-          note={`${completionPct} ${t("orders.completion")}`}
-          tone="success"
-        />
-        <KpiCard
-          label={t("common.labels.total")}
-          value={money(today?.revenue ?? stats?.revenue ?? 0)}
-          note={`${deltaRevenue} vs yesterday`}
-          tone="info"
-        />
-      </div>
+      <BentoGrid>
+        <BentoMetricCard colSpan={3} label={t("orders.all")} value={today?.total ?? stats?.total ?? 0} hint={`${deltaOrders} vs yesterday`} />
+        <BentoMetricCard colSpan={3} label={t("orders.statuses.PENDING")} value={today?.pending ?? stats?.pending ?? 0} hint={t("orders.needsAttention")} tone="warning" />
+        <BentoMetricCard colSpan={3} label={t("orders.statuses.COMPLETED")} value={today?.completed ?? stats?.completed ?? 0} hint={`${completionPct} ${t("orders.completion")}`} tone="success" />
+        <BentoMetricCard colSpan={3} label={t("common.labels.total")} value={money(today?.revenue ?? stats?.revenue ?? 0)} hint={`${deltaRevenue} vs yesterday`} />
+      </BentoGrid>
 
       {listQuery.isLoading ? <LoadingSkeleton label={t("common.states.loading")} /> : null}
       {listQuery.isError ? <ErrorState label={t("common.states.error")} /> : null}
 
-      <section className="panel min-w-0 overflow-hidden">
+      <BentoCard colSpan={12} title={t("orders.title")} description={t("orders.details")} contentClassName="overflow-x-auto p-0" className="min-w-0 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="table">
             <thead>
@@ -387,7 +370,7 @@ export default function OrdersPage() {
                     </div>
                   </td>
                   <td className="tabular-nums text-xs">
-                    {order.table?.number ? `${t("common.labels.table")} ${order.table.number}` : "—"}
+                    {order.table?.number ? `${t("common.labels.table")} ${order.table.number}` : "â€”"}
                   </td>
                   <td>
                     <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-0.5 text-xs font-medium">
@@ -399,7 +382,7 @@ export default function OrdersPage() {
                     {new Date(order.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                   </td>
                   <td className="text-xs">
-                    {order.payment?.method ? t(`orders.methods.${order.payment.method}`) : "—"}
+                    {order.payment?.method ? t(`orders.methods.${order.payment.method}`) : "â€”"}
                   </td>
                   <td className="num tabular-nums font-semibold">{money(Number(order.total || 0))}</td>
                   <td>
@@ -510,7 +493,7 @@ export default function OrdersPage() {
             </div>
           </div>
         ) : null}
-      </section>
+      </BentoCard>
 
       {/* Detail dialog */}
       <Dialog open={detailOrder !== null} onOpenChange={(open) => !open && setDetailOrder(null)}>
@@ -526,7 +509,7 @@ export default function OrdersPage() {
                 </span>
                 <span className="text-xs text-muted">
                   {t(`orders.types.${detailOrder.type}`)}
-                  {detailOrder.table?.number ? ` · ${t("common.labels.table")} ${detailOrder.table.number}` : ""}
+                  {detailOrder.table?.number ? ` Â· ${t("common.labels.table")} ${detailOrder.table.number}` : ""}
                 </span>
               </div>
               {detailOrder.items?.length ? (
@@ -534,7 +517,7 @@ export default function OrdersPage() {
                   {detailOrder.items.map((item) => (
                     <li key={item.id} className="flex justify-between gap-3 py-1.5">
                       <span className="min-w-0">
-                        {item.menuItem?.name} × {item.quantity}{" "}
+                        {item.menuItem?.name} Ã— {item.quantity}{" "}
                         {item.variantName && `(${item.variantName})`}
                       </span>
                       <span className="shrink-0 font-medium tabular-nums">
@@ -664,8 +647,8 @@ export default function OrdersPage() {
         }}
         title={t("orders.cancelTitle")}
         description={t("orders.cancelDescription")}
-        recordName={cancelOrder?.orderNumber ?? "—"}
-        recordId={cancelOrder?.id ?? "—"}
+        recordName={cancelOrder?.orderNumber ?? "â€”"}
+        recordId={cancelOrder?.id ?? "â€”"}
         module={t("nav.orders")}
         level="critical"
         impactWarning={t("orders.cancelDescription")}
@@ -679,39 +662,6 @@ export default function OrdersPage() {
             : undefined
         }
       />
-    </div>
-  );
-}
-
-function KpiCard({
-  label,
-  value,
-  note,
-  tone,
-}: {
-  label: string;
-  value: string | number;
-  note: string;
-  tone: "primary" | "warning" | "success" | "info";
-}) {
-  const toneClass = {
-    primary: "bg-primary-light text-primary",
-    warning: "bg-warning-bg text-warning",
-    success: "bg-success-bg text-success",
-    info: "bg-info-bg text-info",
-  }[tone];
-  return (
-    <div className="panel p-4">
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <p className="text-caption font-medium text-muted">{label}</p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums text-foreground">{value}</p>
-          <p className="mt-1 text-caption text-muted">{note}</p>
-        </div>
-        <span className={`grid size-9 shrink-0 place-items-center rounded-full ${toneClass}`}>
-          <span className="text-xs font-bold">•</span>
-        </span>
-      </div>
     </div>
   );
 }

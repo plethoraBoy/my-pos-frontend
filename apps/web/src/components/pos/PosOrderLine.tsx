@@ -75,9 +75,9 @@ export default function PosOrderLine({ floors }: { floors: FloorRecord[] }) {
   const visible = (orders.data?.items ?? []).filter((order) => matches(order, filter)).slice(0, 12);
 
   return (
-    <section className="space-y-2" aria-label={t("pos.orderLine.title")}>
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-3">
+    <section className="mb-6 space-y-3" aria-label={t("pos.orderLine.title")}>
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
           <h2 className="text-sm font-semibold text-foreground">{t("pos.orderLine.title")}</h2>
           <Tabs value={filter} onValueChange={(value) => setFilter(value as Filter)}>
             <TabsList
@@ -99,7 +99,7 @@ export default function PosOrderLine({ floors }: { floors: FloorRecord[] }) {
       <div className="relative -mx-1 px-1">
         <div
           ref={stripRef}
-          className="flex snap-x gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x gap-4 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {visible.length === 0 ? (
             <p className="py-2 text-caption text-muted">{t("common.states.empty")}</p>
@@ -108,13 +108,13 @@ export default function PosOrderLine({ floors }: { floors: FloorRecord[] }) {
               <Link
                 key={order.id}
                 href={`/orders#${encodeURIComponent(order.status)}`}
-                className={`min-w-[10rem] shrink-0 snap-start rounded-[var(--radius-md)] border border-line/60 px-3 py-2 outline-none transition-colors hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary ${toneFor(order)}`}
+                className={`flex min-w-[10rem] shrink-0 snap-start flex-col gap-1 rounded-[var(--radius-md)] border border-line/60 p-4 outline-none transition-colors hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary ${toneFor(order)}`}
               >
                 <span className="flex items-center justify-between gap-2 text-xs font-semibold">
                   <span className="truncate">{order.orderNumber}</span>
                   {order.tableId ? <span className="text-[11px] opacity-70">{tableNumber.get(order.tableId) ?? ""}</span> : null}
                 </span>
-                <span className="mt-0.5 flex items-center justify-between gap-2 text-[11px] opacity-80">
+                <span className="flex items-center justify-between gap-2 text-[11px] opacity-80">
                   <span>{t("pos.orderLine.items", { quantity: itemCountFor(order) })}</span>
                   <span className="tabular-nums">{money(Number(order.total || 0))}</span>
                 </span>

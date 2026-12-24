@@ -1,28 +1,49 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
+import { useLocale } from "next-intl";
+import { Layers3, MonitorSmartphone, Palette } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@restaurant-pos/ui";
 import ThemeBuilder from "@/components/settings/ThemeBuilder";
 import ThemeBuilderResponsivePreview from "@/components/settings/ThemeBuilderResponsivePreview";
 import ThemeDesignerStudio from "@/components/settings/ThemeDesignerStudio";
 import ThemePresetLibrary from "@/components/settings/ThemePresetLibrary";
+import { PageHeader } from "@/components/layout/PagePrimitives";
 import { builderLabel } from "@/components/settings/themeBuilderLabels";
 
 export default function ThemeDesignerPage() {
-  const t = useTranslations();
   const locale = useLocale();
+  const [activeView, setActiveView] = useState("customize");
+  const label = (key: string) => builderLabel(locale, key);
 
   return (
-    <div className="mx-auto w-full max-w-[var(--layout-workspace-designer-max-width)] space-y-5">
-      <header className="page-header">
-        <div>
-          <h1 className="page-title">{t("nav.themeDesigner")}</h1>
-          <p className="mt-1 text-sm text-muted">{builderLabel(locale, "studio.description")}</p>
-        </div>
-      </header>
+    <div className="mx-auto w-full max-w-[var(--layout-workspace-designer-max-width)] space-y-4">
+      <PageHeader title={label("workspace.title")} />
       <ThemeBuilder />
-      <ThemeDesignerStudio />
-      <ThemeBuilderResponsivePreview />
-      <ThemePresetLibrary />
+
+      <Tabs value={activeView} onValueChange={setActiveView} className="theme-workspace-tabs-shell">
+        <TabsList label={label("workspace.tabsLabel")} className="theme-workspace-tabs">
+          <TabsTrigger value="customize" icon={<Palette size={14} aria-hidden />}>
+            {label("workspace.customize")}
+          </TabsTrigger>
+          <TabsTrigger value="preview" icon={<MonitorSmartphone size={14} aria-hidden />}>
+            {label("workspace.preview")}
+          </TabsTrigger>
+          <TabsTrigger value="library" icon={<Layers3 size={14} aria-hidden />}>
+            {label("workspace.library")}
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="customize" className="theme-workspace-content">
+          <ThemeDesignerStudio />
+        </TabsContent>
+        <TabsContent value="preview" className="theme-workspace-content">
+          <ThemeBuilderResponsivePreview />
+        </TabsContent>
+        <TabsContent value="library" className="theme-workspace-content">
+          <ThemePresetLibrary />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

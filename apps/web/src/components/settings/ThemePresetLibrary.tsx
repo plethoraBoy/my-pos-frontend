@@ -25,6 +25,7 @@ import {
   DialogTitle,
 } from "@restaurant-pos/ui";
 import { builderLabel } from "@/components/settings/themeBuilderLabels";
+import { PageSection } from "@/components/layout/PagePrimitives";
 import { canManageThemeProfiles } from "@/lib/theme/themeProfileApi";
 import { THEME_PRESETS } from "@/lib/theme/themePresets";
 import {
@@ -181,22 +182,17 @@ export default function ThemePresetLibrary() {
   }, [reset, showSuccess]);
 
   return (
-    <section className="panel overflow-hidden" data-testid="theme-preset-library" aria-label={label("studio.presetsLibrary")}>
-      <div className="panel-header">
-        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-          <div className="min-w-0">
-            <h2 className="section-title">{label("studio.presetsLibrary")}</h2>
-            <p className="field-help mt-0.5">{label("studio.libraryDescription")}</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {previewConfig ? (
-              <Badge tone="warning" variant="dot">{label("action.previewMode")}</Badge>
-            ) : null}
-            <Badge tone="info" variant="outline">{THEME_PRESETS.length}</Badge>
-          </div>
-        </div>
-      </div>
-
+    <PageSection
+      title={label("studio.presetsLibrary")}
+      description={label("studio.libraryDescription")}
+      actions={(
+        previewConfig ? <Badge tone="warning" variant="dot">{label("action.previewMode")}</Badge> : null
+      )}
+      className="theme-designer-section"
+      surfaceClassName="panel overflow-hidden"
+      data-testid="theme-preset-library"
+      aria-label={label("studio.presetsLibrary")}
+    >
       <div className="panel-body space-y-5">
         {status ? (
           <p
@@ -208,7 +204,7 @@ export default function ThemePresetLibrary() {
         ) : null}
 
         <div
-          className="flex flex-wrap items-center gap-2 rounded-[var(--radius-md)] border border-line bg-surface p-3"
+          className="theme-profile-row flex flex-wrap items-center gap-2"
           data-testid="theme-shared-profile"
         >
           <div className="min-w-0 flex-1 basis-full sm:basis-auto">
@@ -216,13 +212,16 @@ export default function ThemePresetLibrary() {
             <p className="text-micro text-muted" role="status">
               {profileMessage ??
                 (canManageProfiles
-                  ? `Stored locally · ${profileStatus}`
+                  ? profileStatus === "local"
+                    ? "Stored on this device."
+                    : profileStatus === "server"
+                      ? "Shared profile is available."
+                      : profileStatus === "error"
+                        ? "Shared profile is unavailable."
+                        : `Profile ${profileStatus}.`
                   : "Shared profiles need settings.manage. Local settings are in use.")}
             </p>
           </div>
-          <Badge tone={profileStatus === "error" ? "danger" : profileStatus === "server" ? "success" : "info"} variant="outline">
-            {profileStatus}
-          </Badge>
           <div className="flex w-full flex-wrap gap-2 sm:w-auto">
             <Button
               type="button"
@@ -271,29 +270,26 @@ export default function ThemePresetLibrary() {
         ) : null}
 
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="section-title">{label("studio.presets")}</h3>
-            <Badge tone="neutral" variant="outline">{THEME_PRESETS.length}</Badge>
-          </div>
-          <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          <h3 className="section-title">{label("studio.presets")}</h3>
+          <div className="theme-preset-grid grid gap-x-6 sm:grid-cols-2 xl:grid-cols-3">
             {THEME_PRESETS.map((preset) => (
               <div key={preset.id} className="theme-library-item flex h-full min-w-0 flex-col justify-between gap-2">
                 <span className="block min-w-0 truncate text-xs font-semibold" title={preset.description}>
                   {preset.name}
                 </span>
                 <div className="flex flex-wrap gap-1">
-                  <Button type="button" size="sm" variant="secondary" onClick={() => beginPreview(preset.create(config))}>
+                  <Button type="button" size="sm" variant="tertiary" onClick={() => beginPreview(preset.create(config))}>
                     <Eye size={12} aria-hidden />
-                    {label("action.previewMode")}
+                    {label("workspace.preview")}
                   </Button>
                   <Button
                     type="button"
                     size="sm"
-                    variant="tertiary"
+                    variant="secondary"
                     disabled={busy}
                     onClick={() => handlePresetApply(preset.id)}
                   >
-                    {label("action.restore")}
+                    {label("action.apply")}
                   </Button>
                   <Button
                     type="button"
@@ -312,10 +308,7 @@ export default function ThemePresetLibrary() {
         </div>
 
         <div className="space-y-3 border-t border-line pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="section-title">{label("section.library")}</h3>
-            <Badge tone="neutral" variant="outline">{library.themes.length}</Badge>
-          </div>
+          <h3 className="section-title">{label("section.library")}</h3>
           <div className="flex flex-wrap items-center gap-2">
             <input
               className="control-input h-9 w-full min-w-0 flex-1"
@@ -342,7 +335,7 @@ export default function ThemePresetLibrary() {
           </div>
 
           {sortedThemes.length === 0 ? (
-            <p className="muted rounded-[var(--radius-md)] border border-line bg-surface px-4 py-8 text-center text-sm">
+            <p className="muted py-4 text-sm">
               {label("status.none")}
             </p>
           ) : (
@@ -371,18 +364,18 @@ export default function ThemePresetLibrary() {
                     )}
                   </div>
                   <div className="flex flex-wrap gap-1">
-                    <Button type="button" size="sm" variant="secondary" onClick={() => beginPreview(theme.config)}>
+                    <Button type="button" size="sm" variant="tertiary" onClick={() => beginPreview(theme.config)}>
                       <Eye size={12} aria-hidden />
-                      {label("action.previewMode")}
+                      {label("workspace.preview")}
                     </Button>
                     <Button
                       type="button"
                       size="sm"
-                      variant="tertiary"
+                      variant="secondary"
                       disabled={busy}
                       onClick={() => handleSavedApply(theme.id)}
                     >
-                      {label("action.restore")}
+                      {label("action.apply")}
                     </Button>
                     <Button
                       type="button"
@@ -530,6 +523,6 @@ export default function ThemePresetLibrary() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </section>
+    </PageSection>
   );
 }

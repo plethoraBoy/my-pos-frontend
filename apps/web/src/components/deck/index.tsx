@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { PageHeader, PageSection } from "@/components/layout/PagePrimitives";
 import { Tabs, TabsList, TabsTrigger } from "@restaurant-pos/ui";
 
 type StatusTone = "ready" | "pending" | "preparing" | "completed" | "cancelled" | "paid" | "failed" | "active" | "neutral";
@@ -20,15 +21,14 @@ export function DeckHead({
   meta?: ReactNode;
 }) {
   return (
-    <header className="deck-head">
-      <div className="deck-head__copy">
-        {eyebrow ? <span className="deck-eyebrow">{eyebrow}</span> : null}
-        <h1 className="deck-title">{title}</h1>
-        {description ? <p className="deck-description">{description}</p> : null}
-        {meta ? <div className="deck-command__meta mt-2">{meta}</div> : null}
-      </div>
-      {actions ? <div className="deck-actions">{actions}</div> : null}
-    </header>
+    <PageHeader
+      eyebrow={eyebrow}
+      title={title}
+      subtitle={description}
+      meta={meta}
+      actions={actions ? <div className="deck-actions">{actions}</div> : undefined}
+      className="deck-head"
+    />
   );
 }
 
@@ -50,20 +50,17 @@ export function DeckPanel({
   bodyClassName?: string;
 }) {
   return (
-    <section className={cn("deck-panel", className)}>
-      {title || actions ? (
-        <div className="deck-panel__head">
-          <div className="min-w-0">
-            {eyebrow ? <span className="deck-eyebrow">{eyebrow}</span> : null}
-            {title ? <h2 className="deck-panel__title">{title}</h2> : null}
-          </div>
-          {actions ? <div className="deck-panel__tools">{actions}</div> : null}
-        </div>
-      ) : null}
+    <PageSection
+      title={title}
+      eyebrow={eyebrow}
+      actions={actions}
+      className={cn("deck-section", className)}
+      surfaceClassName="deck-panel"
+    >
       <div className={cn("deck-panel__body", flush && "deck-panel__body--flush", bodyClassName)}>
         {children}
       </div>
-    </section>
+    </PageSection>
   );
 }
 

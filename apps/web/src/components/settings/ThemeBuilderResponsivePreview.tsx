@@ -23,6 +23,7 @@ import {
   TabsTrigger,
 } from "@restaurant-pos/ui";
 import { builderLabel, builderOptionLabel } from "@/components/settings/themeBuilderLabels";
+import { PageSection } from "@/components/layout/PagePrimitives";
 import { getPreviewRuntimeAliases } from "@/components/settings/ThemeDesignerStudio";
 import type { StudioMode } from "@/lib/theme/componentRegistry";
 import { useNavigationStore } from "@/store/navigationStore";
@@ -74,45 +75,47 @@ export default function ThemeBuilderResponsivePreview() {
   const compactSidebar = device === "tablet" || layout === "compact";
 
   return (
-    <section className="panel overflow-hidden" aria-label={label("responsive.title")}>
-      <div className="panel-header flex-wrap items-center justify-between gap-2">
-        <div className="min-w-0">
-          <h2 className="section-title">{label("responsive.title")}</h2>
-          <p className="field-help mt-0.5">{label("responsive.description")}</p>
+    <PageSection
+      title={label("responsive.title")}
+      description={label("responsive.description")}
+      className="theme-designer-section"
+      surfaceClassName="panel overflow-hidden"
+      aria-label={label("responsive.title")}
+      actions={(
+        <div className="theme-preview-actions flex min-w-0 flex-wrap items-center gap-2">
+          <Tabs value={mode} onValueChange={(value) => setMode(value as StudioMode)} className="theme-inline-tabs">
+            <TabsList label={label("studio.editMode")}>
+              {(["light", "dark"] as StudioMode[]).map((value) => (
+                <TabsTrigger key={value} value={value} className="min-h-9">
+                  {builderOptionLabel(locale, value)}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+          <Tabs
+            value={device}
+            onValueChange={(value) => setDevice(value as DeviceKey)}
+            className="theme-inline-tabs"
+          >
+            <TabsList label={label("responsive.title")}>
+              {DEVICES.map(({ id, icon: Icon, width: deviceWidth }) => (
+                <TabsTrigger
+                  key={id}
+                  value={id}
+                  icon={<Icon size={13} aria-hidden />}
+                  className="min-h-9"
+                  title={`${deviceWidth}`}
+                >
+                  {label(`responsive.${id}`)}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
         </div>
-        {/* Three direct children + justify-between: preview title first,
-            Light/Dark in the centre, device switch last. */}
-        <Tabs value={mode} onValueChange={(value) => setMode(value as StudioMode)} className="min-w-0 shrink-0">
-          <TabsList label={label("studio.editMode")}>
-            {(["light", "dark"] as StudioMode[]).map((value) => (
-              <TabsTrigger key={value} value={value} className="min-h-9">
-                {builderOptionLabel(locale, value)}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-        <Tabs
-          value={device}
-          onValueChange={(value) => setDevice(value as DeviceKey)}
-          className="min-w-0 shrink-0"
-        >
-          <TabsList label={label("responsive.title")}>
-            {DEVICES.map(({ id, icon: Icon, width: deviceWidth }) => (
-              <TabsTrigger
-                key={id}
-                value={id}
-                icon={<Icon size={13} aria-hidden />}
-                className="min-h-9"
-                title={`${deviceWidth}`}
-              >
-                {label(`responsive.${id}`)}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-      </div>
+      )}
+    >
       <div
-        className="flex justify-center overflow-x-auto border-t border-line bg-secondary p-3"
+        className="theme-responsive-preview-stage flex justify-center overflow-x-auto"
         data-theme={mode}
       >
         <div
@@ -226,6 +229,6 @@ export default function ThemeBuilderResponsivePreview() {
           ) : null}
         </div>
       </div>
-    </section>
+    </PageSection>
   );
 }

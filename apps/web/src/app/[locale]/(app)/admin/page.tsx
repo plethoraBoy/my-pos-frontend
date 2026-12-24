@@ -24,6 +24,7 @@ import { DialogActions } from "@/components/common/DialogActions";
 import { ErrorState, LoadingState } from "@/components/common/PageStates";
 import PageAccessMatrix from "@/components/admin/PageAccessMatrix";
 import { useApiErrorMessage } from "@/hooks/useApiErrorMessage";
+import { PageHeader } from "@/components/layout/PagePrimitives";
 
 interface PermissionRecord {
   id: string;
@@ -150,17 +151,15 @@ export default function AdminPage() {
 
   return (
     <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-5">
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">{t("title")}</h1>
-          <p className="muted text-sm">{t("subtitle")}</p>
-        </div>
-        {can("roles.create") ? (
+      <PageHeader
+        title={t("title")}
+        subtitle={t("subtitle")}
+        actions={can("roles.create") ? (
           <button type="button" onClick={openCreate} className="btn-primary">
             <Plus size={16} aria-hidden="true" /> {t("addRole")}
           </button>
-        ) : null}
-      </div>
+        ) : undefined}
+      />
 
       <Tabs value={tab} onValueChange={setTab} className="gap-4">
         <TabsList label={t("tabs.roles")} className="w-fit max-w-full">

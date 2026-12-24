@@ -28,6 +28,7 @@ import LoyaltyRedemptionDialog from "@/components/customers/LoyaltyRedemptionDia
 import { DialogActions } from "@/components/common/DialogActions";
 import { EmptyState, ErrorState, LoadingState } from "@/components/common/PageStates";
 import { SummaryCard } from "@/components/common/SummaryCard";
+import { PageHeader } from "@/components/layout/PagePrimitives";
 import type { CustomerSummary } from "@/lib/customers/types";
 
 const EMPTY_CUSTOMERS: CustomerSummary[] = [];
@@ -69,14 +70,14 @@ export default function CustomersPage() {
 
   return (
     <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-5">
-      <div className="page-header">
-        <h1 className="page-title">{t("customers.title")}</h1>
-        <div className="toolbar">
+      <PageHeader
+        title={t("customers.title")}
+        actions={(
           <Button type="button" onClick={() => setShow(true)} className="text-xs sm:text-sm">
             <Plus size={16} aria-hidden="true" /> {t("customers.addCustomer")}
           </Button>
-        </div>
-      </div>
+        )}
+      />
 
       <div className="card p-3">
         <InputGroup start={<Search size={16} aria-hidden="true" />}>

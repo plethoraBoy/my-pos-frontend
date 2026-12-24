@@ -875,7 +875,7 @@
     "resetFailed": "We couldn't send the code. Check the email and try again.",
     "invalidCode": "That code is invalid or has expired.",
     "invalid": "Email, username, or password is incorrect.",
-    "backendUnreachable": "The restaurant server is unreachable. Check the network and try again.",
+    "backendUnreachable": "The local backend is unreachable. Open Cloud Sync Center to check its setup and connection.",
     "serverError": "The restaurant server could not complete sign-in. Try again.",
     "sessionExpired": "Your session expired. Sign in again.",
     "storageUnavailable": "The app could not save your session securely. Try again.",
@@ -2133,6 +2133,14 @@
       }
     },
     "labels": {
+      "workspace": {
+        "title": "Theme & appearance",
+        "tabsLabel": "Theme workspace",
+        "customize": "Customize",
+        "preview": "Preview",
+        "library": "Library",
+        "actions": "Theme actions"
+      },
       "generalSettings": "General theme settings",
       "categoryHorizontal": "Horizontal tabs",
       "categoryVertical": "Vertical tabs",
@@ -2272,6 +2280,7 @@
       "action": {
         "apply": "Apply",
         "saveTheme": "Save theme",
+        "saveChanges": "Save changes",
         "copy": "Copy JSON",
         "import": "Import theme",
         "export": "Export theme",
@@ -2551,9 +2560,9 @@
       "navResetPersonal": "Reset saved pages",
       "studio": {
         "presetsLibrary": "Theme presets & saved themes",
-        "libraryDescription": "Preview, restore, import and export complete theme configurations.",
-        "title": "Component preview studio",
-        "description": "Edit one component at a time and compare real shared components in light and dark surfaces.",
+        "libraryDescription": "Save, preview, import, and switch between complete themes.",
+        "title": "Design tokens & components",
+        "description": "Tune global styles or adjust individual components.",
         "categories": "Components",
         "preview": "Preview",
         "settings": "Settings",

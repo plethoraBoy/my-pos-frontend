@@ -16,6 +16,7 @@ import {
 import api from "@/lib/api";
 import { queryKeys, queryOptionsFor } from "@/lib/query/keys";
 import { EmptyState, ErrorState, LoadingState } from "@/components/common/PageStates";
+import { PageSection } from "@/components/layout/PagePrimitives";
 import { usePermissions } from "@/hooks/usePermissions";
 import {
   normalizeAnalytics,
@@ -29,13 +30,9 @@ import AccessDenied from "./AccessDenied";
 
 function Panel({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
   return (
-    <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5">
-      <div className="mb-4">
-        <h2 className="text-base font-semibold text-foreground">{title}</h2>
-        {subtitle ? <p className="mt-1 text-sm text-muted">{subtitle}</p> : null}
-      </div>
+    <PageSection title={title} description={subtitle} className="analytics-panel min-w-0" surface={false}>
       {children}
-    </section>
+    </PageSection>
   );
 }
 
@@ -100,32 +97,30 @@ export default function AnalyticsPanels() {
         {!data?.clv.length ? (
           <EmptyState label={tCommon("states.empty")} />
         ) : (
-          <div className="overflow-x-auto">
-            <Table>
-              <TableContent>
-                <TableHeader>
-                  <TableRow>
-                    <TableColumn>{t("common.customer")}</TableColumn>
-                    <TableColumn className="text-right">{t("common.visits")}</TableColumn>
-                    <TableColumn className="text-right">{t("common.spent")}</TableColumn>
-                    <TableColumn className="text-right">{t("analytics.clv")}</TableColumn>
-                    <TableColumn>{t("common.lastVisit")}</TableColumn>
+          <Table>
+            <TableContent>
+              <TableHeader>
+                <TableRow>
+                  <TableColumn>{t("common.customer")}</TableColumn>
+                  <TableColumn className="text-right">{t("common.visits")}</TableColumn>
+                  <TableColumn className="text-right">{t("common.spent")}</TableColumn>
+                  <TableColumn className="text-right">{t("analytics.clv")}</TableColumn>
+                  <TableColumn>{t("common.lastVisit")}</TableColumn>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {data.clv.map((row, index) => (
+                  <TableRow key={row.customerId ?? `${row.customer ?? "customer"}-${index}`}>
+                    <TableCell className="font-medium text-foreground">{toText(row.customer) || row.customerId || "—"}</TableCell>
+                    <TableCell className="text-right tabular-nums">{toNumber(row.visits)}</TableCell>
+                    <TableCell className="text-right tabular-nums">{toNumber(row.spent).toFixed(2)}</TableCell>
+                    <TableCell className="text-right tabular-nums font-semibold">{toNumber(row.lifetimeValue).toFixed(2)}</TableCell>
+                    <TableCell className="tabular-nums text-muted">{dateText(row.lastVisit) || "—"}</TableCell>
                   </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {data.clv.map((row, index) => (
-                    <TableRow key={row.customerId ?? `${row.customer ?? "customer"}-${index}`}>
-                      <TableCell className="font-medium text-foreground">{toText(row.customer) || row.customerId || "—"}</TableCell>
-                      <TableCell className="text-right tabular-nums">{toNumber(row.visits)}</TableCell>
-                      <TableCell className="text-right tabular-nums">{toNumber(row.spent).toFixed(2)}</TableCell>
-                      <TableCell className="text-right tabular-nums font-semibold">{toNumber(row.lifetimeValue).toFixed(2)}</TableCell>
-                      <TableCell className="tabular-nums text-muted">{dateText(row.lastVisit) || "—"}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </TableContent>
-            </Table>
-          </div>
+                ))}
+              </TableBody>
+            </TableContent>
+          </Table>
         )}
       </Panel>
 
@@ -133,30 +128,28 @@ export default function AnalyticsPanels() {
         {!data?.retention.length ? (
           <EmptyState label={tCommon("states.empty")} />
         ) : (
-          <div className="overflow-x-auto">
-            <Table>
-              <TableContent>
-                <TableHeader>
-                  <TableRow>
-                    <TableColumn>{t("common.date")}</TableColumn>
-                    <TableColumn className="text-right">{tCommon("rate")}</TableColumn>
-                    <TableColumn className="text-right">{t("common.customer")}</TableColumn>
+          <Table>
+            <TableContent>
+              <TableHeader>
+                <TableRow>
+                  <TableColumn>{t("common.date")}</TableColumn>
+                  <TableColumn className="text-right">{tCommon("rate")}</TableColumn>
+                  <TableColumn className="text-right">{t("common.customer")}</TableColumn>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {data.retention.map((row, index) => (
+                  <TableRow key={`${row.period ?? "period"}-${index}`}>
+                    <TableCell className="font-medium text-foreground">{toText(row.period) || "—"}</TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      <Badge tone="info">{toPercent(row.retained).toFixed(1)}%</Badge>
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">{toNumber(row.customers)}</TableCell>
                   </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {data.retention.map((row, index) => (
-                    <TableRow key={`${row.period ?? "period"}-${index}`}>
-                      <TableCell className="font-medium text-foreground">{toText(row.period) || "—"}</TableCell>
-                      <TableCell className="text-right tabular-nums">
-                        <Badge tone="info">{toPercent(row.retained).toFixed(1)}%</Badge>
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums">{toNumber(row.customers)}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </TableContent>
-            </Table>
-          </div>
+                ))}
+              </TableBody>
+            </TableContent>
+          </Table>
         )}
       </Panel>
 
@@ -164,34 +157,32 @@ export default function AnalyticsPanels() {
         {!data?.reorder.length ? (
           <EmptyState label={tCommon("states.empty")} />
         ) : (
-          <div className="overflow-x-auto">
-            <Table>
-              <TableContent>
-                <TableHeader>
-                  <TableRow>
-                    <TableColumn>{t("common.ingredient")}</TableColumn>
-                    <TableColumn className="text-right">{t("common.quantity")}</TableColumn>
-                    <TableColumn className="text-right">{t("common.reorderPoint")}</TableColumn>
-                    <TableColumn className="text-right">{tCommon("suggested")}</TableColumn>
-                    <TableColumn className="text-right">{tCommon("daysToStockout")}</TableColumn>
+          <Table>
+            <TableContent>
+              <TableHeader>
+                <TableRow>
+                  <TableColumn>{t("common.ingredient")}</TableColumn>
+                  <TableColumn className="text-right">{t("common.quantity")}</TableColumn>
+                  <TableColumn className="text-right">{t("common.reorderPoint")}</TableColumn>
+                  <TableColumn className="text-right">{tCommon("suggested")}</TableColumn>
+                  <TableColumn className="text-right">{tCommon("daysToStockout")}</TableColumn>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {data.reorder.map((row, index) => (
+                  <TableRow key={row.ingredientId ?? `${row.ingredient ?? "ingredient"}-${index}`}>
+                    <TableCell className="font-medium text-foreground">{toText(row.ingredient) || toText(row.ingredientId) || "—"}</TableCell>
+                    <TableCell className="text-right tabular-nums">{toNumber(row.currentStock).toFixed(2)} {toText(row.unit)}</TableCell>
+                    <TableCell className="text-right tabular-nums">{toNumber(row.reorderPoint).toFixed(2)}</TableCell>
+                    <TableCell className="text-right tabular-nums font-semibold">{toNumber(row.suggestedQty).toFixed(2)}</TableCell>
+                    <TableCell className="text-right tabular-nums text-muted">
+                      {row.daysToStockout === undefined || row.daysToStockout === null ? "—" : toNumber(row.daysToStockout)}
+                    </TableCell>
                   </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {data.reorder.map((row, index) => (
-                    <TableRow key={row.ingredientId ?? `${row.ingredient ?? "ingredient"}-${index}`}>
-                      <TableCell className="font-medium text-foreground">{toText(row.ingredient) || toText(row.ingredientId) || "—"}</TableCell>
-                      <TableCell className="text-right tabular-nums">{toNumber(row.currentStock).toFixed(2)} {toText(row.unit)}</TableCell>
-                      <TableCell className="text-right tabular-nums">{toNumber(row.reorderPoint).toFixed(2)}</TableCell>
-                      <TableCell className="text-right tabular-nums font-semibold">{toNumber(row.suggestedQty).toFixed(2)}</TableCell>
-                      <TableCell className="text-right tabular-nums text-muted">
-                        {row.daysToStockout === undefined || row.daysToStockout === null ? "—" : toNumber(row.daysToStockout)}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </TableContent>
-            </Table>
-          </div>
+                ))}
+              </TableBody>
+            </TableContent>
+          </Table>
         )}
       </Panel>
 
@@ -199,30 +190,28 @@ export default function AnalyticsPanels() {
         {!alertRows.length ? (
           <EmptyState label={tCommon("states.empty")} />
         ) : (
-          <div className="overflow-x-auto">
-            <Table>
-              <TableContent>
-                <TableHeader>
-                  <TableRow>
-                    <TableColumn>{t("common.ingredient")}</TableColumn>
-                    <TableColumn className="text-right">{t("common.quantity")}</TableColumn>
-                    <TableColumn className="text-right">{t("common.reorderPoint")}</TableColumn>
-                    <TableColumn className="text-right">{tCommon("suggested")}</TableColumn>
+          <Table>
+            <TableContent>
+              <TableHeader>
+                <TableRow>
+                  <TableColumn>{t("common.ingredient")}</TableColumn>
+                  <TableColumn className="text-right">{t("common.quantity")}</TableColumn>
+                  <TableColumn className="text-right">{t("common.reorderPoint")}</TableColumn>
+                  <TableColumn className="text-right">{tCommon("suggested")}</TableColumn>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {alertRows.map((row, index) => (
+                  <TableRow key={row.ingredientId ?? `${row.ingredient ?? "ingredient"}-${index}`}>
+                    <TableCell className="font-medium text-foreground">{toText(row.ingredient) || toText(row.ingredientId) || "—"}</TableCell>
+                    <TableCell className="text-right tabular-nums">{toNumber(row.currentStock).toFixed(2)}</TableCell>
+                    <TableCell className="text-right tabular-nums">{toNumber(row.reorderPoint).toFixed(2)}</TableCell>
+                    <TableCell className="text-right tabular-nums font-semibold">{toNumber(row.suggestedQty).toFixed(2)}</TableCell>
                   </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {alertRows.map((row, index) => (
-                    <TableRow key={row.ingredientId ?? `${row.ingredient ?? "ingredient"}-${index}`}>
-                      <TableCell className="font-medium text-foreground">{toText(row.ingredient) || toText(row.ingredientId) || "—"}</TableCell>
-                      <TableCell className="text-right tabular-nums">{toNumber(row.currentStock).toFixed(2)}</TableCell>
-                      <TableCell className="text-right tabular-nums">{toNumber(row.reorderPoint).toFixed(2)}</TableCell>
-                      <TableCell className="text-right tabular-nums font-semibold">{toNumber(row.suggestedQty).toFixed(2)}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </TableContent>
-            </Table>
-          </div>
+                ))}
+              </TableBody>
+            </TableContent>
+          </Table>
         )}
       </Panel>
     </div>

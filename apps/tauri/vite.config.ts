@@ -7,8 +7,8 @@ import tailwindcss from "@tailwindcss/vite";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const webSrc = path.resolve(here, "../web/src");
 
-const apiBase = process.env.SKYVIEW_API_BASE_URL ?? "https://skyview-all-api.onrender.com/api/v1";
-const socketBase = process.env.SKYVIEW_SOCKET_URL ?? "https://skyview-all-api.onrender.com";
+const apiBase = process.env.SKYVIEW_API_BASE_URL ?? "http://localhost:8000/api/v1";
+const socketBase = process.env.SKYVIEW_SOCKET_URL ?? "http://localhost:8000";
 
 export default defineConfig({
   root: here,

@@ -22,6 +22,7 @@ import {
   type ApiSamples,
 } from "@/lib/apiSamples";
 import { useApiErrorMessage } from "@/hooks/useApiErrorMessage";
+import { PageHeader } from "@/components/layout/PagePrimitives";
 import { backendMessage, serverResultMessage } from "./messages";
 
 interface BackendStatus {
@@ -431,12 +432,7 @@ export default function BackendPage() {
 
   return (
     <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-5">
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">{t("title")}</h1>
-          <p className="muted text-sm">{t("subtitle")}</p>
-        </div>
-      </div>
+      <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
       {notice ? <p className="status-badge status-success">{notice}</p> : null}
 

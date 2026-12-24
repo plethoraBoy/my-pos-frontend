@@ -21,6 +21,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@restaurant-pos/ui";
+import { PageHeader } from "@/components/layout/PagePrimitives";
 
 /** Live, responsive component catalog — the Storybook equivalent for this repo. */
 export default function ComponentCatalogPage() {
@@ -42,16 +43,12 @@ export default function ComponentCatalogPage() {
 
   return (
     <div className="deck-wrap space-y-5">
-      <header className="sv-page-head">
-        <div className="min-w-0">
-          <p className="sv-eyebrow">{title("components.eyebrow", "Design system")}</p>
-          <h1 className="sv-page-title">{title("components.title", "Component catalog")}</h1>
-          <p className="sv-page-subtitle">
-            {title("components.subtitle", "Every primitive at phone, tablet and desktop widths")}
-          </p>
-        </div>
-        <Badge tone="success">{title("components.live", "Live")}</Badge>
-      </header>
+      <PageHeader
+        eyebrow={title("components.eyebrow", "Design system")}
+        title={title("components.title", "Component catalog")}
+        subtitle={title("components.subtitle", "Every primitive at phone, tablet and desktop widths")}
+        actions={<Badge tone="success">{title("components.live", "Live")}</Badge>}
+      />
 
       <div className="sv-bento">
         <div className="sv-span-6">

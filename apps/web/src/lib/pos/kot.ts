@@ -66,11 +66,15 @@ export function printTextDocument(
   } catch {
     // Best effort; the document content remains fully controlled below.
   }
+  const width = paper === "58mm" ? "48mm" : "72mm";
   win.document.open();
   win.document.write(
-    '<!DOCTYPE html><html><head><meta charset="utf-8"><title></title>' +
-      `<style>@page{size:${paper} auto;margin:4mm}body{margin:0;font:12px/1.4 monospace;color:#000;background:#fff}` +
-      "pre{white-space:pre-wrap;word-break:break-word;margin:0}</style></head><body><pre></pre></body></html>",
+    '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title></title>' +
+      `<style>@page{size:${paper} auto;margin:4mm}` +
+      "html,body{margin:0;padding:0;background:#fff;color:#000}" +
+      `body{padding:4mm 0;font:12px/1.45 "Courier New",Courier,monospace}` +
+      `pre{margin:0 auto;width:${width};max-width:calc(100% - 8mm);white-space:pre-wrap;word-break:break-word;text-align:left}` +
+      "</style></head><body><pre></pre></body></html>",
   );
   win.document.close();
   win.document.title = title;

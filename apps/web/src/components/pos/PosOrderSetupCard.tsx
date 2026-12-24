@@ -67,8 +67,8 @@ export default function PosOrderSetupCard({
       data-pos-setup
       className={cn("card flex min-h-0 flex-col", className)}
     >
-      <div className="flex min-h-0 flex-1 flex-wrap items-center gap-2 bg-surface p-2.5 sm:p-3">
-        <div className="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-muted">
+      <div className="flex min-h-0 flex-1 flex-wrap items-center justify-between gap-4 rounded-lg bg-surface p-2 sm:p-3">
+        <div className="flex shrink-0 items-center gap-2 text-xs font-semibold text-muted">
           <span className="hidden sm:inline">{t("pos.setup.title", { defaultValue: "Order setup" })}</span>
         </div>
 

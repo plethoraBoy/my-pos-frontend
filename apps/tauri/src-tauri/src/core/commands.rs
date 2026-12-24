@@ -1,9 +1,11 @@
 use crate::core::auth::Secrets;
+use crate::core::backend::EmbeddedBackend;
 use crate::core::db::{Database, NewOperation};
 use crate::core::device;
 use crate::core::hardware::{probe, send_escpos, TransportResult};
 use crate::core::http::{client, perform, refresh_access, ApiRequest, ApiResponse};
 use crate::core::logging;
+use crate::core::managed_services::ManagedServices;
 use crate::core::network;
 use crate::core::sync::SyncEngine;
 use serde::Deserialize;
@@ -14,6 +16,8 @@ use tauri::{Manager, State};
 pub struct AppState {
     pub db: Arc<Database>,
     pub secrets: Arc<Secrets>,
+    pub backend: Arc<EmbeddedBackend>,
+    pub managed_services: Arc<ManagedServices>,
     pub api_base: String,
     pub sync: Arc<SyncEngine>,
 }
@@ -51,9 +55,17 @@ pub fn app_get_info(app: tauri::AppHandle) -> Result<Value, String> {
 }
 
 #[tauri::command]
-pub fn app_get_startup_config(state: State<'_, AppState>) -> Result<Value, String> {
+pub async fn app_get_startup_config(state: State<'_, AppState>) -> Result<Value, String> {
+    let embedded_backend = state
+        .backend
+        .wait_ready(std::time::Duration::from_secs(3))
+        .await?;
     Ok(json!({
         "apiBaseUrl": state.api_base,
+        "backendBaseUrl": state.backend.base_url(),
+        "embeddedIdentityBaseUrl": state.backend.identity_base(),
+        "embeddedBackend": embedded_backend,
+        "managedBackend": state.managed_services.status(),
         "locale": state.db.state_get("locale")?.unwrap_or_else(|| "en".into()),
     }))
 }
@@ -80,16 +92,62 @@ pub async fn api_request(
     input: ApiRequest,
 ) -> Result<ApiResponse, String> {
     let http = client(30_000);
-    let mut response = perform(
-        &http,
-        &state.api_base,
-        &input,
-        state.secrets.access_token().as_deref(),
-    )
-    .await;
+    let mut base = state.api_base.clone();
+    let auth_path = input.path.contains("/auth/");
+    let embedded = state.backend.identity_base();
+
+    // For auth, prefer the in-process identity API when configured: it works
+    // without a local gateway/cloud hop. Fall back to the configured API when
+    // the embedded call is unavailable or not mounted.
+    let mut response = if auth_path {
+        if let Some(ref embedded_base) = embedded {
+            base = embedded_base.clone();
+            let first = perform(
+                &http,
+                &base,
+                &input,
+                state.secrets.access_token().as_deref(),
+            )
+            .await;
+            let unusable =
+                first.status == 0 || first.status == 404 || first.status == 405 || first.status >= 500;
+            if unusable {
+                base = state.api_base.clone();
+                perform(
+                    &http,
+                    &base,
+                    &input,
+                    state.secrets.access_token().as_deref(),
+                )
+                .await
+            } else {
+                first
+            }
+        } else {
+            perform(
+                &http,
+                &base,
+                &input,
+                state.secrets.access_token().as_deref(),
+            )
+            .await
+        }
+    } else {
+        perform(
+            &http,
+            &base,
+            &input,
+            state.secrets.access_token().as_deref(),
+        )
+        .await
+    };
+
+    // Non-auth requests: if the configured API is unavailable, keep the
+    // original response (there is no embedded fallback for non-auth routes).
+
     if response.status == 401 && state.secrets.refresh_token().is_some() {
-        if let Ok(access) = refresh_access(&http, &state.api_base, &state.secrets).await {
-            response = perform(&http, &state.api_base, &input, Some(&access)).await;
+        if let Ok(access) = refresh_access(&http, &base, &state.secrets).await {
+            response = perform(&http, &base, &input, Some(&access)).await;
         }
     }
     Ok(response)
@@ -147,7 +205,7 @@ pub fn offline_clear(state: State<'_, AppState>) -> Result<(), String> {
 }
 
 #[tauri::command]
-pub fn offline_retry(state: State<'_, AppState>, id: Option<String>) -> Result<(), String> {
+pub fn offline_retry(state: State<'_, AppState>, id: Option<String>) -> Result<usize, String> {
     state.db.retry(id.as_deref())
 }
 
@@ -193,7 +251,12 @@ pub fn locale_set(state: State<'_, AppState>, locale: String) -> Result<String, 
 
 #[tauri::command]
 pub fn sync_status(state: State<'_, AppState>) -> Result<Value, String> {
-    Ok(serde_json::to_value(state.db.counts()?).unwrap_or_default())
+    let counts = state.db.counts()?;
+    let mut value = serde_json::to_value(counts).unwrap_or_default();
+    if let (Some(object), Some(last)) = (value.as_object_mut(), state.db.last_synced_at()?) {
+        object.insert("lastSyncedAt".into(), Value::String(last));
+    }
+    Ok(value)
 }
 
 #[tauri::command]

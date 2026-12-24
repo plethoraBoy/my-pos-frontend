@@ -262,10 +262,21 @@
 
 .theme-preset-card,
 .theme-library-item {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--card);
-  padding: 0.75rem;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.75rem 0.5rem 0.75rem 0;
+}
+
+.theme-profile-row {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.theme-preset-grid {
+  border-top: 1px solid var(--border);
 }
 
 .theme-comparison {
@@ -1213,7 +1224,7 @@
   gap: 12px 16px;
   margin: 0;
   padding: 0 0 16px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: none;
 }
 
 .page-title,
@@ -1276,5 +1287,425 @@
   .deck-actions {
     width: 100%;
     justify-content: flex-start;
+  }
+}
+
+/* Nested card surfaces should inherit the surrounding panel, not draw another frame. */
+:is(.card, .panel, .ui-card, .deck-panel, [class*="bg-card"])
+  :is(.card, .panel, .ui-card, .deck-panel, .ui-table) {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.analytics-panel > [role="status"].card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 1rem 0;
+}
+
+/* Bento grid system (spec-aligned): 12 desktop / 8 tablet / 4 mobile */
+.sv-bento {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sv-bento-gap, var(--theme-grid-gap, 16px));
+}
+.sv-span-10 { grid-column: span 10; }
+.sv-span-11 { grid-column: span 11; }
+.sv-row-1 { grid-row: span 1; }
+.sv-row-2 { grid-row: span 2; }
+.sv-row-3 { grid-row: span 3; }
+.sv-bento-card--interactive {
+  cursor: pointer;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.sv-bento-card--interactive:hover {
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.sv-bento-card--interactive:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+@media (max-width: 1279px) {
+  .sv-bento { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .sv-span-5, .sv-span-6, .sv-span-7 { grid-column: span 4; }
+  .sv-span-8, .sv-span-9, .sv-span-10, .sv-span-11, .sv-span-12 { grid-column: span 8; }
+  .sv-span-3, .sv-span-4 { grid-column: span 4; }
+}
+@media (max-width: 767px) {
+  .sv-bento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sv-bento > * { grid-column: span 4; }
+  .sv-row-2, .sv-row-3 { grid-row: span 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-bento-card--interactive,
+  .sv-bento-card--interactive:hover { transition: none; transform: none; }
+}
+
+/* Consistent bento page width for all app routes */
+.deck-main > div:not(.deck-wrap):not(.sv-pos-shell):not([data-full-bleed]) {
+  width: 100%;
+  max-width: var(--layout-content-max-width);
+  margin-inline: auto;
+}
+
+/* Shared page and section primitives used throughout the app shell. */
+.app-page-frame {
+  width: 100%;
+  max-width: var(--layout-content-max-width);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.app-page-frame--full-bleed {
+  max-width: none;
+}
+
+.app-page-frame > * {
+  min-width: 0;
+}
+
+.app-page-header {
+  align-items: flex-end;
+}
+
+.app-page-eyebrow,
+.app-section-eyebrow {
+  margin: 0 0 4px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.app-page-title {
+  font-size: var(--theme-font-size-h1, 1.75rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-heading, -0.022em);
+}
+
+.app-page-subtitle,
+.app-page-meta {
+  margin-top: 4px;
+}
+
+.app-page-actions,
+.app-section-actions {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-section {
+  min-width: 0;
+}
+
+.app-section-heading {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0 0 8px;
+}
+
+.app-section-title {
+  margin: 0;
+  color: var(--theme-section-title-color, var(--foreground));
+  font-size: max(1.125rem, var(--theme-section-title-size, 1.25rem));
+  font-weight: 650;
+  letter-spacing: var(--tracking-heading, -0.02em);
+  line-height: 1.35;
+}
+
+.app-section-title--subsection {
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.app-section-description {
+  margin: 4px 0 0;
+  color: var(--theme-section-subtitle-color, var(--muted));
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.app-section__surface {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.theme-workspace-toolbar {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.theme-workspace-toolbar__identity,
+.theme-workspace-toolbar__controls {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-workspace-toolbar__name {
+  max-width: min(32ch, 100%);
+  overflow: hidden;
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.theme-workspace-tabs-shell {
+  width: 100%;
+  min-width: 0;
+}
+
+.theme-workspace-tabs {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: 0;
+}
+
+.theme-workspace-content {
+  min-width: 0;
+  padding-top: 12px;
+}
+
+.theme-inline-tabs {
+  width: fit-content;
+  flex: 0 0 auto;
+}
+
+.theme-inline-tabs .tabs__list-container {
+  width: fit-content;
+  margin-inline: 0;
+}
+
+.theme-primary-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.theme-primary-swatches__swatch {
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+@media (pointer: coarse) {
+  .theme-primary-swatches__swatch {
+    width: var(--theme-control-min-hit-area, 2.75rem);
+    height: var(--theme-control-min-hit-area, 2.75rem);
+  }
+}
+
+.theme-studio-category {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.theme-studio-category__select {
+  width: min(100%, 22rem);
+}
+
+.theme-component-workspace {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding: 16px;
+}
+
+.theme-component-browser,
+.theme-component-preview,
+.theme-component-settings {
+  min-width: 0;
+}
+
+.theme-component-category {
+  min-width: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.theme-component-category__trigger {
+  padding: 4px 0;
+  color: var(--foreground);
+}
+
+.theme-component-category__items {
+  padding: 4px 0 8px 8px;
+}
+
+.theme-component-favorite {
+  opacity: 0.55;
+}
+
+.theme-component-favorite:hover,
+.theme-component-favorite:focus-visible,
+.theme-component-favorite[aria-pressed="true"] {
+  opacity: 1;
+}
+
+.theme-component-preview__controls,
+.theme-preview-actions {
+  justify-content: flex-end;
+}
+
+.theme-component-preview__stage {
+  display: flex;
+  min-width: 0;
+  min-height: 15rem;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--secondary-surface);
+  padding: 16px;
+}
+
+.theme-component-preview__canvas {
+  margin-inline: auto;
+}
+
+.theme-responsive-preview-stage {
+  min-width: 0;
+  padding-top: 12px;
+}
+
+@media (min-width: 768px) {
+  .theme-component-workspace {
+    grid-template-columns: minmax(11rem, 0.8fr) minmax(0, 1.5fr);
+  }
+
+  .theme-component-browser {
+    padding-right: 16px;
+    border-right: 1px solid var(--border);
+  }
+
+  .theme-component-settings {
+    grid-column: 1 / -1;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (min-width: 1600px) {
+  .theme-component-workspace {
+    grid-template-columns: minmax(13rem, 15rem) minmax(0, 1fr) minmax(15rem, 18rem);
+  }
+
+  .theme-component-settings {
+    grid-column: auto;
+    padding-top: 0;
+    padding-left: 16px;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 767px) {
+  .theme-studio-category__select {
+    width: 100%;
+  }
+
+  .theme-component-workspace {
+    padding: 12px;
+  }
+
+  .theme-component-browser {
+    padding-bottom: 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .theme-component-preview__stage {
+    min-height: 12rem;
+    padding: 12px;
+  }
+
+  .theme-component-preview__controls,
+  .theme-preview-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* On standard pages, a panel heading sits above the framed content surface.
+   Keep the POS terminal's denser card layout intact. */
+.app-page-frame:not(.app-page-frame--full-bleed) .panel:has(> .panel-header) {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.app-page-frame:not(.app-page-frame--full-bleed) .panel:has(> .panel-header) > .panel-header {
+  min-width: 0;
+  padding: 0 0 8px;
+  border: 0;
+  background: transparent;
+}
+
+.app-page-frame:not(.app-page-frame--full-bleed) .panel:has(> .panel-header) > .panel-body {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.app-page-frame:not(.app-page-frame--full-bleed) .section-title {
+  color: var(--theme-section-title-color, var(--foreground));
+  font-size: max(1.125rem, var(--theme-section-title-size, 1.125rem));
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: var(--tracking-heading, -0.02em);
+}
+
+@media (max-width: 640px) {
+  .app-page-header,
+  .app-section-heading {
+    align-items: stretch;
+  }
+
+  .app-page-actions,
+  .app-section-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .theme-workspace-tabs {
+    width: 100%;
   }
 }

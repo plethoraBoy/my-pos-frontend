@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { PageHeader } from "@/components/layout/PagePrimitives";
 
 interface BusinessPageHeaderProps {
   title: string;
@@ -9,13 +10,5 @@ interface BusinessPageHeaderProps {
 }
 
 export function BusinessPageHeader({ title, subtitle, actions }: BusinessPageHeaderProps) {
-  return (
-    <div className="page-header">
-      <div>
-        <h1 className="page-title">{title}</h1>
-        {subtitle ? <p className="page-subtitle">{subtitle}</p> : null}
-      </div>
-      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
-    </div>
-  );
+  return <PageHeader title={title} subtitle={subtitle} actions={actions} />;
 }

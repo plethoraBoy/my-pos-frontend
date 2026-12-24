@@ -6,7 +6,7 @@
   "build": {
     "beforeDevCommand": "bun run dev:frontend",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "bun run build:frontend",
+    "beforeBuildCommand": "bun run build:frontend && bun run build:backend-runtime",
     "frontendDist": "../dist"
   },
   "app": {
@@ -26,12 +26,27 @@
     ],
     "security": {
       "capabilities": ["default"],
-      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' asset: http://asset.localhost data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://skyview-all-api.onrender.com wss://skyview-all-api.onrender.com http://localhost:8000 http://127.0.0.1:8000 ws://localhost:8000 ws://127.0.0.1:8000"
+      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' asset: http://asset.localhost data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost http://localhost:8000 http://127.0.0.1:8000 ws://localhost:8000 ws://127.0.0.1:8000"
     }
   },
   "bundle": {
     "active": true,
     "targets": ["nsis"],
+    "resources": {
+      "target/backend-resources/skyview-api-gateway.exe": "backend/skyview-api-gateway.exe",
+      "target/backend-resources/skyview-identity-service.exe": "backend/skyview-identity-service.exe",
+      "target/backend-resources/skyview-orders-service.exe": "backend/skyview-orders-service.exe",
+      "target/backend-resources/skyview-catalog-service.exe": "backend/skyview-catalog-service.exe",
+      "target/backend-resources/skyview-kitchen-service.exe": "backend/skyview-kitchen-service.exe",
+      "target/backend-resources/skyview-payments-service.exe": "backend/skyview-payments-service.exe",
+      "target/backend-resources/skyview-billing-service.exe": "backend/skyview-billing-service.exe",
+      "target/backend-resources/skyview-inventory-service.exe": "backend/skyview-inventory-service.exe",
+      "target/backend-resources/skyview-restaurant-service.exe": "backend/skyview-restaurant-service.exe",
+      "target/backend-resources/skyview-customers-service.exe": "backend/skyview-customers-service.exe",
+      "target/backend-resources/skyview-reporting-service.exe": "backend/skyview-reporting-service.exe",
+      "target/backend-resources/skyview-notifications-service.exe": "backend/skyview-notifications-service.exe",
+      "target/backend-resources/skyview-platform-service.exe": "backend/skyview-platform-service.exe"
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

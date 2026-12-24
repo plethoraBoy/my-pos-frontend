@@ -34,7 +34,7 @@ const PosMenuItemTile = memo(function PosMenuItemTile({
   return (
     <div
       className={cn(
-        "pos-tile flex min-w-0 flex-col gap-2 rounded-[var(--radius-md)] border border-line bg-card p-3",
+        "pos-tile flex min-w-0 flex-col justify-between gap-4 rounded-[var(--radius-md)] border border-line bg-card p-4",
         !item.available && "opacity-60",
       )}
     >
@@ -44,9 +44,9 @@ const PosMenuItemTile = memo(function PosMenuItemTile({
         onClick={() => onActivate(item)}
         data-pos-action="quick-add"
         aria-label={`${name}, ${formatMinor(item.priceMinor, locale)}, ${addLabel}`}
-        className="flex min-w-0 flex-col gap-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:cursor-not-allowed"
+        className="flex min-w-0 flex-col gap-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:cursor-not-allowed"
       >
-        <span className="flex items-center gap-1.5">
+        <span className="flex items-center gap-2">
           <span
             className={cn(
               "grid size-3 shrink-0 place-items-center rounded-[2px] border",
@@ -86,13 +86,13 @@ const PosMenuItemTile = memo(function PosMenuItemTile({
       </button>
 
       <div className="flex items-center justify-end gap-2">
-        <span className="flex items-center gap-1">
+        <span className="flex items-center gap-2">
           <button
             type="button"
             aria-label={`${name} - 1`}
             disabled={count === 0}
             onClick={() => onDecrement?.(item)}
-            className="grid size-8 place-items-center rounded-full border border-line text-foreground transition-colors hover:border-primary disabled:opacity-30"
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-line text-foreground transition-colors hover:border-primary disabled:opacity-30"
           >
             <Minus size={14} aria-hidden />
           </button>
@@ -101,7 +101,7 @@ const PosMenuItemTile = memo(function PosMenuItemTile({
             type="button"
             aria-label={`${name} + 1`}
             onClick={() => onActivate(item)}
-            className="grid size-8 place-items-center rounded-full bg-primary text-primary-contrast transition-colors hover:brightness-110"
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-line text-foreground transition-colors hover:border-primary hover:bg-surface"
           >
             <Plus size={14} aria-hidden />
           </button>

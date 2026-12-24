@@ -1,6 +1,5 @@
-"use client";
-
 import type { ReactNode } from "react";
+import { PageHeader } from "@/components/layout/PagePrimitives";
 
 interface AdvancedPageHeaderProps {
   title: string;
@@ -8,18 +7,12 @@ interface AdvancedPageHeaderProps {
   actions?: ReactNode;
 }
 
-export default function AdvancedPageHeader({
-  title,
-  subtitle,
-  actions,
-}: AdvancedPageHeaderProps) {
+export default function AdvancedPageHeader({ title, subtitle, actions }: AdvancedPageHeaderProps) {
   return (
-    <div className="page-header">
-      <div>
-        <h1 className="page-title">{title}</h1>
-        <p className="page-subtitle">{subtitle}</p>
-      </div>
-      {actions ? <div className="toolbar">{actions}</div> : null}
-    </div>
+    <PageHeader
+      title={title}
+      subtitle={subtitle}
+      actions={actions ? <div className="toolbar">{actions}</div> : undefined}
+    />
   );
 }

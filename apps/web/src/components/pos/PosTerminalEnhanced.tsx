@@ -616,31 +616,35 @@ export default function PosTerminalEnhanced() {
 
   return (
     <PosTouchLayoutFrame className="sv-pos-shell deck-wrap overflow-x-hidden pb-24 xl:pb-0">
-      <div className="flex flex-wrap items-center justify-end gap-2 px-1">
-        <Link href="/" className="btn-secondary h-9 px-3 text-xs">
-          <ArrowLeft size={14} aria-hidden /> {t("nav.dashboard")}
-        </Link>
-        <button
-          type="button"
-          data-pos-held-orders
-          aria-label={`${t("pos.held.title", { defaultValue: "Held orders" })} (${heldDrafts.length})`}
-          className="btn-secondary h-9 px-3 text-xs"
-          onClick={() => setHeldSheetOpen(true)}
-        >
-          {t("pos.held.title", { defaultValue: "Held orders" })} ({heldDrafts.length})
-        </button>
-        <TouchLayoutToggle />
-        <button
-          type="button"
-          aria-label={mobileViewLabel}
-          className="btn-secondary h-9 px-3 text-xs xl:hidden"
-          onClick={() => {
-            if (window.innerWidth < 1280) setCartSheetOpen(true);
-            else setMobileView((view) => (view === "menu" ? "cart" : "menu"));
-          }}
-        >
-          {mobileViewLabel}
-        </button>
+      <div className="flex flex-wrap items-center justify-between gap-4 px-1">
+        <div className="flex items-center gap-4">
+          <Link href="/" className="btn-secondary h-9 px-3 text-xs">
+            <ArrowLeft size={14} aria-hidden /> {t("nav.dashboard")}
+          </Link>
+        </div>
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            data-pos-held-orders
+            aria-label={`${t("pos.held.title", { defaultValue: "Held orders" })} (${heldDrafts.length})`}
+            className="btn-secondary h-9 px-3 text-xs"
+            onClick={() => setHeldSheetOpen(true)}
+          >
+            {t("pos.held.title", { defaultValue: "Held orders" })} ({heldDrafts.length})
+          </button>
+          <TouchLayoutToggle />
+          <button
+            type="button"
+            aria-label={mobileViewLabel}
+            className="btn-secondary h-9 px-3 text-xs xl:hidden"
+            onClick={() => {
+              if (window.innerWidth < 1280) setCartSheetOpen(true);
+              else setMobileView((view) => (view === "menu" ? "cart" : "menu"));
+            }}
+          >
+            {mobileViewLabel}
+          </button>
+        </div>
       </div>
 
       <div className="sv-pos-workspace grid min-h-0 min-w-0 flex-1 grid-cols-1 gap-3 overflow-x-hidden xl:grid-cols-[minmax(0,1fr)_360px]">

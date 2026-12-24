@@ -121,17 +121,19 @@ async function printBytes(bytes: Uint8Array, kind: "receipt-printer" | "kitchen-
   return status;
 }
 
-function mapStatus(counts: Record<string, number>, online: boolean) {
+function mapStatus(counts: Record<string, unknown>, online: boolean) {
   const pending = Number(counts.pending ?? 0);
-  const failed = Number(counts.failed ?? 0);
+  const processing = Number(counts.processing ?? 0);
+  const failed = Number(counts.failed ?? 0) + Number(counts.dead_letter ?? 0);
   const conflicts = Number(counts.conflicts ?? 0);
+  const lastSyncedAt = typeof counts.lastSyncedAt === "string" ? counts.lastSyncedAt : undefined;
   return {
-    status: pending > 0 ? "PENDING" : conflicts > 0 ? "CONFLICT" : failed > 0 ? "FAILED" : "SYNCED",
+    status: pending + processing > 0 ? "PENDING" : conflicts > 0 ? "CONFLICT" : failed > 0 ? "FAILED" : "SYNCED",
     online,
     pending,
-    syncing: 0,
+    syncing: processing,
     failed: failed + conflicts,
-    lastSyncedAt: new Date().toISOString(),
+    ...(lastSyncedAt ? { lastSyncedAt } : {}),
   };
 }
 
@@ -234,6 +236,12 @@ export function installBridge() {
   if (window.posDesktop) return;
   attachInputListeners();
   void listen("skyview://cache-changed", (event) => cacheChanges.emit(String(event.payload)));
+  void listen<string>("skyview://navigate", (event) => {
+    const target = String(event.payload ?? "");
+    if (!target.startsWith("/")) return;
+    window.history.pushState({}, "", target);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  });
 
   const bridge: BridgeApi = {
     api: {
@@ -244,8 +252,21 @@ export function installBridge() {
       getStartupConfig: () => invoke("app_get_startup_config"),
       getStorageStatus: () => invoke("app_get_storage_status"),
       getLanInfo: async () => {
-        const config = await invoke<{ apiBaseUrl: string }>("app_get_startup_config");
-        return { origin: config.apiBaseUrl, backendStatus: "external" };
+        const config = await invoke<{
+          apiBaseUrl: string;
+          backendBaseUrl: string;
+          embeddedIdentityBaseUrl?: string | null;
+          embeddedBackend: { ready: boolean };
+        }>("app_get_startup_config");
+        return {
+          origin: config.apiBaseUrl,
+          backendHealthUrl: config.backendBaseUrl,
+          backendStatus: config.embeddedBackend.ready
+            ? config.embeddedIdentityBaseUrl
+              ? "embedded-identity-fallback"
+              : "embedded-health-only"
+            : "starting",
+        };
       },
       onStorageError: () => () => {},
       openExternal: (url) => invoke("app_open_external", { url }),

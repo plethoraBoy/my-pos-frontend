@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import { Redo2, Undo2 } from "lucide-react";
 import { Badge, Button } from "@restaurant-pos/ui";
 import { builderLabel } from "@/components/settings/themeBuilderLabels";
@@ -14,7 +14,6 @@ import { useThemeBuilderStore } from "@/store/themeBuilderStore";
  * its controls delegate to the one themeBuilderStore.
  */
 export default function ThemeBuilder() {
-  const t = useTranslations();
   const locale = useLocale();
   const label = useCallback((key: string) => builderLabel(locale, key), [locale]);
 
@@ -29,23 +28,17 @@ export default function ThemeBuilder() {
   const redo = useThemeBuilderStore((state) => state.redo);
 
   return (
-    <section className="panel overflow-hidden" aria-label="Theme lifecycle" data-testid="theme-lifecycle">
-      <div className="panel-header flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0">
-          <h2 className="section-title">Theme lifecycle</h2>
-          <p className="field-help mt-0.5">Save current changes, undo edits and manage saved versions.</p>
-        </div>
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <Badge tone="info" variant="outline" className="max-w-full truncate">
-            {config.themeName.trim() || label("placeholder.themeName")}
-          </Badge>
-          <Badge tone={dirty ? "warning" : "success"} variant="dot">
-            {dirty ? label("status.unsaved") : label("status.saved")}
-          </Badge>
-        </div>
+    <div className="theme-workspace-toolbar" role="group" aria-label={label("workspace.actions")} data-testid="theme-lifecycle">
+      <div className="theme-workspace-toolbar__identity">
+        <span className="theme-workspace-toolbar__name">
+          {config.themeName.trim() || label("placeholder.themeName")}
+        </span>
+        <Badge tone={dirty ? "warning" : "success"} variant="dot">
+          {dirty ? label("status.unsaved") : label("status.saved")}
+        </Badge>
       </div>
 
-      <div className="panel-body flex flex-wrap items-center gap-2 sm:gap-3">
+      <div className="theme-workspace-toolbar__controls">
         <label className="flex min-h-9 min-w-0 items-center gap-2 text-xs font-medium">
           <input
             type="checkbox"
@@ -80,11 +73,11 @@ export default function ThemeBuilder() {
             <Redo2 size={13} aria-hidden />
             {label("action.redo")}
           </Button>
-          <Button type="button" size="sm" onClick={persist} aria-label={t("common.actions.save")}>
-            {t("common.actions.save")}
+          <Button type="button" size="sm" onClick={persist} aria-label={label("action.saveChanges")}>
+            {label("action.saveChanges")}
           </Button>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

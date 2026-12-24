@@ -1,4 +1,5 @@
 import axios, { type InternalAxiosRequestConfig } from "axios";
+import { isLocale } from "@restaurant-pos/shared";
 import { refreshSocketAuth } from "./socket";
 import { useAuthStore } from "../store/authStore";
 
@@ -143,7 +144,8 @@ function signOutAndRedirect(): void {
   });
   useAuthStore.getState().logout();
   if (typeof window === "undefined") return;
-  const locale = window.location.pathname.split("/")[1] || "en";
+  const pathLocale = window.location.pathname.split("/").filter(Boolean)[0];
+  const locale = isLocale(pathLocale) ? pathLocale : "en";
   window.location.replace(`/${locale}/login`);
 }
 

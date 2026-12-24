@@ -6,6 +6,7 @@
   "scripts": {
     "dev:frontend": "vite",
     "build:frontend": "vite build",
+    "build:backend-runtime": "node scripts/build-backend-runtime.mjs",
     "dev": "tauri dev",
     "build": "tauri build",
     "build:native": "cargo build --bin skyview-desktop-native --release --manifest-path src-tauri/Cargo.toml",

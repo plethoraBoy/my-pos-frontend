@@ -98,7 +98,14 @@ export default function LoginPage() {
 
   const apiError = (error: unknown, fallback: string) => {
     if (!axios.isAxiosError(error)) return fallback;
-    if ((error.response?.status ?? 0) >= 500) return t("auth.serverError");
+    const status = error.response?.status;
+    if (status === 0 || status === undefined) {
+      const message = (error.response?.data as { message?: unknown } | undefined)?.message;
+      return typeof message === "string" && message.trim()
+        ? message
+        : t("auth.backendUnreachable");
+    }
+    if (status >= 500) return t("auth.serverError");
     const message = (error.response?.data as { message?: unknown } | undefined)?.message;
     if (typeof message !== "string") return fallback;
     if (message.startsWith("validation.")) {
@@ -240,10 +247,10 @@ export default function LoginPage() {
             <ThemeToggle />
           </div>
 
-          <main className="flex flex-1 items-center justify-center px-4 py-12 sm:px-8 lg:px-12 xl:px-16">
+          <main className="flex flex-1 items-center justify-center px-4 py-8 sm:px-8 sm:py-12 lg:px-12 xl:px-16">
             <div className="w-full max-w-[29rem]">
-              <div className="mb-10">
-                <div className="mb-10 flex items-center justify-between gap-4 lg:hidden">
+              <div className="mb-8 sm:mb-10">
+                <div className="mb-6 flex items-center justify-between gap-4 sm:mb-10 lg:hidden">
                   <BrandLogo
                     width={112}
                     loading="eager"

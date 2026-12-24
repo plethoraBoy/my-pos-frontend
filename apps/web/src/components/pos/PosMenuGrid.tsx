@@ -92,19 +92,19 @@ export default function PosMenuGrid({
   };
 
   const tileGrid = largeControls
-    ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
-    : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5";
+    ? "grid-cols-2 md:grid-cols-3 xl:grid-cols-4"
+    : "grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5";
 
   return (
     <section
       aria-label={t("pos.title", { defaultValue: "Point of sale" })}
-      className={cn("flex min-h-0 min-w-0 flex-col gap-3", className)}
+      className={cn("flex min-h-0 min-w-0 flex-col gap-4", className)}
     >
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="text-base font-semibold text-foreground">
           {t("pos.menu.title", { defaultValue: "Menu" })}
         </h2>
-        <div className="flex min-w-0 flex-1 items-center gap-2 sm:max-w-xl sm:justify-end">
+        <div className="flex min-w-0 flex-1 items-center gap-4 sm:max-w-xl sm:justify-end">
           <label className="flex min-w-0 flex-1 items-center gap-2 rounded-[var(--radius-md)] border border-line bg-card px-3 transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
             <Search size={15} aria-hidden className="shrink-0 text-muted" />
             <input
@@ -148,13 +148,13 @@ export default function PosMenuGrid({
       >
         <TabsList
           label={t("pos.categories", { defaultValue: "Categories" })}
-          className="min-h-0 w-full gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="mb-2 min-h-0 w-full gap-4 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <TabsTrigger
             value=""
             className={cn(
-              "shrink-0 justify-center rounded-full",
-              largeControls ? "h-11 px-5 text-sm" : "h-9 px-4 text-xs",
+              "shrink-0 justify-center rounded-full px-4 py-2",
+              largeControls ? "h-11 text-sm" : "h-9 text-xs",
             )}
           >
             {t("pos.all", { defaultValue: "All" })}
@@ -173,8 +173,8 @@ export default function PosMenuGrid({
                 data-empty={count === 0 ? "true" : undefined}
                 title={count === 0 ? t("common.states.noResults", { defaultValue: "No items" }) : undefined}
                 className={cn(
-                  "shrink-0 justify-center rounded-full",
-                  largeControls ? "h-11 px-5 text-sm" : "h-9 px-4 text-xs",
+                  "shrink-0 justify-center rounded-full px-4 py-2",
+                  largeControls ? "h-11 text-sm" : "h-9 text-xs",
                 )}
               >
                 <span className="truncate">
@@ -210,7 +210,7 @@ export default function PosMenuGrid({
             )}
           </div>
         ) : loading ? (
-          <div className={cn("grid gap-2", tileGrid)} role="status" aria-label={t("common.states.loading", { defaultValue: "Loading menu" })}>
+          <div className={cn("grid gap-6", tileGrid)} role="status" aria-label={t("common.states.loading", { defaultValue: "Loading menu" })}>
             {Array.from({ length: 8 }, (_, index) => (
               <div key={index} className="space-y-2 rounded-[var(--radius-lg)] border border-line bg-card p-2" aria-hidden>
                 <Skeleton className="mx-auto size-20 rounded-full" />
@@ -228,7 +228,7 @@ export default function PosMenuGrid({
           </div>
         ) : (
           <>
-            <div className={cn("grid gap-2", tileGrid)}>
+            <div className={cn("grid gap-6", tileGrid)}>
               {visibleItems.map((item) => (
                 <PosMenuItemTile
                   key={item.id}

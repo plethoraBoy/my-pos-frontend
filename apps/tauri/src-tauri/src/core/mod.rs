@@ -1,9 +1,15 @@
 pub mod auth;
+pub mod backend;
+pub mod cloud;
 pub mod commands;
 pub mod db;
 pub mod device;
 pub mod hardware;
 pub mod http;
 pub mod logging;
+pub mod managed_services;
+pub mod monitor;
 pub mod network;
+pub mod store;
 pub mod sync;
+pub mod worker;

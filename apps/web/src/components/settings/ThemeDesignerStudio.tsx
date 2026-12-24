@@ -106,11 +106,11 @@ import {
   builderOptionLabel,
   PALETTE_SWATCHES,
 } from "@/components/settings/themeBuilderLabels";
+import { PageSection } from "@/components/layout/PagePrimitives";
 import {
   COMPONENTS,
   COMPONENT_IDS,
   COMPONENT_CATEGORIES,
-  MISSING_COMPONENTS,
   PROPERTY_SECTIONS,
   getComponentDefinition,
   type ComponentCategoryId,
@@ -1296,14 +1296,13 @@ export default function ThemeDesignerStudio() {
   const { toast } = useToast();
 
   const [activeCategory, setActiveCategory] = useState<DesignCategoryId>("components");
-  const [categoryOrientation, setCategoryOrientation] = useState<"horizontal" | "vertical">("horizontal");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<ComponentId>("button");
   const [recentIds, setRecentIds] = useState<ComponentId[]>([]);
   const [favorites, setFavorites] = useState<ComponentId[]>([]);
-  const [expandedCategories, setExpandedCategories] = useState<ComponentCategoryId[]>(
-    COMPONENT_CATEGORIES.map((category) => category.id)
-  );
+  const [expandedCategories, setExpandedCategories] = useState<ComponentCategoryId[]>(() => [
+    getComponentDefinition(DEFAULT_COMPONENT_ID).category,
+  ]);
   const [stateByComponent, setStateByComponent] = useState<Record<string, string>>({});
   const [device, setDevice] = useState<DeviceKey>("desktop");
   const [editMode, setEditMode] = useState<StudioMode>("light");
@@ -1434,17 +1433,18 @@ export default function ThemeDesignerStudio() {
   };
 
   const isGlobalCategory = activeCategory !== "components";
+  const visibleExpandedCategories = query.trim()
+    ? grouped.map((category) => category.id)
+    : expandedCategories;
 
   return (
-    <section className="panel overflow-hidden" aria-label={label("studio.title")}>
-      <div className="panel-header flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0">
-          <h2 className="section-title">{label("studio.title")}</h2>
-          <p className="field-help mt-0.5">{label("studio.description")}</p>
-        </div>
-        <Badge tone="neutral" variant="outline">{COMPONENTS.length}</Badge>
-      </div>
-
+    <PageSection
+      title={label("studio.title")}
+      description={label("studio.description")}
+      className="theme-designer-section"
+      surfaceClassName="panel overflow-hidden"
+      aria-label={label("studio.title")}
+    >
       <div className="flex flex-wrap items-end gap-2 border-b border-line p-3" aria-label={label("scope.title")}>
         <div className="min-w-0 flex-1 basis-40">
           <Select
@@ -1492,9 +1492,11 @@ export default function ThemeDesignerStudio() {
           </div>
         ) : null}
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          <Badge tone={themeConfigStatus === "error" ? "danger" : themeConfigStatus === "server" ? "success" : "neutral"} variant="soft">
-            {label(`scope.status.${themeConfigStatus}`)}
-          </Badge>
+          {themeConfigStatus !== "error" || !themeConfigMessage ? (
+            <Badge tone={themeConfigStatus === "server" ? "success" : "neutral"} variant="soft">
+              {label(`scope.status.${themeConfigStatus}`)}
+            </Badge>
+          ) : null}
           <Button
             type="button"
             size="sm"
@@ -1535,120 +1537,79 @@ export default function ThemeDesignerStudio() {
         </div>
       ) : null}
 
-      <div className="flex min-w-0 items-start gap-2 border-b border-line p-1.5">
-        {categoryOrientation === "vertical" ? (
-          <VerticalTabs
+      <div className="theme-studio-category border-b border-line px-3 py-2">
+        <div className="theme-studio-category__select">
+          <Select
+            label={label("studio.categoriesLabel")}
+            options={DESIGN_CATEGORIES.map(({ id }) => ({
+              id,
+              label: label(`category.${id}`),
+            }))}
             value={activeCategory}
-            onValueChange={(value) => setActiveCategory(value as DesignCategoryId)}
-            className="min-w-0 flex-1"
-          >
-            <VerticalTabsList label={label("studio.categoriesLabel")}>
-              {DESIGN_CATEGORIES.map(({ id, icon: Icon }) => (
-                <VerticalTabsTrigger
-                  key={id}
-                  value={id}
-                  icon={<Icon size={13} />}
-                  className="min-h-9 gap-1.5 px-3 text-xs"
-                >
-                  {label(`category.${id}`)}
-                </VerticalTabsTrigger>
-              ))}
-            </VerticalTabsList>
-          </VerticalTabs>
-        ) : (
+            onChange={(value) => setActiveCategory(value as DesignCategoryId)}
+          />
+        </div>
+        {activeCategory === "colors" ? (
           <Tabs
-            value={activeCategory}
-            onValueChange={(value) => setActiveCategory(value as DesignCategoryId)}
-            className="min-w-0 flex-1"
+            value={globalColorMode}
+            onValueChange={(value) => setGlobalColorMode(value as ThemeMode)}
+            className="theme-inline-tabs"
           >
-            <TabsList label={label("studio.categoriesLabel")}>
-              {DESIGN_CATEGORIES.map(({ id, icon: Icon }) => (
-                <TabsTrigger key={id} value={id} className="min-h-9 gap-1.5 px-3 text-xs">
-                  <Icon size={13} aria-hidden />
-                  {label(`category.${id}`)}
+            <TabsList label={label("studio.editMode")}>
+              {(["light", "dark"] as ThemeMode[]).map((mode) => (
+                <TabsTrigger key={mode} value={mode} className="min-h-9">
+                  {builderOptionLabel(locale, mode)}
                 </TabsTrigger>
               ))}
             </TabsList>
           </Tabs>
-        )}
-        <button
-          type="button"
-          className="chip min-h-9 shrink-0"
-          aria-label={categoryOrientation === "horizontal" ? "Vertical tabs" : "Horizontal tabs"}
-          title={categoryOrientation === "horizontal" ? "Vertical tabs" : "Horizontal tabs"}
-          aria-pressed={categoryOrientation === "vertical"}
-          onClick={() =>
-            setCategoryOrientation((current) => (current === "horizontal" ? "vertical" : "horizontal"))
-          }
-        >
-          {categoryOrientation === "horizontal" ? (
-            <SlidersHorizontal size={13} aria-hidden />
-          ) : (
-            <LayoutDashboard size={13} aria-hidden />
-          )}
-          <span className="hidden sm:inline">
-            {categoryOrientation === "horizontal" ? "Vertical" : "Horizontal"}
-          </span>
-        </button>
+        ) : null}
       </div>
 
       {isGlobalCategory ? (
         <div className="border-t border-line p-2">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <div className="min-w-0">
-              <p className="field-label">{label(`category.${activeCategory}`)}</p>
+            <div className="min-w-0 flex-1">
               <p className="text-micro text-muted">{label(`categoryHint.${activeCategory}`)}</p>
             </div>
-            {activeCategory === "colors" ? (
-              <Tabs
-                value={globalColorMode}
-                onValueChange={(value) => setGlobalColorMode(value as ThemeMode)}
-                className="min-w-0"
-              >
-                <TabsList label={label("studio.editMode")}>
-                  {(["light", "dark"] as ThemeMode[]).map((mode) => (
-                    <TabsTrigger key={mode} value={mode} className="min-h-9">
-                      {builderOptionLabel(locale, mode)}
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-              </Tabs>
-            ) : null}
           </div>
           <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
             {GLOBAL_FIELDS[activeCategory].map((field) => (
-              <GlobalFieldControl
+              <div
                 key={`${activeCategory}-${activeCategory === "colors" ? globalColorMode : "global"}-${field.key}`}
-                field={field}
-                config={config}
-                mode={globalColorMode}
-                locale={locale}
-                onChange={handleGlobalChange}
-              />
+                className="min-w-0"
+              >
+                <GlobalFieldControl
+                  field={field}
+                  config={config}
+                  mode={globalColorMode}
+                  locale={locale}
+                  onChange={handleGlobalChange}
+                />
+                {activeCategory === "colors" && field.key === "primary" ? (
+                  <div className="theme-primary-swatches" role="group" aria-label={label("studio.colorSwatches")}>
+                    {PALETTE_SWATCHES.map((swatch) => (
+                      <button
+                        key={swatch}
+                        type="button"
+                        className="theme-primary-swatches__swatch"
+                        // Computed swatch value comes from the palette picker data.
+                        style={{ background: swatch }}
+                        aria-label={`${label("studio.colorSwatches")}: ${swatch}`}
+                        title={swatch}
+                        onClick={() => setColor(globalColorMode, "primary", swatch)}
+                      />
+                    ))}
+                  </div>
+                ) : null}
+              </div>
             ))}
           </div>
-          {activeCategory === "colors" ? (
-            <div className="mt-3 flex flex-wrap items-center gap-2 rounded-[var(--radius-md)] border border-line p-2">
-              <span className="field-label">{label("studio.colorSwatches")}</span>
-              {PALETTE_SWATCHES.map((swatch) => (
-                <button
-                  key={swatch}
-                  type="button"
-                  className="h-7 w-7 shrink-0 rounded-[var(--radius-sm)] border border-line"
-                  // Computed swatch value comes from the palette picker data.
-                  style={{ background: swatch }}
-                  aria-label={`${label("studio.colorSwatches")}: ${swatch}`}
-                  title={swatch}
-                  onClick={() => setColor(globalColorMode, "primary", swatch)}
-                />
-              ))}
-            </div>
-          ) : null}
         </div>
       ) : (
-        <div className="grid min-w-0 items-start gap-2 border-t border-line p-2 lg:grid-cols-[var(--layout-studio-categories-width)_minmax(0,1fr)_var(--layout-studio-settings-width)]">
+        <div className="theme-component-workspace">
           <aside
-            className="theme-control-grid max-h-[20rem] min-w-0 overflow-y-auto pr-1 lg:max-h-[26rem]"
+            className="theme-control-grid theme-component-browser min-w-0"
             aria-label={label("studio.explorer")}
           >
             <div className="relative">
@@ -1704,12 +1665,12 @@ export default function ThemeDesignerStudio() {
             <div className="space-y-1.5">
               {grouped.map((category) => {
                 const Icon = CATEGORY_ICONS[category.id];
-                const open = expandedCategories.includes(category.id);
+                const open = visibleExpandedCategories.includes(category.id);
                 return (
-                  <div key={category.id} className="min-w-0 rounded-[var(--radius-md)] border border-line">
+                  <div key={category.id} className="theme-component-category min-w-0">
                     <button
                       type="button"
-                      className="flex min-h-9 w-full items-center gap-2 px-2 text-left text-xs font-semibold"
+                      className="theme-component-category__trigger flex min-h-9 w-full items-center gap-2 text-left text-xs font-semibold"
                       aria-expanded={open}
                       onClick={() =>
                         setExpandedCategories((current) =>
@@ -1722,7 +1683,7 @@ export default function ThemeDesignerStudio() {
                       <Badge tone="neutral" variant="outline">{category.components.length}</Badge>
                     </button>
                     {open ? (
-                      <div className="space-y-0.5 border-t border-line p-1">
+                      <div className="theme-component-category__items space-y-0.5">
                         {category.components.map((component) => (
                           <div key={component.id} className="flex min-w-0 items-center gap-1">
                             <button
@@ -1741,7 +1702,7 @@ export default function ThemeDesignerStudio() {
                             </button>
                             <button
                               type="button"
-                              className="theme-reset-button h-8 w-8 shrink-0"
+                              className="theme-component-favorite theme-reset-button h-8 w-8 shrink-0"
                               aria-label={`${label("studio.favorites")}: ${component.label}`}
                               aria-pressed={favorites.includes(component.id)}
                               onClick={() =>
@@ -1767,31 +1728,32 @@ export default function ThemeDesignerStudio() {
               })}
             </div>
 
-            <details className="rounded-[var(--radius-md)] border border-dashed border-line p-2">
-              <summary className="cursor-pointer text-xs font-semibold text-muted">
-                {label("studio.unavailable")} ({MISSING_COMPONENTS.length})
-              </summary>
-              <ul className="mt-2 space-y-1">
-                {MISSING_COMPONENTS.map((item) => (
-                  <li key={item.name} className="text-micro text-muted">
-                    <span className="font-medium text-foreground">{item.name}</span> — {item.status}
-                  </li>
-                ))}
-              </ul>
-            </details>
           </aside>
 
-          <div className="min-w-0 self-stretch">
+          <div className="theme-component-preview min-w-0 self-stretch">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
                 <p className="field-label">{label("studio.preview")}</p>
                 <p className="text-micro text-muted">{definition.description}</p>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="theme-component-preview__controls flex flex-wrap items-center gap-2">
+                <Tabs
+                  value={editMode}
+                  onValueChange={(value) => setEditMode(value as StudioMode)}
+                  className="theme-inline-tabs"
+                >
+                  <TabsList label={label("studio.editMode")}>
+                    {(["light", "dark"] as StudioMode[]).map((mode) => (
+                      <TabsTrigger key={mode} value={mode} className="min-h-9">
+                        {builderOptionLabel(locale, mode)}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                </Tabs>
                 <Tabs
                   value={device}
                   onValueChange={(value) => setDevice(value as DeviceKey)}
-                  className="min-w-0"
+                  className="theme-inline-tabs"
                 >
                   <TabsList label={label("studio.device")}>
                     {DEVICES.map(({ id, icon: Icon, width }) => (
@@ -1819,42 +1781,32 @@ export default function ThemeDesignerStudio() {
               </div>
             </div>
 
-            <div className="grid min-w-0 gap-3 xl:grid-cols-2">
-              {(["light", "dark"] as StudioMode[]).map((mode) => {
-                const attributes = getThemePreviewAttributes(config, mode);
-                return (
-                  <div key={mode} className="min-w-0">
-                    <p className="mb-1 text-micro font-semibold text-muted">
-                      {label(`studio.${mode}`)}
-                    </p>
-                    <div
-                      {...attributes}
-                      data-theme={mode}
-                      data-studio-preview={mode}
-                      className="min-w-0 overflow-hidden rounded-[var(--radius-lg)] border border-line bg-[var(--background)] p-3 text-[var(--foreground)]"
-                      // Computed from the live config and selected device width.
-                      style={previewStyle(config, mode, activeWidth)}
-                    >
-                      <div className="min-w-0 overflow-x-auto">
-                        <ComponentPreview
-                          id={selectedId}
-                          state={selectedState}
-                          mode={mode}
-                          locale={locale}
-                          config={config}
-                          onToast={sendToast}
-                          label={label}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="theme-component-preview__stage">
+              <div
+                {...getThemePreviewAttributes(config, editMode)}
+                data-theme={editMode}
+                data-studio-preview={editMode}
+                className="theme-component-preview__canvas min-w-0 text-[var(--foreground)]"
+                // Computed from the live config and selected device width.
+                style={previewStyle(config, editMode, activeWidth)}
+              >
+                <div className="min-w-0 overflow-x-auto">
+                  <ComponentPreview
+                    id={selectedId}
+                    state={selectedState}
+                    mode={editMode}
+                    locale={locale}
+                    config={config}
+                    onToast={sendToast}
+                    label={label}
+                  />
+                </div>
+              </div>
             </div>
           </div>
 
           <aside
-            className="theme-control-grid max-h-[20rem] min-w-0 overflow-y-auto pr-1 lg:max-h-[26rem]"
+            className="theme-control-grid theme-component-settings min-w-0"
             aria-label={label("studio.settings")}
           >
             <div className="flex min-h-9 flex-wrap items-center justify-between gap-2">
@@ -1873,19 +1825,6 @@ export default function ThemeDesignerStudio() {
               </button>
             </div>
 
-            <Tabs
-              value={editMode}
-              onValueChange={(value) => setEditMode(value as StudioMode)}
-              className="min-w-0"
-            >
-              <TabsList label={label("studio.editMode")}>
-                {(["light", "dark"] as StudioMode[]).map((mode) => (
-                  <TabsTrigger key={mode} value={mode} className="min-h-9">
-                    {builderOptionLabel(locale, mode)}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </Tabs>
             <Button
               type="button"
               size="sm"
@@ -1925,6 +1864,6 @@ export default function ThemeDesignerStudio() {
           </aside>
         </div>
       )}
-    </section>
+    </PageSection>
   );
 }

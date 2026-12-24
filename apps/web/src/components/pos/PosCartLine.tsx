@@ -41,21 +41,21 @@ const PosCartLine = memo(function PosCartLine({
   const discountTooLarge = parseRupeesToMinor(discountValue) > grossMinor;
 
   return (
-    <article className="min-w-0 rounded-[var(--radius-md)] border border-line bg-card p-2.5 transition-colors hover:border-primary/30">
-      <div className="flex min-w-0 items-start justify-between gap-2">
+    <article className="flex min-w-0 flex-col gap-3 border-b border-line p-4 transition-colors last:border-b-0">
+      <div className="flex min-w-0 items-center justify-between gap-2">
         <div className="min-w-0 flex-1">
           <h3 title={name} className="truncate text-sm font-medium text-foreground">
             {name}
           </h3>
           {(line.variantName || line.addonNames.length > 0 || line.notes) && (
-            <p className="mt-0.5 truncate text-caption text-muted">
+            <p className="mt-1 truncate text-caption text-muted">
               {[line.variantName, ...line.addonNames, line.notes].filter(Boolean).join(" · ")}
             </p>
           )}
         </div>
         <button
           type="button"
-          className="btn-ghost -mr-1 -mt-1 grid size-8 shrink-0 place-items-center p-0 text-muted hover:text-danger"
+          className="btn-ghost grid size-8 shrink-0 place-items-center p-0 text-muted hover:text-danger"
           onClick={() => onRemove(line.key)}
           aria-label={t("pos.cart.removeLine", { name, defaultValue: "Remove {name}" })}
         >
@@ -83,8 +83,8 @@ const PosCartLine = memo(function PosCartLine({
         </div>
       </div>
 
-      <label className="mt-2 flex items-center gap-2 text-caption text-muted">
-        <span className="shrink-0">{t("pos.cart.lineDiscount", { defaultValue: "Discount" })}</span>
+      <label className="mt-2 flex w-full flex-col gap-1 text-caption text-muted">
+        <span>{t("pos.cart.lineDiscount", { defaultValue: "Discount" })}</span>
         <input
           type="number"
           min="0"
@@ -102,7 +102,7 @@ const PosCartLine = memo(function PosCartLine({
           aria-invalid={discountTooLarge}
           aria-label={t("pos.cart.lineDiscountFor", { name, defaultValue: "Discount for {name}" })}
           className={cn(
-            "h-8 min-w-0 flex-1 rounded-[var(--radius-sm)] border border-line bg-surface px-2 text-right text-xs tabular-nums text-foreground outline-none focus:border-primary",
+            "mt-2 h-9 w-full rounded-[var(--radius-sm)] border border-line bg-surface p-2 text-right text-xs tabular-nums text-foreground outline-none focus:border-primary",
             discountTooLarge && "border-danger text-danger",
           )}
         />

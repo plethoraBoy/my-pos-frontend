@@ -2,6 +2,7 @@ import React from "react";
 import AppGroupLayout from "../../web/src/app/[locale]/(app)/layout";
 import AdminLayout from "../../web/src/app/[locale]/(app)/admin/layout";
 import { EnterpriseWorkspace } from "./pages/EnterpriseWorkspace";
+import { CloudSyncCenter } from "./pages/CloudSyncCenter";
 import { usePathname } from "./shims/navigation";
 import { routePath, routeRegex as toRegex } from "./routes";
 
@@ -43,6 +44,9 @@ function NotFound() {
 
 export function AppRouter() {
   const pathname = usePathname();
+  if (pathname === "/cloud-sync") {
+    return <CloudSyncCenter />;
+  }
   const enterprise = pathname.match(/^\/enterprise\/([^/]+)$/);
   if (enterprise) {
     return (

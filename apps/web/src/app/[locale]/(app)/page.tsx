@@ -9,6 +9,7 @@ import { Badge, Button, EmptyState, type DataTableColumn } from "@restaurant-pos
 import { LocalizedDataTable as DataTable } from "@/components/common/LocalizedDataTable";
 import { AreaChart, Area, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import CustomSections from "@/components/dashboard/CustomSections";
+import { PageHeader } from "@/components/layout/PagePrimitives";
 import api from "@/lib/api";
 import { queryKeys, queryOptionsFor } from "@/lib/query/keys";
 import {
@@ -221,14 +222,11 @@ export default function DashboardPage() {
 
   return (
     <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-6">
-      <header className="flex flex-col gap-4 border-b border-line pb-5 xl:flex-row xl:items-end xl:justify-between">
-        <div className="min-w-0">
-          <p className="text-caption font-semibold uppercase tracking-[var(--tracking-label)] text-primary">
-            {t("dashboard.eyebrow", { defaultValue: "Overview" })}
-          </p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{t("dashboard.title")}</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{t("dashboard.subtitle")}</p>
-        </div>
+      <PageHeader
+        eyebrow={t("dashboard.eyebrow", { defaultValue: "Overview" })}
+        title={t("dashboard.title")}
+        subtitle={t("dashboard.subtitle")}
+        actions={(
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("common.actions.filter")}>
           <div className="inline-flex flex-wrap items-center gap-1 rounded-[var(--radius-md)] border border-line bg-surface p-1" role="group" aria-label={t("reports.fields.dateRange")}>
             {datePresets.map((preset) => (
@@ -279,7 +277,8 @@ export default function DashboardPage() {
           </label>
           <span className="px-1 text-xs text-muted tabular-nums">{filters.from} – {filters.to}</span>
         </div>
-      </header>
+        )}
+      />
 
       {dashboard.isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-hidden="true">

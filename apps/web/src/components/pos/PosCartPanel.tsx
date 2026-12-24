@@ -103,8 +103,8 @@ export default function PosCartPanel({
   return (
     <>
       <aside aria-label={t("pos.cart.title")} className={cn("card flex min-h-0 min-w-0 flex-col", className)}>
-        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-line px-4 py-3">
-          <div className="min-w-0">
+        <header className="flex shrink-0 items-start justify-between gap-4 border-b border-line p-4">
+          <div className="min-w-0 flex flex-col gap-1">
             <h2 className="truncate text-sm font-semibold text-foreground">{orderLabel}</h2>
             <p className="text-caption text-muted">
               {itemCount > 0
@@ -124,7 +124,7 @@ export default function PosCartPanel({
         </header>
 
         <div
-          className="min-h-[6rem] flex-1 space-y-1.5 overflow-y-auto bg-background p-2"
+          className="flex min-h-[6rem] flex-1 flex-col gap-3 overflow-y-auto bg-background p-4"
           role="region"
           aria-label={t("pos.cart.orderedItems", { defaultValue: "Ordered items" })}
           tabIndex={0}
@@ -199,35 +199,35 @@ export default function PosCartPanel({
             </details>
 
             <div className="space-y-1 rounded-[var(--radius-md)] bg-surface px-3 py-2.5">
-              <div className="flex items-center justify-between gap-2 text-xs text-muted">
+              <div className="flex w-full items-center justify-between gap-2 text-xs text-muted">
                 <span>{t("pos.cart.subtotal")}</span>
                 <span className="font-medium tabular-nums text-foreground">{formatMinor(subtotalMinor, locale)}</span>
               </div>
               {(totals?.discountMinor ?? 0) > 0 && (
-                <div className="flex items-center justify-between gap-2 text-xs text-success">
+                <div className="flex w-full items-center justify-between gap-2 text-xs text-success">
                   <span>{t("pos.cart.discount")}</span>
                   <span className="font-medium tabular-nums">−{formatMinor(totals?.discountMinor ?? 0, locale)}</span>
                 </div>
               )}
               {(totals?.taxMinor ?? 0) > 0 && (
-                <div className="flex items-center justify-between gap-2 text-xs text-muted">
+                <div className="flex w-full items-center justify-between gap-2 text-xs text-muted">
                   <span>{t("pos.cart.tax")}</span>
                   <span className="font-medium tabular-nums text-foreground">{formatMinor(totals?.taxMinor ?? 0, locale)}</span>
                 </div>
               )}
               {(totals?.serviceChargeMinor ?? 0) > 0 && (
-                <div className="flex items-center justify-between gap-2 text-xs text-muted">
+                <div className="flex w-full items-center justify-between gap-2 text-xs text-muted">
                   <span>{t("pos.cart.serviceCharge")}</span>
                   <span className="font-medium tabular-nums text-foreground">{formatMinor(totals?.serviceChargeMinor ?? 0, locale)}</span>
                 </div>
               )}
               {(totals?.deliveryChargeMinor ?? 0) > 0 && (
-                <div className="flex items-center justify-between gap-2 text-xs text-muted">
+                <div className="flex w-full items-center justify-between gap-2 text-xs text-muted">
                   <span>{t("pos.cart.deliveryCharge")}</span>
                   <span className="font-medium tabular-nums text-foreground">{formatMinor(totals?.deliveryChargeMinor ?? 0, locale)}</span>
                 </div>
               )}
-              <div className="flex items-end justify-between gap-2 border-t border-line pt-2 mt-1">
+              <div className="mt-1 flex w-full items-end justify-between gap-2 border-t border-line pt-2">
                 <span className="text-sm font-semibold text-foreground">{t("pos.cart.totalPayable", { defaultValue: "Total" })}</span>
                 <strong className="text-lg font-semibold tabular-nums text-foreground" aria-live="polite">
                   {formatMinor(totalMinor, locale)}
@@ -236,41 +236,38 @@ export default function PosCartPanel({
             </div>
           </div>
 
-          <div className="space-y-2 border-t border-line p-3 pt-2">
+          <div className="grid w-full grid-cols-2 gap-3 border-t border-line p-4">
             <button
               type="button"
               data-pos-pay="true"
               disabled={cart.lines.length === 0 || placing || discountInvalid}
               onClick={onPlaceOrder}
               className={cn(
-                "btn-primary w-full min-h-11 justify-between px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+                "btn-primary col-span-2 min-h-11 w-full justify-between px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                 largeControls && "min-h-12",
               )}
             >
               <span>{placing ? t("common.states.loading") : t("pos.cart.placeOrder")}</span>
               {!placing && <span className="tabular-nums">{formatMinor(totalMinor, locale)}</span>}
             </button>
-
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                className="btn-secondary min-h-10 px-3 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                disabled={cart.lines.length === 0 || placing}
-                onClick={onHold}
-                aria-label={t("pos.cart.save", { defaultValue: "Save order" })}
-              >
-                {t("pos.cart.save", { defaultValue: "Save order" })}
-              </button>
-              <button
-                type="button"
-                className="btn-secondary min-h-10 px-3 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                disabled={!canPrintKot || placing}
-                onClick={() => void onPrintKot?.()}
-                aria-label={t("pos.cart.printKot", { defaultValue: "Print KOT" })}
-              >
-                {t("pos.cart.printKot", { defaultValue: "Print KOT" })}
-              </button>
-            </div>
+            <button
+              type="button"
+              className="btn-secondary col-span-1 min-h-10 w-full px-3 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              disabled={cart.lines.length === 0 || placing}
+              onClick={onHold}
+              aria-label={t("pos.cart.save", { defaultValue: "Save order" })}
+            >
+              {t("pos.cart.save", { defaultValue: "Save order" })}
+            </button>
+            <button
+              type="button"
+              className="btn-secondary col-span-1 min-h-10 w-full px-3 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              disabled={!canPrintKot || placing}
+              onClick={() => void onPrintKot?.()}
+              aria-label={t("pos.cart.printKot", { defaultValue: "Print KOT" })}
+            >
+              {t("pos.cart.printKot", { defaultValue: "Print KOT" })}
+            </button>
           </div>
         </div>
       </aside>

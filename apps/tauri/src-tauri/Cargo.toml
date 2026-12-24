@@ -4,6 +4,7 @@ version = "1.0.0"
 description = "Skyview POS unified Tauri 2 desktop and mobile native core"
 edition = "2021"
 rust-version = "1.85"
+default-run = "skyview-tauri"
 
 [lib]
 name = "skyview_tauri_lib"
@@ -21,10 +22,11 @@ tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-rusqlite = { version = "0.32", features = ["bundled"] }
+rusqlite = { version = "0.32", features = ["bundled", "backup"] }
 keyring = { version = "3", default-features = false, features = ["windows-native", "linux-native", "apple-native"] }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net", "sync"] }
+axum = "0.7"
 uuid = { version = "1", features = ["v4"] }
 sha2 = "0.10"
 hex = "0.4"
@@ -34,6 +36,17 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 tracing-appender = "0.2"
 eframe = "0.37"
 dirs = "7"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres"] }
+skyview-identity-service = { path = "../../../../tvsrt-backend/services/identity" }
 
 [dev-dependencies]
 tempfile = "3"
+
+# Production size/speed tradeoffs. Thin LTO + one codegen unit shrink the
+# executable substantially; symbols are stripped because crash reports come
+# from the panic message, not DWARF. Applied to every release binary in this
+# package (Tauri app and the native egui shell).
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Eye, EyeOff, Network, QrCode, Server, ShieldAlert } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
+import { PageHeader } from "@/components/layout/PagePrimitives";
 import { buildPairingQrPayload } from "@/lib/mobile-pairing";
 
 type BackendStatus = "running" | "starting" | "failed" | "stopped";
@@ -85,14 +86,10 @@ export default function MobileServerPage() {
 
   return (
     <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-5">
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">Mobile server</h1>
-          <p className="muted text-sm">
-            Connect phones on the same network to this desktop&apos;s LAN server.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title="Mobile server"
+        subtitle="Connect phones on the same network to this desktop&apos;s LAN server."
+      />
 
       {state === "no-bridge" ? (
         <section className="panel">

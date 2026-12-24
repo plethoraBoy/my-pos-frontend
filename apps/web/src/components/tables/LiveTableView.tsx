@@ -16,6 +16,7 @@ import { Search, X } from "lucide-react";
 import FloorPlanCanvas from "@/components/tables/FloorPlanCanvas";
 import { FloorLegend, FloorStats, FloorTabs } from "@/components/tables/FloorToolbar";
 import { ErrorState, LoadingState } from "@/components/common/PageStates";
+import { PageHeader } from "@/components/layout/PagePrimitives";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { useMoney } from "@/lib/format";
@@ -449,11 +450,10 @@ export default function LiveTableView() {
 
   return (
     <div className="space-y-4">
-      <div className="page-header">
-        <div className="min-w-0">
-          <h1 className="page-title">{t("tables.live.title")}</h1>
-          <p className="page-subtitle">{t("tables.subtitle")}</p>
-        </div>
+      <PageHeader
+        title={t("tables.live.title")}
+        subtitle={t("tables.subtitle")}
+        actions={(
         <div className="flex flex-wrap items-center gap-2">
           <Button
             type="button"
@@ -469,7 +469,8 @@ export default function LiveTableView() {
             <Link href="/tables">{t("tables.actions.editor")}</Link>
           </Button>
         </div>
-      </div>
+        )}
+      />
 
       <div className="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-line bg-card px-3 py-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">

@@ -39,15 +39,12 @@ function LocalStepper({
 }: PosQuantityStepperProps) {
   const t = useTranslations();
   const buttonClass = cn(
-    "grid size-11 shrink-0 place-items-center rounded-[var(--radius-sm)] text-primary transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
-    largeControls && "size-12",
+    "flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line text-foreground transition-colors hover:border-primary hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+    largeControls && "h-10 w-10",
   );
   return (
     <div
-      className={cn(
-        "inline-flex items-center rounded-[var(--radius-md)] border border-line bg-surface p-0.5",
-        className,
-      )}
+      className={cn("inline-flex items-center gap-2", className)}
       role="group"
       aria-label={label ?? t("common.labels.quantity", { defaultValue: "Quantity" })}
     >
@@ -58,9 +55,9 @@ function LocalStepper({
         onClick={() => onChange(Math.max(min, value - 1))}
         aria-label={decreaseLabel ?? t("pos.stepper.decrease", { defaultValue: "Decrease quantity" })}
       >
-        <Minus size={18} aria-hidden />
+        <Minus size={14} aria-hidden />
       </button>
-      <output className="min-w-8 text-center text-sm font-semibold tabular-nums" aria-live="polite">
+      <output className="min-w-4 text-center text-sm font-semibold tabular-nums" aria-live="polite">
         {value}
       </output>
       <button
@@ -69,7 +66,7 @@ function LocalStepper({
         onClick={() => onChange(value + 1)}
         aria-label={increaseLabel ?? t("pos.stepper.increase", { defaultValue: "Increase quantity" })}
       >
-        <Plus size={18} aria-hidden />
+        <Plus size={14} aria-hidden />
       </button>
     </div>
   );
