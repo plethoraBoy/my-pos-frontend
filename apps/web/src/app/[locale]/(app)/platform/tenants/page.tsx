@@ -10,6 +10,7 @@ import { ErrorState, LoadingState } from "@/components/common/PageStates";
 import { useApiErrorMessage } from "@/hooks/useApiErrorMessage";
 import { usePermissions } from "@/hooks/usePermissions";
 import api from "@/lib/api";
+import TenantFeatureOverrides from "@/components/platform/TenantFeatureOverrides";
 
 interface Plan {
   id: string;
@@ -244,6 +245,9 @@ export default function PlatformTenantsPage() {
                     </div>
                   ) : null}
                 </section>
+              </div>
+              <div className="border-t border-line px-4 py-4">
+                <TenantFeatureOverrides tenantId={tenant.id} canManage={isPlatformAdmin} />
               </div>
             </article>
           );
