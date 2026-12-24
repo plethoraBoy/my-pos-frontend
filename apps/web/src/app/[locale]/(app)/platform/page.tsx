@@ -104,6 +104,10 @@ export default function PlatformPage() {
     () => tenants.filter((tenant) => tenantIsActive(tenant.status)).length,
     [tenants],
   );
+  const activePlanCount = useMemo(
+    () => plans.filter((plan) => plan.active).length,
+    [plans],
+  );
   const suspendedTenantCount = useMemo(
     () => tenants.filter((tenant) => tenant.status.toUpperCase() === "SUSPENDED").length,
     [tenants],
@@ -157,10 +161,11 @@ export default function PlatformPage() {
         </div>
       </header>
 
-      <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Platform metrics">
+      <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5" aria-label="Platform metrics">
         <Metric label="Restaurants / tenants" value={tenants.length} detail="Records returned by the platform API" icon={Building2} />
         <Metric label="Active tenants" value={activeTenantCount} detail="Active or trial status" icon={Activity} />
         <Metric label="Suspended tenants" value={suspendedTenantCount} detail="Currently marked suspended" icon={ShieldCheck} />
+        <Metric label="Active plans" value={activePlanCount} detail="Available subscription plans" icon={CreditCard} />
         <Metric label="Registered devices" value={deviceCount} detail="Devices registered to tenants" icon={HardDrive} />
       </section>
 

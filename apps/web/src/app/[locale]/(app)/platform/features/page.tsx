@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Check, Plus, Save, SlidersHorizontal } from "lucide-react";
 import { Button, Field, Input } from "@restaurant-pos/ui";
@@ -66,7 +66,7 @@ export default function PlatformFeaturesPage() {
     onError: (error) => setSaveError(apiError(error)),
   });
 
-  const featureCount = useMemo(() => activeFeatures.length, [activeFeatures]);
+  const featureCount = activeFeatures.length;
 
   const toggleFeature = (featureKey: string, enabled: boolean) => {
     if (!selectedPlan) return;
@@ -95,7 +95,7 @@ export default function PlatformFeaturesPage() {
     });
   };
 
-  const addFeature = (event: React.FormEvent<HTMLFormElement>) => {
+  const addFeature = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!selectedPlan) return;
     const key = newFeatureKey.trim().toLowerCase();

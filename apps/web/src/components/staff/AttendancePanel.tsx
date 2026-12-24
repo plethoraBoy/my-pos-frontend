@@ -53,14 +53,14 @@ export default function AttendancePanel({ userId, userName, records }: Props) {
       <div className="grid lg:grid-cols-[minmax(13rem,0.72fr)_minmax(0,1.28fr)]">
         <aside className="flex min-h-64 flex-col justify-between bg-[var(--deck-ink)] p-5 text-white">
           <div>
-            <p className="text-[11px] font-semibold text-white/65">SHIFT CHECK-IN</p>
+            <p className="text-[11px] font-semibold text-white/65">Shift check-in</p>
             <p className="mt-7 text-4xl font-semibold tracking-tight tabular-nums">
               {formatTime(now)}
             </p>
             <p className="mt-1 text-xs text-white/70">{formatDateTime(now)}</p>
           </div>
           <div className="mt-8 border-t border-white/15 pt-4">
-            <p className="text-[11px] text-white/65">SIGNED-IN EMPLOYEE</p>
+            <p className="text-[11px] text-white/65">Signed-in employee</p>
             <p className="mt-1 truncate text-base font-semibold">{userName ?? t("staff.attendance.notSignedIn")}</p>
             <p className="mt-1 text-xs text-white/65">
               {openShift ? t("staff.attendance.onShift") : "Ready to start a shift"}
@@ -119,7 +119,7 @@ export default function AttendancePanel({ userId, userName, records }: Props) {
 
           {mine.length > 0 ? (
             <div className="border-t border-line pt-3">
-              <p className="mb-2 text-xs font-semibold text-muted">RECENT SHIFTS</p>
+              <p className="mb-2 text-xs font-semibold text-muted">Recent shifts</p>
               <DataTable<AttendanceRecord>
                 data={mine}
                 columns={
