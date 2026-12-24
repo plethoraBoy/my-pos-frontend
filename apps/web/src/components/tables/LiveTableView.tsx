@@ -532,12 +532,12 @@ export default function LiveTableView() {
         </div>
       </div>
 
-      <div className="grid gap-3 xl:grid-cols-[22rem_minmax(0,1fr)] xl:items-start">
-        <aside className="panel hidden min-h-[32rem] flex-col overflow-hidden xl:sticky xl:top-4 xl:flex">
+      <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
+        <aside className="panel hidden min-h-[32rem] flex-col overflow-hidden xl:order-2 xl:sticky xl:top-4 xl:flex">
           <div className="flex h-full flex-col p-4">{detailPanel}</div>
         </aside>
 
-        <section className="panel min-w-0 overflow-hidden">
+        <section className="panel min-w-0 overflow-hidden xl:order-1">
           <div className="panel-body">
             <FloorPlanCanvas
               tables={visibleTables}

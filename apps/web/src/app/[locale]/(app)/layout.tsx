@@ -32,8 +32,10 @@ export default function AppGroupLayout({
   // Client-side parity with the API permission guards: a mapped deep link must
   // not render for a role that cannot reach its screen.
   const guardedEntry = useMemo(() => findNavEntryForPath(pathname), [pathname]);
+  const isPlatformRoute = pathname === "/platform" || pathname.startsWith("/platform/");
   const denied = Boolean(
-    guardedEntry?.permission && !isSuperAdmin && !can(guardedEntry.permission),
+    (guardedEntry?.permission && !isSuperAdmin && !can(guardedEntry.permission)) ||
+    (isPlatformRoute && !isSuperAdmin),
   );
   const fallback = useMemo(() => {
     const entry = navigationSections
