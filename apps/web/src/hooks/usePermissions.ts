@@ -18,7 +18,7 @@ export function usePermissions() {
 
   const isSuperAdmin = useMemo(() => isSuperAdminRole(user?.role), [user?.role]);
   const role = normalizedRole(user?.role);
-  const isPlatformOwner = role === "platform owner";
+  const isPlatformOwner = isSuperAdmin || role === "platform owner";
   const isPlatformAdmin = isSuperAdmin || isPlatformOwner || role === "platform admin" || role === "platform super admin";
   const isPlatformSupport = role === "platform support admin";
   const canAccessPlatform = isPlatformAdmin || isPlatformSupport;

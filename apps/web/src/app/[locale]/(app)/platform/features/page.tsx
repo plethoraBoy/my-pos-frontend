@@ -33,7 +33,7 @@ function signature(features: PlanFeature[]) {
 }
 
 export default function PlatformFeaturesPage() {
-  const { isSuperAdmin } = usePermissions();
+  const { canAccessPlatform, isPlatformAdmin } = usePermissions();
   const queryClient = useQueryClient();
   const apiError = useApiErrorMessage();
   const [selectedPlanId, setSelectedPlanId] = useState("");
@@ -45,7 +45,7 @@ export default function PlatformFeaturesPage() {
   const plansQuery = useQuery({
     queryKey: ["saas", "plans"],
     queryFn: async () => (await api.get<Plan[]>("/plans")).data,
-    enabled: isSuperAdmin,
+    enabled: canAccessPlatform,
   });
 
   const plans = plansQuery.data ?? [];
@@ -115,7 +115,7 @@ export default function PlatformFeaturesPage() {
     setFormError("");
   };
 
-  if (!isSuperAdmin) {
+  if (!canAccessPlatform) {
     return <div className="rounded-lg border border-line bg-card p-5 text-sm text-muted">Platform access is restricted to the existing Super Admin authority.</div>;
   }
 
@@ -180,7 +180,7 @@ export default function PlatformFeaturesPage() {
                 <h2 className="text-sm font-semibold text-foreground">{selectedPlan?.name}</h2>
                 <p className="mt-0.5 text-xs text-muted">{selectedPlan?.code} · {featureCount} enabled feature keys</p>
               </div>
-              <Button type="button" disabled={!dirty || saveFeatures.isPending} onClick={() => selectedPlan && saveFeatures.mutate({ planId: selectedPlan.id, features: activeFeatures })}>
+              <Button type="button" disabled={!isPlatformAdmin || !dirty || saveFeatures.isPending} onClick={() => selectedPlan && saveFeatures.mutate({ planId: selectedPlan.id, features: activeFeatures })}>
                 <Save size={15} aria-hidden /> Save entitlements
               </Button>
             </div>
@@ -192,7 +192,7 @@ export default function PlatformFeaturesPage() {
                     <Input value={newFeatureKey} onChange={(event) => setNewFeatureKey(event.target.value)} placeholder="example: orders.create" />
                   </Field>
                 </div>
-                <Button type="submit" variant="outline" disabled={!newFeatureKey.trim()}>
+                <Button type="submit" variant="outline" disabled={!isPlatformAdmin || !newFeatureKey.trim()}>
                   <Plus size={15} aria-hidden /> Add feature
                 </Button>
               </form>
@@ -218,13 +218,15 @@ export default function PlatformFeaturesPage() {
                               min={0}
                               step={1}
                               value={feature.limitValue ?? ""}
+                              disabled={!isPlatformAdmin}
                               onChange={(event) => updateLimit(feature.featureKey, event.target.value)}
                               placeholder="Unlimited"
                               aria-label={`Usage limit for ${feature.featureKey} (blank means unlimited)`}
                             />
                           </td>
                           <td className="py-3 text-right">
-                            <button type="button" onClick={() => toggleFeature(feature.featureKey, false)} className="inline-flex items-center gap-1 text-xs font-semibold text-danger hover:underline">
+                            <button type="button" onClick={() => toggleFeature(feature.featureKey, false)} disabled={!isPlatformAdmin}
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-danger hover:underline disabled:cursor-not-allowed disabled:opacity-50">
                               Remove
                             </button>
                           </td>
