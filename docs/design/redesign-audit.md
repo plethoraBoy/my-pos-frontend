@@ -1,98 +1,125 @@
-﻿# Redesign audit (reference UI)
+# MyPOS redesign audit
 
-Date: 2026-04-10
-Branch: `redesign/reference-ui`
-Reference: `docs/design/reference/` (directory missing in this workspace at audit time; audit follows the written brief and existing screen inventory).
+Audit source: GitHub `main` at `85ed20a574aece7ddc7fe0b6d0dfce5d4e74ea7d` (2026-12-25).
 
-## Scope checked
-- Web app routes under `apps/web/src/app/[locale]`
-- Web shared layout/components under `apps/web/src/components` and `packages/ui/src`
-- Mobile app screens under `apps/mobile/src/app` and `apps/mobile/src`
-- Desktop renderer surfaces under `apps/desktop/src/renderer`
-- Tokens/theme sources in `packages/configuration/src` and `packages/ui/src/styles/tokens.css`
+## Repository findings
 
-## Screens (web)
+- The repository contains separate Next.js web, Expo/React Native mobile and Electron desktop applications plus shared packages.
+- Web route inventory: **48 page entry files**, including the dynamic enterprise workspace.
+- Mobile route inventory: 14 operational screen files plus onboarding Connect and Login.
+- Tailwind CSS v4 and `@tailwindcss/postcss` are already declared in `apps/web/package.json`; PostCSS and the Tailwind v4 CSS entry are already configured. Do not install a duplicate version.
+- The current shared light/dark web token values substantially match the requested MyPOS palette. Mobile token values still use the former teal palette and require alignment.
+- `apps/web/src/app/globals.css` still imports `service-deck.css`; the current AppLayout depends on a large existing behaviour surface. Removing those styles before the shell has been ported and checked would risk breaking navigation and page layouts.
+- `/theme-builder` and `/theme-designer` are still actual routes; retirement requires a safe route/navigation and persisted-preference migration.
+- The requested `docs/design/reference/` directory is absent from this branch. Existing QA screenshots are present under `qa/alignment/after/deck/`; they are prior-state evidence, not the supplied reference set.
 
-1. `login` (`apps/web/src/app/[locale]/login/page.tsx`) — Old split marketing/login layout, teal/line/surface styling, raw utility classes; needs gradient background + single rounded form panel + ink pill CTA per brief while preserving auth/reset/remember-me flows.
-2. `/` and `/dashboard` (`(app)/page.tsx`) — Dense KPI/cards/chart/table mix using old card/border/surface tokens; needs airy KPI panels, live order flow board, half-donuts, recent orders table, new typography/spacing.
-3. `/pos` (`(app)/pos/page.tsx`) — Functional but visually old (panels/badges/inputs); needs category tiles, menu item tiles, cart panel with round quantity steppers, one ink primary action; must keep shortcuts/offline queue.
-4. `/kitchen` (`(app)/kitchen/page.tsx`) — Station/status board exists; needs station strip, New→Preparing→Ready board, elapsed time with coral when late, 2m readability.
-5. `/stations` (`(app)/stations/page.tsx`) — Same kitchen/station language; must align with kitchen board/status system.
-6. `/live-tables` (`(app)/live-tables/page.tsx`) — Table status view; needs floor tiles by status, selected in ink, order detail side panel.
-7. `/tables` and `/tables/live` (`(app)/tables/*`) — Admin/floor management views; restyle tiles/tables/panels, preserve data/actions.
-8. `/reservations` (`(app)/reservations/page.tsx`) — Table/reservation workflow; align with tables/status palette and side-panel detail.
-9. `/orders` (`(app)/orders/page.tsx`) — Data table + filters/detail; restyle to quiet table, pills, detail sheet.
-10. `/drafts` (`(app)/drafts/page.tsx`) — Draft orders table/list; same data-table treatment.
-11. `/refunds` (`(app)/refunds/page.tsx`) — Refund workflow; table/forms/detail sheet, destructive/amber states.
-12. `/invoices` (`(app)/invoices/page.tsx`) — Invoice list/detail; table + detail sheet, print remains plain black/white.
-13. `/inventory` (`(app)/inventory/page.tsx`) — Inventory table/forms; dense but readable, status pills.
-14. `/purchase-orders` (`(app)/purchase-orders/page.tsx`) — PO list/forms; needs flow board for PO→receiving where sequence is real.
-15. `/waste` (`(app)/waste/page.tsx`) — Table/form screen; align with inventory admin style.
-16. `/recipes` (`(app)/recipes/page.tsx`) — Table/form screen; align with inventory/menu admin style.
-17. `/menu` (`(app)/menu/page.tsx`) — Catalog management; tiles or table + edit side sheet.
-18. `/discounts` (`(app)/discounts/page.tsx`) — Admin table/form; side sheet edit.
-19. `/taxes` (`(app)/taxes/page.tsx`) — Admin table/form; side sheet edit.
-20. `/customers` (`(app)/customers/page.tsx`) — Table with profile panel.
-21. `/loyalty` (`(app)/loyalty/page.tsx`) — Table/profile/rules; align with customer style.
-22. `/staff` (`(app)/staff/page.tsx`) — Avatar strip/tables; initials fallback.
-23. `/shifts` (`(app)/shifts/page.tsx`) — Table/form; workforce styling.
-24. `/branches` (`(app)/branches/page.tsx`) — Table/form; workforce/business styling.
-25. `/analytics` (`(app)/analytics/page.tsx`) — Charts/tables/export; blue with coral highlights.
-26. `/reports` (`(app)/reports/page.tsx`) — Charts/tables/export; same report language.
-27. `/audit` (`(app)/audit/page.tsx`) — Data table/log view; quiet table treatment.
-28. `/automation` (`(app)/automation/page.tsx`) — Workflow builder; needs flow board treatment.
-29. `/integrations` (`(app)/integrations/page.tsx`) — Connection tiles with status.
-30. `/settings` (`(app)/settings/page.tsx`) — Vertical tabs + form panels.
-31. `/business-settings` (`(app)/business-settings/page.tsx`) — Form panels.
-32. `/tenant` (`(app)/tenant/page.tsx`) — Tenant settings; restyled partially by existing changes, needs full alignment.
-33. `/theme-builder` (`(app)/theme-builder/page.tsx`) — Must become/default to new preset; keep custom themes working.
-34. `/theme-designer` (`(app)/theme-designer/page.tsx`) — Same theme-system constraints.
-35. `/platform/*` (`(app)/platform/page.tsx`, `admin/*`, `feature-registry/*`, `tenants/*`) — Admin/platform screens; vertical tabs/forms/tables.
-36. `/admin/*` (`(app)/admin/*`) — Admin screens; same system.
-37. `/enterprise/[key]` (`(app)/enterprise/[key]/page.tsx`) — Generic enterprise workspace; restyle EnterprisePageShell/Filters/ResourceWorkspace/ResourceForm/ReportWorkspace/SystemWorkspace.
-38. `/components` (`(app)/components/page.tsx`) — Component showcase; must include new signature components.
+## Route inventory
 
-## Shared web components / systems
+Every row below is discovered from the Next.js App Router tree. Permission requirements and page-level API/hook dependencies must be verified in each page implementation before its presentation layer is replaced. The app-group layout currently enforces authentication and checks mapped navigation permissions; do not infer missing grants from the route name.
 
-39. `AppLayout` (`components/layout/AppLayout.tsx`) — Current shell mixes old sidebar/header patterns; rebuild to top bar + left rail + More + mobile bottom bar per brief; preserve permissions/nav config/socket/branch/locale behavior.
-40. `components/layout/*` (BranchSelector, ConnectivityBadge, LocaleSwitcher, NavSearchDialog, NotificationCenterDialog, PagePrimitives, ThemeSwitcher, ThemeToggle) — Restyle to new tokens/radii/icon buttons; keep behavior.
-41. `components/deck/*` — Retire deck visual language; replace usages with new panel/primitives.
-42. `components/enterprise/*` (EnterprisePageShell/Filters/ResourceWorkspace/ResourceForm/ReportWorkspace/SystemWorkspace) — Must be restyled as core admin primitives.
-43. `components/common/LocalizedDataTable.tsx` and table usages — Quiet header, hairline row dividers, no vertical borders, status pills.
-44. `packages/ui/src/button.tsx` — Needs fully round/pill variants, ink primary, white/dark primary behavior, focus ring.
-45. `packages/ui/src/card.tsx` — Needs panel/card treatment (translucency, hairline, radius rules).
-46. `packages/ui/src/form.tsx` / inputs/selects — 16px radius, 3:1 borders, visible labels/errors/focus.
-47. `packages/ui/src/dialog.tsx`, `sheet.tsx`, `dropdown.tsx`, `tooltip.tsx`, `toast.tsx` — Overlay styling, blur only on overlays, focus/escape behavior preserved.
-48. `packages/ui/src/tabs.tsx`, `vertical-tabs.tsx`, `pagination.tsx`, `numpad.tsx`, `quantity-stepper.tsx`, `skeleton.tsx` — Restyle primitives.
-49. `packages/ui/src/data-table.tsx`, `table.tsx` — Quiet table styling.
-50. `packages/ui/src/brand.tsx` + web BrandLogo/BrandMark — Keep Skyview logo; adapt surrounding chrome only.
-51. `apps/web/src/app/globals.css` — Contains accumulated old `sv-*`/deck/theme styles; needs cleanup/replacement with new system tokens/utilities.
-52. `app/manifest.ts` — Update theme/background colors.
+| Page | Route | Source | Existing capability / redesign focus | Status |
+|---|---|---|---|---|
+| Dashboard | `/[locale]/` | `apps/web/src/app/[locale]/(app)/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Dashboard alias | `/[locale]/dashboard` | `apps/web/src/app/[locale]/dashboard/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Login | `/[locale]/login` | `apps/web/src/app/[locale]/login/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| POS | `/[locale]/pos` | `apps/web/src/app/[locale]/(app)/pos/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Kitchen | `/[locale]/kitchen` | `apps/web/src/app/[locale]/(app)/kitchen/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Stations | `/[locale]/stations` | `apps/web/src/app/[locale]/(app)/stations/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Live tables | `/[locale]/live-tables` | `apps/web/src/app/[locale]/(app)/live-tables/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Tables | `/[locale]/tables` | `apps/web/src/app/[locale]/(app)/tables/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Live table view | `/[locale]/tables/live` | `apps/web/src/app/[locale]/(app)/tables/live/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Reservations | `/[locale]/reservations` | `apps/web/src/app/[locale]/(app)/reservations/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Orders | `/[locale]/orders` | `apps/web/src/app/[locale]/(app)/orders/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Drafts | `/[locale]/drafts` | `apps/web/src/app/[locale]/(app)/drafts/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Refunds | `/[locale]/refunds` | `apps/web/src/app/[locale]/(app)/refunds/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Invoices | `/[locale]/invoices` | `apps/web/src/app/[locale]/(app)/invoices/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Inventory | `/[locale]/inventory` | `apps/web/src/app/[locale]/(app)/inventory/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Purchase orders | `/[locale]/purchase-orders` | `apps/web/src/app/[locale]/(app)/purchase-orders/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Waste | `/[locale]/waste` | `apps/web/src/app/[locale]/(app)/waste/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Recipes | `/[locale]/recipes` | `apps/web/src/app/[locale]/(app)/recipes/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Menu | `/[locale]/menu` | `apps/web/src/app/[locale]/(app)/menu/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Discounts | `/[locale]/discounts` | `apps/web/src/app/[locale]/(app)/discounts/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Taxes | `/[locale]/taxes` | `apps/web/src/app/[locale]/(app)/taxes/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Customers | `/[locale]/customers` | `apps/web/src/app/[locale]/(app)/customers/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Loyalty | `/[locale]/loyalty` | `apps/web/src/app/[locale]/(app)/loyalty/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Staff | `/[locale]/staff` | `apps/web/src/app/[locale]/(app)/staff/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Shifts | `/[locale]/shifts` | `apps/web/src/app/[locale]/(app)/shifts/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Branches | `/[locale]/branches` | `apps/web/src/app/[locale]/(app)/branches/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Analytics | `/[locale]/analytics` | `apps/web/src/app/[locale]/(app)/analytics/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Reports | `/[locale]/reports` | `apps/web/src/app/[locale]/(app)/reports/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Audit | `/[locale]/audit` | `apps/web/src/app/[locale]/(app)/audit/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Automation | `/[locale]/automation` | `apps/web/src/app/[locale]/(app)/automation/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Integrations | `/[locale]/integrations` | `apps/web/src/app/[locale]/(app)/integrations/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Settings | `/[locale]/settings` | `apps/web/src/app/[locale]/(app)/settings/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Business settings | `/[locale]/business-settings` | `apps/web/src/app/[locale]/(app)/business-settings/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Tenant settings | `/[locale]/tenant` | `apps/web/src/app/[locale]/(app)/tenant/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Theme builder (retirement pending) | `/[locale]/theme-builder` | `apps/web/src/app/[locale]/(app)/theme-builder/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Theme designer (retirement pending) | `/[locale]/theme-designer` | `apps/web/src/app/[locale]/(app)/theme-designer/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Components showcase | `/[locale]/components` | `apps/web/src/app/[locale]/(app)/components/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Admin home | `/[locale]/admin` | `apps/web/src/app/[locale]/(app)/admin/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Admin backend | `/[locale]/admin/backend` | `apps/web/src/app/[locale]/(app)/admin/backend/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Admin mobile | `/[locale]/admin/mobile` | `apps/web/src/app/[locale]/(app)/admin/mobile/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Admin mobile server | `/[locale]/admin/mobile-server` | `apps/web/src/app/[locale]/(app)/admin/mobile-server/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Admin subscriptions | `/[locale]/admin/subscriptions` | `apps/web/src/app/[locale]/(app)/admin/subscriptions/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Platform home | `/[locale]/platform` | `apps/web/src/app/[locale]/(app)/platform/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Platform tenants | `/[locale]/platform/tenants` | `apps/web/src/app/[locale]/(app)/platform/tenants/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Platform admins | `/[locale]/platform/admins` | `apps/web/src/app/[locale]/(app)/platform/admins/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Platform features | `/[locale]/platform/features` | `apps/web/src/app/[locale]/(app)/platform/features/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Platform feature flags | `/[locale]/platform/feature-flags` | `apps/web/src/app/[locale]/(app)/platform/feature-flags/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
+| Enterprise resource | `/[locale]/enterprise/[key]` | `apps/web/src/app/[locale]/(app)/enterprise/[key]/page.tsx` | Inspect route-owned data hooks, mutations, permission gates and empty/error states before redesign. | Not yet reworked or visually verified |
 
-## Mobile
+## Mobile screen inventory
 
-53. `apps/mobile/src/app/_layout.tsx` and `(onboarding)/login.tsx`, `connect.tsx` — Apply new tokens/shell/login styling.
-54. `apps/mobile/src/app/(app)/_layout.tsx` plus all 14 app screens (`dashboard`, `pos`, `orders`, `kitchen`, `tables`, `menu`, `inventory`, `customers`, `reports`, `more`, `profile`, `settings`, `notifications`, `search`) — Same tokens/components language; bottom bar/bottom sheets; flow steps stack vertically.
-55. `apps/mobile/src/theme/*` and `src/components/design-system/*` — Map to shared token direction.
+| Screen | Source | Required preservation | Status |
+|---|---|---|---|
+| Cart | `apps/mobile/src/app/(app)/cart.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
+| Checkout | `apps/mobile/src/app/(app)/checkout.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
+| Customers | `apps/mobile/src/app/(app)/customers.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
+| Dashboard | `apps/mobile/src/app/(app)/dashboard.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
+| Inventory | `apps/mobile/src/app/(app)/inventory.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
+| Kitchen | `apps/mobile/src/app/(app)/kitchen.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
+| Orders | `apps/mobile/src/app/(app)/orders.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
+| POS | `apps/mobile/src/app/(app)/pos.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
+| Products | `apps/mobile/src/app/(app)/products.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
+| Profile | `apps/mobile/src/app/(app)/profile.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
+| Reports | `apps/mobile/src/app/(app)/reports.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
+| Settings | `apps/mobile/src/app/(app)/settings.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
+| Shift | `apps/mobile/src/app/(app)/shift.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
+| Tables | `apps/mobile/src/app/(app)/tables.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
+| Connect | `apps/mobile/src/app/(onboarding)/connect.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
+| Login | `apps/mobile/src/app/(onboarding)/login.tsx` | Existing route, API, permission, offline and sync behaviour. | Not yet visually/functionally reverified |
 
-## Desktop
+## Shared frontend architecture
 
-56. `apps/desktop/src/renderer/*` (inherits web UI) — Verify shell/styles after web changes.
-57. `apps/desktop/src/renderer/error.tsx` (or desktop error surface) — Restyle to new system.
-58. Desktop config/printing surfaces — Keep receipts/invoices/thermal plain black on white.
+| Area | Source | Dependencies / constraints to audit | Status |
+|---|---|---|---|
+| Web shell | `apps/web/src/components/layout/AppLayout.tsx` | Auth store, permission hook, navigation catalog, branch query/socket, search, notifications, theme authority, connectivity and hardware status | Rebuild presentation only after mapping all interactions |
+| Navigation catalog | `apps/web/src/config/navigation.ts` | Enterprise section catalog, permission metadata, route matching, mobile primary IDs and breadcrumb generation | Preserve as the source of truth |
+| App auth guard | `apps/web/src/app/[locale]/(app)/layout.tsx` | `useAuthMe`, auth store, `usePermissions`, locale-aware router | Preserve |
+| Shared web UI | `packages/ui/src/` | Existing public exports and consumer props; retain compatible behaviour while rebuilding markup/styles | Inventory complete; visual review pending |
+| Design configuration | `packages/configuration/src/{tokens,palette,tailwind-preset}.ts` | Web Tailwind v4 CSS variables and native consumers | Align mobile values and remove duplicate definitions |
+| Web styles | `apps/web/src/app/globals.css`, `service-deck.css`, `packages/ui/src/styles/tokens.css` | Existing selectors are still consumed by routes and shell; do not delete until replacements are migrated | Legacy stylesheet retirement pending |
+| Theme authority | `apps/web/src/store/themeStore.ts`, theme builder store and boot script | Preserve `theme` localStorage values and system preference; remove obsolete editor UI without deleting a user's light/dark preference | Migration pending |
+| Mobile shell/tokens | `apps/mobile/src/components/design-system/AppShell.tsx`, `apps/mobile/src/theme/` | Expo Router, access guard, locale provider, safe-area, network and session stores | Palette alignment in this pass; screen redesign pending |
+| Desktop runtime | `apps/desktop/src/main/`, `src/preload/`, `src/offline/`, `src/hardware/`, `src/storage/` | Window lifecycle, validated IPC, local queue/sync, peripherals, printer and SQLite storage | Native runtime redesign and tests pending |
+| Printing | `packages/ui/src/styles/print.css`, desktop hardware printer and receipt/KOT paths | Paper sizing, tax breakdown, plain black-on-white output and hardware commands | Not visually/regression tested in this pass |
 
-## Token/system findings
+## Permission and API audit requirements
 
-59. `packages/configuration/src/tokens.ts` — Currently teal/Inter/Skyview token set; must be replaced with brief palette/scale/radii.
-60. `packages/configuration/src/palette.ts` — Maps old tokens; must map new semantic roles.
-61. `packages/configuration/src/tailwind-preset.ts` — Exposes old teal/ink naming and font stack; must expose new system while keeping compatibility aliases where needed.
-62. `packages/ui/src/styles/tokens.css` — Old light/dark CSS vars and theme-builder defaults; must be rewritten for new default preset and dark mode.
-63. `apps/web/src/store/themeStore.ts`, `themeBuilderStore.ts`, `app/[locale]/layout.tsx` prepaint script — Must default/migrate to new preset without breaking custom themes.
-64. Font assets — No Lufga/Urbanist font files found in repo assets (only Next font manifest/build artifacts). Must use self-hosted Urbanist only if licensed files are added; otherwise keep family tokenized and avoid downloading.
+For each route, before changing markup, identify: page-specific React Query/query keys; API client calls and request types; mutation handlers; validation schemas; permission checks; tenant and branch scoping; realtime subscriptions; offline queue interactions; and printer/receipt/KOT calls. The current GitHub-only inspection did not execute the application or inspect all page modules deeply enough to certify these dependencies. Keep each row pending until the source is examined and the relevant regression test passes.
 
-## Risks / constraints
+## Responsive / visual QA matrix
 
-65. No reference images present in `docs/design/reference/`; visual match is based on written brief.
-66. Existing uncommitted changes on branch; preserve and integrate.
-67. Large surface area (40+ web routes, 14+ mobile screens); checkpoint requires shell/login/dashboard/POS first.
-68. Must not change API contracts/business logic/offline/GST/print behavior.
+Required viewport widths: 360, 390, 430, 768, 1024, 1366 and 1920. Each applicable web route must be exercised in light/dark and English/Tamil. Mobile native screens need device-size and safe-area checks in both themes and both locales. Desktop needs packaged and development-runtime verification. No route is marked visually verified by this audit.
+
+## Current status
+
+- [x] Web route file inventory generated.
+- [x] Mobile route file inventory generated.
+- [x] Main shell, navigation, auth guard, theme entry points and platform runtimes located.
+- [x] Tailwind version and existing integration identified.
+- [ ] Page-level API/hook/permission mapping for every route.
+- [ ] Full component usage/consumer inventory.
+- [ ] Supplied reference review (reference directory missing).
+- [ ] Complete web, mobile and desktop presentation reconstruction.
+- [ ] Route-by-route visual and functional E2E verification.

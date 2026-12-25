@@ -2,8 +2,8 @@
   "name": "@restaurant-pos/desktop",
   "version": "1.0.0",
   "private": true,
-  "description": "Secure Electron desktop application for Skyview POS with hardware, offline queue, and Next.js integration.",
-  "author": "Sky View",
+  "description": "Secure MyPOS desktop application with hardware, offline queue, and Next.js integration.",
+  "author": "MyPOS",
   "type": "commonjs",
   "main": "dist/main/index.js",
   "engines": {

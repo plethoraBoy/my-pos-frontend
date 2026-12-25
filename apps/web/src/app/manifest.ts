@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Skyview POS",
-    short_name: "Skyview",
-    description: "Restaurant Management",
+    name: "MyPOS",
+    short_name: "MyPOS",
+    description: "Restaurant operations, in sync",
     start_url: "/en",
     scope: "/",
     display: "standalone",

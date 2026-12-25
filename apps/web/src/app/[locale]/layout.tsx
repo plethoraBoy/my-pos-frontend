@@ -130,7 +130,7 @@ export async function generateMetadata({
       template: `%s | ${t("title")}`,
     },
     description: t("description"),
-    appleWebApp: { capable: true, title: "Skyview POS", statusBarStyle: "default" },
+    appleWebApp: { capable: true, title: "MyPOS", statusBarStyle: "default" },
   };
 }
 

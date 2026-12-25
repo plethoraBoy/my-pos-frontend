@@ -42,7 +42,7 @@
     "cancel": "ரத்து செய்"
   },
   "app": {
-    "name": "ஸ்கைவ்யூ POS",
+    "name": "MyPOS",
     "tagline": "உங்கள் உணவக நடவடிக்கைகள், ஒத்திசைவில்",
     "groups": {
       "overview": "கண்ணோட்டம்",
@@ -119,12 +119,12 @@
     }
   },
   "metadata": {
-    "title": "ஸ்கைவ்யூ POS",
+    "title": "MyPOS",
     "description": "உணவக விற்பனை மற்றும் மேலாண்மை அமைப்பு"
   },
   "common": {
     "app": {
-      "name": "Skyview POS"
+      "name": "MyPOS"
     },
     "wastageImpact": "விரயம் தாக்கம்",
     "rate": "விகிதம்",
@@ -640,10 +640,10 @@
   },
   "mobileApp": {
     "title": "மொபைல் ஆப்",
-    "subtitle": "Skyview POS ஆப்ஸை உங்கள் Android சாதனத்தில் நிறுவவும்.",
+    "subtitle": "MyPOS ஆப்ஸை உங்கள் Android சாதனத்தில் நிறுவவும்.",
     "scanTitle": "நிறுவ ஸ்கேன் செய்யவும்",
     "scanDescription": "இந்தக் குறியீட்டை உங்கள் தொலைபேசி கேமராவால் ஸ்கேன் செய்து APK பதிவிறக்கவும்.",
-    "qrTitle": "Skyview POS APK பதிவிறக்கத்திற்கான QR குறியீடு",
+    "qrTitle": "MyPOS APK பதிவிறக்கத்திற்கான QR குறியீடு",
     "downloadTitle": "அல்லது பதிவிறக்க இணைப்பைப் பயன்படுத்தவும்",
     "downloadDescription": "இணைப்பை நகலெடுத்து தொலைபேசியில் திறக்கவும், அல்லது உங்கள் குழுவுடன் பகிரவும்.",
     "linkLabel": "APK பதிவிறக்க இணைப்பு",
@@ -652,8 +652,8 @@
     "copied": "இணைப்பு நகலெடுக்கப்பட்டது",
     "copyFailed": "இணைப்பை நகலெடுக்க முடியவில்லை",
     "share": "APK பகிர்",
-    "shareTitle": "Skyview POS Android ஆப்",
-    "shareText": "Skyview POS Android ஆப்ஸைப் பதிவிறக்கவும்",
+    "shareTitle": "MyPOS Android ஆப்",
+    "shareText": "MyPOS Android ஆப்ஸைப் பதிவிறக்கவும்",
     "installNote": "Android மட்டும் · கேட்டால் 'அறியப்படாத மூலங்களிலிருந்து நிறுவ' அனுமதிக்கவும்.",
     "networkTitle": "தானியங்கி நெட்வொர்க் கண்டறிதல்",
     "networkDescription": "QR குறியீடும் பதிவிறக்க இணைப்பும் இந்தக் கணினியின் தற்போதைய LAN/Ethernet முகவரியைப் பின்பற்றும்.",
@@ -2916,7 +2916,7 @@
     }
   },
   "desktop": {
-    "title": "Skyview POS",
+    "title": "MyPOS",
     "error": {
       "title": "POS-ஐ ஏற்ற முடியவில்லை",
       "message": "வளர்ச்சிக்காக {url} இல் வெப் ஆப்ஸைத் தொடங்கவும், அல்லது தொகுக்கப்பட்ட Next.js உருவாக்கத்தை resources/web இல் நிறுவவும்.",
@@ -2969,7 +2969,7 @@
     "disconnected": "இணைக்கப்படவில்லை",
     "failed": "சாதனம் கிடைக்கவில்லை — ரசீது மீண்டும் அச்சிடுவதற்கு சேமிக்கப்பட்டது",
     "receipt": {
-      "header": "Sky View",
+      "header": "MyPOS",
       "order": "ஆர்டர் #{number}",
       "subtotal": "இடைத்தொகை",
       "tax": "வரி",
@@ -3469,7 +3469,7 @@
     },
     "shell": {
       "loading": "POS ஏற்றப்படுகிறது",
-      "fallbackTitle": "ஸ்கைவ்யூ POS",
+      "fallbackTitle": "MyPOS",
       "notConnected": "இணைக்கப்படவில்லை",
       "signInAgain": "மீண்டும் உள்நுழை",
       "noScreens": {

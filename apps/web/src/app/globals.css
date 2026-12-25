@@ -8,7 +8,7 @@
    The SVG is the trimmed dark logo, so it stays legible on white paper. */
 @media print {
   body::before {
-    content: "Sky View";
+    content: "MyPOS";
     display: flex;
     align-items: center;
     gap: 4mm;
@@ -19,7 +19,7 @@
     font-size: 14pt;
     font-weight: 700;
     letter-spacing: 0.02em;
-    color: #12333b;
+    color: #10141A;
     break-after: avoid;
     page-break-after: avoid;
   }

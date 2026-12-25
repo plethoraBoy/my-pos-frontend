@@ -42,7 +42,7 @@
     "cancel": "Cancel"
   },
   "app": {
-    "name": "Skyview POS",
+    "name": "MyPOS",
     "tagline": "Restaurant operations, in sync",
     "groups": {
       "overview": "Overview",
@@ -69,7 +69,7 @@
       "auditGovernance": "Audit & governance"
     },
     "shell": {
-      "tagline": "Restaurant OS",
+      "tagline": "Restaurant operations",
       "offline": "Offline — changes sync when connected",
       "live": "live",
       "primaryNavigation": "Primary navigation",
@@ -119,12 +119,12 @@
     }
   },
   "metadata": {
-    "title": "Skyview POS",
+    "title": "MyPOS",
     "description": "Restaurant point of sale and management system"
   },
   "common": {
     "app": {
-      "name": "Skyview POS"
+      "name": "MyPOS"
     },
     "wastageImpact": "Wastage impact",
     "rate": "Rate",
@@ -640,10 +640,10 @@
   },
   "mobileApp": {
     "title": "Mobile app",
-    "subtitle": "Install the Skyview POS app on your Android device.",
+    "subtitle": "Install the MyPOS app on your Android device.",
     "scanTitle": "Scan to install",
     "scanDescription": "Open your phone camera or QR scanner and scan this code to download the APK.",
-    "qrTitle": "QR code to download the Skyview POS APK",
+    "qrTitle": "QR code to download the MyPOS APK",
     "downloadTitle": "Or use the download link",
     "downloadDescription": "Copy the link and open it on your phone, or share it with your team.",
     "linkLabel": "APK download link",
@@ -652,8 +652,8 @@
     "copied": "Link copied",
     "copyFailed": "Could not copy link",
     "share": "Share APK",
-    "shareTitle": "Skyview POS Android app",
-    "shareText": "Download the Skyview POS Android app",
+    "shareTitle": "MyPOS Android app",
+    "shareText": "Download the MyPOS Android app",
     "installNote": "Android only · Allow installation from unknown sources when prompted.",
     "networkTitle": "Automatic network detection",
     "networkDescription": "The QR code and download link follow this computer's current LAN/Ethernet address.",
@@ -2915,7 +2915,7 @@
     }
   },
   "desktop": {
-    "title": "Skyview POS",
+    "title": "MyPOS",
     "error": {
       "title": "Unable to load the POS",
       "message": "Start the web app at {url} for development, or install the bundled Next.js build into resources/web.",
@@ -2968,7 +2968,7 @@
     "disconnected": "Disconnected",
     "failed": "Device unavailable — receipt saved for retry",
     "receipt": {
-      "header": "Sky View",
+      "header": "MyPOS",
       "order": "Order #{number}",
       "subtotal": "Subtotal",
       "tax": "Tax",
@@ -3468,7 +3468,7 @@
     },
     "shell": {
       "loading": "Loading POS",
-      "fallbackTitle": "Skyview POS",
+      "fallbackTitle": "MyPOS",
       "notConnected": "Not connected",
       "signInAgain": "Sign in again",
       "noScreens": {

@@ -1,7 +1,7 @@
 /**
- * Service Deck design tokens. Framework-free on purpose: Tailwind config,
+ * MyPOS design tokens. Framework-free on purpose: Tailwind config,
  * runtime CSS variables and components all read from this single source.
- * Colour values mirror the restaurant-first Service Deck contract.
+ * Colour values mirror the shared MyPOS web palette.
  */
 
 export type ThemeMode = "light" | "dark";
@@ -30,54 +30,54 @@ export interface SemanticColors {
   overlay: string;
 }
 
-/** Service Deck palette: warm neutrals, ink and one teal accent. */
+/** MyPOS palette: ink surfaces with blue, coral and amber semantic states. */
 export const COLOR_TOKENS: Record<ThemeMode, SemanticColors> = {
   light: {
-    background: "#f4f2ed",
-    foreground: "#12333b",
-    surface: "#ffffff",
-    surfaceRaised: "#ffffff",
-    card: "#ffffff",
-    cardForeground: "#12333b",
-    primary: "#0e7c86",
-    primaryForeground: "#ffffff",
-    primaryHover: "#0e7c86",
-    primaryLight: "#e8f1f0",
-    secondary: "#f4f2ed",
-    muted: "#f4f2ed",
-    mutedForeground: "#586b70",
-    border: "#d9ddd7",
-    input: "#d9ddd7",
-    ring: "#0e7c86",
-    success: "#177245",
-    warning: "#a16207",
-    danger: "#b42318",
-    info: "#0e7c86",
+    background: "#E4E4E4",
+    foreground: "#10141A",
+    surface: "rgba(255,255,255,0.45)",
+    surfaceRaised: "#FFFFFF",
+    card: "rgba(255,255,255,0.70)",
+    cardForeground: "#10141A",
+    primary: "#10141A",
+    primaryForeground: "#FFFFFF",
+    primaryHover: "#232A34",
+    primaryLight: "rgba(255,255,255,0.70)",
+    secondary: "rgba(255,255,255,0.45)",
+    muted: "#EFEFF1",
+    mutedForeground: "#4B515C",
+    border: "rgba(16,20,26,0.18)",
+    input: "rgba(16,20,26,0.22)",
+    ring: "#10141A",
+    success: "#83A2DB",
+    warning: "#E2A857",
+    danger: "#CE6969",
+    info: "#83A2DB",
     overlay: "rgba(0, 0, 0, 0.6)",
   },
   dark: {
-    background: "#101718",
-    foreground: "#e8f1f0",
-    surface: "#192124",
-    surfaceRaised: "#192124",
-    card: "#192124",
-    cardForeground: "#e8f1f0",
-    primary: "#4fd1c5",
-    primaryForeground: "#092a2e",
-    primaryHover: "#4fd1c5",
-    primaryLight: "#2b3a3d",
-    secondary: "#101718",
-    muted: "#101718",
-    mutedForeground: "#9fb2b3",
-    border: "#2b3a3d",
-    input: "#2b3a3d",
-    ring: "#4fd1c5",
-    success: "#6ee7a8",
-    warning: "#f5c451",
-    danger: "#ff8a80",
-    info: "#4fd1c5",
+    background: "#10141A",
+    foreground: "#FFFFFF",
+    surface: "#232A34",
+    surfaceRaised: "#232A34",
+    card: "#1A1F27",
+    cardForeground: "#FFFFFF",
+    primary: "#FFFFFF",
+    primaryForeground: "#10141A",
+    primaryHover: "#E4E4E4",
+    primaryLight: "#232A34",
+    secondary: "#232A34",
+    muted: "#232A34",
+    mutedForeground: "#A9B0BC",
+    border: "rgba(255,255,255,0.14)",
+    input: "rgba(255,255,255,0.22)",
+    ring: "#FFFFFF",
+    success: "#83A2DB",
+    warning: "#E2A857",
+    danger: "#CE6969",
+    info: "#83A2DB",
     overlay: "rgba(0, 0, 0, 0.6)",
-  },
+  }
 };
 
 /** 4px base unit with 8pt rhythm for work surfaces. */
@@ -97,9 +97,11 @@ export const SPACING = {
 
 /** Controls, panels and sheets only; no decorative or pill-shaped cards. */
 export const RADII = {
-  control: 4,
-  panel: 6,
-  sheet: 8,
+  control: 16,
+  panel: 32,
+  card: 24,
+  sheet: 32,
+  button: 9999,
 } as const;
 
 /** Elevation: borders and tonal surfaces; one shadow for overlays only. */
@@ -120,9 +122,9 @@ export interface TypeStep {
 /** One system typeface; numeric steps are tabular. */
 export const TYPOGRAPHY = {
   typeface: {
-    family: "system",
+    family: "Urbanist",
     loadedWithExpoFont: false,
-    note: "No bundled font assets; React Native's system face is used.",
+    note: "Urbanist is the intended family; platform fallback is used until licensed local files are bundled.",
   },
   scale: {
     eyebrow: { fontSize: 10, lineHeight: 14, fontWeight: "600" },

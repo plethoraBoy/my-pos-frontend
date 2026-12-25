@@ -1,6 +1,6 @@
 appId: com.restaurantpos.desktop
-productName: Skyview POS
-copyright: Copyright © 2026 Sky View
+productName: MyPOS
+copyright: Copyright © 2026 MyPOS
 
 # 512px source is converted by electron-builder for macOS/Linux; Windows uses
 # the supplied multi-size ICO explicitly below.
@@ -51,7 +51,7 @@ win:
       arch:
         - x64
         - arm64
-  artifactName: Skyview-POS-Setup-${version}-${arch}.${ext}
+  artifactName: MyPOS-Setup-${version}-${arch}.${ext}
 
 nsis:
   oneClick: false
@@ -59,7 +59,7 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: Skyview POS
+  shortcutName: MyPOS
   installerIcon: assets/app-icon.ico
   uninstallerIcon: assets/app-icon.ico
   deleteAppDataOnUninstall: false
@@ -74,7 +74,7 @@ mac:
     - target: zip
       arch:
         - universal
-  artifactName: Skyview-POS-${version}-${arch}.${ext}
+  artifactName: MyPOS-${version}-${arch}.${ext}
 
 linux:
   category: Office
@@ -87,7 +87,7 @@ linux:
       arch:
         - x64
         - arm64
-  artifactName: Skyview-POS-${version}-${arch}.${ext}
+  artifactName: MyPOS-${version}-${arch}.${ext}
 
 publish:
   - provider: github

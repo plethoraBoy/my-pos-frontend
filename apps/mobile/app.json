@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Skyview POS",
+    "name": "MyPOS",
     "slug": "restaurant-pos-mobile",
     "version": "1.0.0",
     "orientation": "default",
@@ -11,7 +11,7 @@
       "socketUrl": "wss://skyview-all-api.onrender.com"
     },
     "icon": "./assets/icons/app-icon-512.png",
-    "primaryColor": "#0E7C86",
+    "primaryColor": "#10141A",
     "plugins": [
       "expo-router",
       "expo-camera",
@@ -19,7 +19,7 @@
         "expo-notifications",
         {
           "icon": "./assets/icons/notification-icon-white.png",
-          "color": "#0E7C86"
+          "color": "#10141A"
         }
       ],
       [
@@ -39,7 +39,7 @@
         "./plugins/withSkyViewSplash.js",
         {
           "image": "./assets/brand/png/logo-white-512.png",
-          "backgroundColor": "#0B2B33"
+          "backgroundColor": "#10141A"
         }
       ],
       "./plugins/withCleartextTraffic.js"

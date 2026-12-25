@@ -11,7 +11,7 @@ export interface AppHeaderProps {
   topInset?: number;
 }
 
-/** Compact Service Deck command/status band: wordmark, route, connection and actions. */
+/** Compact MyPOS command/status band: product identity, route, connection and actions. */
 export function AppHeader({ title, subtitle, actions, topInset = 0 }: AppHeaderProps) {
   return (
     <View
@@ -22,7 +22,7 @@ export function AppHeader({ title, subtitle, actions, topInset = 0 }: AppHeaderP
       <View className="h-12 w-full max-w-content flex-row items-center gap-3 self-center px-3 md:px-4">
         <View className="min-w-0 flex-1 gap-0.5">
           <Text className="text-eyebrow font-semibold uppercase text-primary" numberOfLines={1}>
-            Skyview POS · Service Deck
+            MyPOS · Restaurant operations
           </Text>
           <View className="min-w-0 flex-row items-baseline gap-2">
             <Text className="shrink-0 text-label font-semibold text-foreground" numberOfLines={1}>
@@ -55,7 +55,7 @@ export interface AppFooterNavProps<T extends string> {
   label?: string;
 }
 
-/** Labelled Service Deck footer: selected item gets an accent rule, icon and label. */
+/** Labelled MyPOS footer: selected item gets an accent rule, icon and label. */
 export function AppFooterNav<T extends string>({
   items,
   value,
@@ -104,7 +104,7 @@ export function AppFooterNav<T extends string>({
 
 export function AppCard({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <View className={`rounded-md border border-border bg-surface p-4 ${className}`}>
+    <View className={`rounded-3xl border border-border bg-surface p-4 ${className}`}>
       {children}
     </View>
   );

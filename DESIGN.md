@@ -1,84 +1,136 @@
-﻿# Skyview POS design direction
+# MyPOS design system
 
-This file is the single visual direction for web, desktop, and Android. Do not introduce a second visual system.
+This document is the product-wide visual and interaction contract for MyPOS web, Android and desktop surfaces. It is intentionally independent of restaurant data, API contracts and transaction rules.
 
-Reading this as: a restaurant operations product with a calm, premium, light-glass service feel on admin surfaces and dense, high-clarity controls on POS/kitchen/table workflows. Dial: ENERGY 1 / RHYTHM 1 / MOTION 1.
+## Product identity
 
-## Identity
+- Product: **MyPOS**
+- Category: restaurant management and point of sale SaaS.
+- Positioning: one operating workspace for POS, tables, orders, kitchen, inventory, procurement, staff, reporting and multi-location administration.
+- Primary UI language: English, with equivalent Tamil coverage.
+- Do not display the previous Skyview / Sky View identity or the retired Service Deck name in user-facing UI.
 
-The product is Skyview POS. Keep the existing Skyview logo/mark assets in `brand/` and app brand components. Do not use SugarCRM branding, RON Design marks, stock portraits, or mockup copy/typos.
+The canonical brand configuration is `brand/brand.config.json`. The SVG wordmark and monogram are maintained under `brand/svg/`; generated platform assets must remain compatible with the documented app paths. Keep package identifiers, URL schemes, API hosts and other compatibility-sensitive identifiers stable unless a migration is separately designed.
 
-## Palette and tokens
+## Product principles
 
-The active UI tokens live in `@restaurant-pos/configuration` (`packages/configuration/src/tokens.ts`, `palette.ts`, `tailwind-preset.ts`) and CSS variables in `packages/ui/src/styles/tokens.css`. Components must not contain raw hex values.
+1. Optimize operational clarity and transaction accuracy over decoration.
+2. Keep POS and kitchen workflows information-dense and immediately legible.
+3. Use real backend data. Do not invent metrics, counts, statuses, integrations or transactions.
+4. Design each workflow around its actual user task; do not reuse dashboard layouts as universal templates.
+5. Preserve existing permissions, tenant/branch scoping, API payloads, calculations, offline queues, synchronization and printing.
+6. Keep the web design system authoritative for web primitives; native clients consume equivalent semantic values using platform-native components.
 
-### Light
-- Ink `#10141A`: primary text, primary buttons, active nav, selected tile.
-- App background: vertical gradient `#E4E4E4` to `#BAC6E0`.
-- Panel: white 45%. Card: white 70%. Solid `#FFFFFF` for tables, POS grid, inputs, dialogs.
-- Muted text: `#4B515C`.
-- Blue `#83A2DB`: done/ready/paid/info.
-- Coral `#CE6969`: active/needs action/late/destructive.
-- Amber `#E2A857`: warning/on hold/low stock.
+## Colour tokens
 
-### Dark
-- Background: `#10141A` to `#1A2233`.
-- Cards: `#1A1F27`. Raised surfaces: `#232A34`.
-- Text: `#FFFFFF`. Muted: `#A9B0BC`.
-- Primary pill in dark mode becomes white with ink text.
+### Light mode
 
-### Status and contrast
-- Text on blue, coral, or amber is ink, never white.
-- No small blue or coral text on light surfaces.
-- Every status uses a word or icon in addition to color.
-- Visible focus ring everywhere. Input borders at least 3:1 against adjacent surfaces.
+| Token | Value | Meaning |
+|---|---|---|
+| Ink | `#10141A` | Primary text, primary actions, active navigation and selected tiles |
+| Background start | `#E4E4E4` | Main background |
+| Background end | `#BAC6E0` | Background lower tone |
+| Panel | `rgba(255,255,255,0.45)` | Main translucent panels |
+| Card | `rgba(255,255,255,0.70)` | Elevated content surfaces |
+| Solid | `#FFFFFF` | Inputs, dialogs, tables and dense operational grids |
+| Muted | `#4B515C` | Secondary text |
+| Blue | `#83A2DB` | Done, ready, paid and informational states |
+| Coral | `#CE6969` | Active, urgent, late and destructive states |
+| Amber | `#E2A857` | Warning, on-hold and low-stock states |
+
+### Dark mode
+
+| Token | Value |
+|---|---|
+| Background start | `#10141A` |
+| Background end | `#1A2233` |
+| Card | `#1A1F27` |
+| Raised surface | `#232A34` |
+| Primary text | `#FFFFFF` |
+| Muted text | `#A9B0BC` |
+| Primary action | White pill with ink text |
+
+### Semantic colour rules
+
+- Use ink text and iconography on blue, coral and amber status fills.
+- Never use white text on blue, coral or amber.
+- Never communicate status by colour alone; add a visible label and/or icon.
+- Validate contrast on the final foreground/background pair. Text must meet WCAG 2.2 AA; non-text controls and input borders must meet the applicable 3:1 contrast requirement.
+- Do not scatter raw hex values through feature components. Add or change semantic values in the shared token source first.
 
 ## Typography
 
-- Primary UI family: Lufga 400/500/600 via `next/font/local` only when licensed files already exist in the repo. If not present, use self-hosted Urbanist (licensed/local files only) and keep the family behind one token.
-- Tamil: Noto Sans Tamil.
-- Check ₹ and tabular figures; if the primary family lacks them, money uses a fallback that has them.
-- Scale: page title 32/600, panel title 18/500, body 14/400, caption 12/400, metric 36/500.
-- Sentence case. No uppercase tracked labels as decoration.
+Use licensed local Lufga 400/500/600 only when those files already exist. Otherwise use the repository's Urbanist fallback. Tamil uses Noto Sans Tamil. Monetary values must render the rupee symbol and use tabular numerals; use a glyph-safe fallback where required.
 
-## Shape, depth, iconography
+| Role | Size | Weight |
+|---|---:|---:|
+| Page title | 32px | 600 |
+| Panel title | 18px | 500 |
+| Body | 14px | 400 |
+| Caption | 12px | 400 |
+| Metric | 36px | 500 |
 
-- Panels 32px radius, cards/tiles 24px, inputs 16px.
-- Buttons, pills, and icon buttons fully round.
-- Separate layers with translucency and 1px hairlines, not heavy shadows.
-- Lucide icons, 1.5 stroke.
-- Backdrop blur on overlays only.
-- Motion for state changes only; respect `prefers-reduced-motion`.
+Use sentence case, readable line heights and avoid ornamental uppercase labels.
 
-## Layout
+## Shape, spacing and depth
 
-- App shell: top bar (logo left; centred nav Dashboard/POS/Tables/Orders/Kitchen/Inventory/Reports/More; active item solid ink pill; right side branch, EN/TA, sync/offline, round search, round notifications with coral dot, avatar menu). Overflow goes into More.
-- More contains all 13 sections, grouped and searchable.
-- Left rail: round icon buttons for current section screens with tooltips; back at top; light/dark toggle at bottom; active is an ink circle.
-- Large page title under the top bar.
-- Tablet: rail becomes a drawer. Phone: bottom bar (Dashboard, POS, Orders, Kitchen, More) with safe-area padding.
-- `config/navigation.ts` and permissions decide what appears.
+- Panels: 32px radius.
+- Cards and tiles: 24px radius.
+- Inputs: 16px radius.
+- Buttons, pills and icon buttons: fully rounded.
+- Use the existing 4px base spacing scale and consistent 8px rhythm.
+- Prefer subtle hairlines and tonal surface changes to heavy shadows.
+- Use backdrop blur only for overlays.
+- Animate state changes only; honour `prefers-reduced-motion`.
 
-## Components
+## Tailwind CSS
 
-- Reuse `@restaurant-pos/ui` primitives and existing app components before adding new ones.
-- Signature components: Panel, Notched panel, Flow board, Step row, Tile grid, Data table, Half-donut chart.
-- Every interactive element is a native button/link with visible label, hover, active, focus, disabled states.
-- Data views provide empty, loading, and error states with a next action.
-- Tables show only decision-relevant columns and paginate server-side.
-- Dialogs are closable with Escape and return focus to the trigger.
-- No fabricated numbers. Use real data or an explicit empty state.
+The web workspace uses Tailwind CSS v4 and the `@tailwindcss/postcss` integration already present in `apps/web`. Do not add a second Tailwind version or combine v3 and v4 configuration conventions.
 
-## Responsive
+- `apps/web/src/app/globals.css` is the web entry point.
+- `packages/configuration/src/tokens.ts` and `palette.ts` define shared semantic values.
+- `packages/configuration/src/tailwind-preset.ts` supplies the workspace vocabulary.
+- `packages/ui/src/styles/tokens.css` exposes CSS variables and component aliases.
+- Keep Tailwind source detection configured for `packages/ui/src` and all shared web component packages.
+- Use semantic utilities and shared class helpers; do not add parallel component CSS systems or repeated arbitrary colour values.
 
-Layouts must work at 360, 390, 430, 768, 1024, 1366, and 1920 px with no horizontal overflow or clipped controls. Tables become labelled scroll regions on narrow screens. POS cart actions stay reachable with offline banners/nav present.
+Native Android components use NativeWind and native layout primitives. They consume equivalent semantic values from `apps/mobile/src/theme/tokens.ts`; browser-only CSS assumptions must not be forced into React Native.
 
-## Platform differences
+## Component architecture
 
-- Web: full administration, reports, and POS.
-- Desktop: same web UI with keyboard/touch terminal behavior; renderer uses validated IPC client.
-- Android: same tokens/components; bottom bar and bottom sheets replace top nav/rail; flow steps stack vertically without connectors.
+Shared web primitives live in `packages/ui`. Their public contracts must remain typed and accessible. Reusable patterns include:
 
-## Accessibility
+- Panel and notched panel for content grouping.
+- Flow board and step row for actual sequential workflows.
+- Tile grid for selectable operational entities.
+- Data table for searchable, sortable, filterable and paginated records.
+- Half-donut chart for real quantitative summaries.
+- Buttons, inputs, form fields, dialogs, sheets, drawers, tabs, dropdowns, alerts, toasts, tooltips, pagination, skeletons and explicit empty/error states.
 
-WCAG AA contrast in light and dark themes. Keyboard and screen-reader friendly. Visible labels, accessible names for icon-only buttons, Tamil/English parity.
+Each component must expose accessible states, keyboard interaction, disabled/loading handling and responsive behaviour. Do not duplicate an existing primitive merely to change its appearance.
+
+## Application shell and navigation
+
+Navigation is driven from `apps/web/src/config/navigation.ts` and existing permission data; no independent hardcoded feature catalogue may be added.
+
+- Desktop: MyPOS top bar, task-oriented navigation, branch and locale controls, connectivity/sync status, search, notifications and account actions.
+- Tablet: section navigation may become a drawer when space is constrained.
+- Mobile: a role-filtered bottom navigation with safe-area spacing and bottom sheets for actions that do not fit the viewport.
+- The More destination must search and group the actual permission-filtered product sections.
+- Preserve branch switching, deep links, command search and notification behaviour while changing presentation.
+
+## Responsive behaviour
+
+Verify layouts at 360, 390, 430, 768, 1024, 1366 and 1920 CSS pixels. No accidental horizontal overflow, clipped controls, overlapping actions or unusable POS cart. Tables must have an accessible labelled scroll region or a purpose-built compact representation.
+
+## Accessibility and localization
+
+Target WCAG 2.2 AA. Use semantic HTML, heading hierarchy, visible form labels, accessible icon-button names, keyboard support, focus management in dialogs, visible focus rings and at least 44px web / 48dp native operational touch targets.
+
+English and Tamil must have equivalent workflow coverage. Check Tamil font availability, line wrapping, labels, number/currency formatting and truncation at every supported viewport.
+
+## Theme persistence and print separation
+
+Light/dark appearance is a user preference and must persist without being overwritten by feature state. Existing compatible preference values should be migrated rather than discarded. Retired visual theme-builder screens must not control the product identity.
+
+Receipts, invoices, KOT and thermal print output remain plain black on white and independent of app theme, gradients, translucency and card shadows.

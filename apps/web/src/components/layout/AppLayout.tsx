@@ -113,7 +113,7 @@ function getServerShortcutHint() {
 /**
  * Branch control in the command band. It reuses the store actions, branch
  * query and socket wiring from the previous workspace switcher; only the
- * presentation changed for the Service Deck shell.
+ * presentation is owned by the MyPOS application shell.
  */
 function WorkspaceSwitcher() {
   const t = useTranslations();
