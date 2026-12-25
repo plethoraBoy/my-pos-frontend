@@ -80,7 +80,7 @@ See `docs/design/redesign-audit.md`. All route rows remain pending visual and fu
 5. Complete the mobile native screens and desktop renderer presentation.
 6. Regenerate PNG, ICO, Android adaptive and notification icon assets.
 7. Run the complete web/mobile/desktop checks and route-by-route visual/functional QA in a local runtime with Bun, Playwright, test credentials and backend test environment.
-8. Update this report with actual command output, screenshots and commit hashes.
+8. Update this report with actual command output and screenshots after those checks run.
 
 ## Completion classification
 
@@ -88,3 +88,11 @@ See `docs/design/redesign-audit.md`. All route rows remain pending visual and fu
 - Implemented but not runtime-verified: all edits in this commit.
 - Pending: full screen reconstruction, old shell/theme editor removal, app icon raster regeneration, full route QA and all build/test execution.
 - Blocked in this session: local execution, screenshot capture and reference images (folder absent).
+
+
+## Commit history for this pass
+
+- `e8de62e7bbd66a04275f5acbefd0184590440c14` — `feat(mypos): establish product identity and design foundation` (44 paths).
+- `f938ef30c5f4f0cdc014b891c52a909f8a3e56ae` — `style(mobile): align MyPOS type scale`.
+
+The latest inspected check state for `f938ef3` was Vercel `pending`; GitHub Actions reported no workflow runs for that commit. A pending deployment check is not a successful build. This report update itself is committed separately on the same existing `main` branch.
